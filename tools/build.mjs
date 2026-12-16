@@ -12,6 +12,9 @@ Object.assign(dims, added.dims);
 const PROD = process.env.PROD === "1", V = Date.now().toString(36);
 const EMAIL = "hello@evanemery.design", EMAIL_LIVE = false;   // set true once the mailbox exists
 
+/* evanemery.art is not connected yet: review builds link to the artwork preview. */
+const ART_URL = PROD ? "https://evanemery.art" : "https://evanemerydesign.github.io/evanemery-preview/";
+
 /* Order is priority: robotics and experiments lead, product closes. */
 const CATS = [["robotics","Robotics and tools"],["experiments","Experiments"],["fabrication","Fabrication"],["teaching","Teaching"],["visualization","Visualization"],["media","Media"],["product","Furniture and product"]];
 const CAT = Object.fromEntries(CATS);
@@ -89,7 +92,7 @@ ${body}
 <div class="ee-hazard-yellow strip"></div>
 <footer id="contact">
   <p class="foot-mail">${EMAIL_LIVE ? `<a href="mailto:${EMAIL}">${EMAIL}</a>` : EMAIL}</p>
-  <p>Phoenix, Arizona</p><p><a href="https://evanemery.art">Artwork: evanemery.art</a></p>
+  <p>Phoenix, Arizona</p><p><a href="${ART_URL}">Artwork: evanemery.art</a></p>
 </footer>
 <script src="${root}js/site.js?v=${V}" defer></script>
 </body>
@@ -101,25 +104,30 @@ const tile = (root, p, sizes, o = {}) => `<a class="tile t-${tint(p)}${(o.img ? 
 const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
 
 /* ---- about: from the October 2022 CV and the 2026 artist bio ---- */
-Object.assign(dims, { "evan-emery-abstract":[1500,1897,false], "evan-emery-portrait":[1267,1900,false] });
+Object.assign(dims, { "evan-emery-portrait":[1267,1900,false], "art-fracture-head":[1388,1800,false], "art-dazzle-dim":[1400,1795,false], "art-self-portrait":[1400,1772,false] });
 const { roles, teaching, shows, press, schools, tools } = JSON.parse(readFileSync("content/resume.json", "utf8"));
-const me = (root, full) => `<div class="me">
-  <figure>${img(root, "evan-emery-abstract", "Self portrait drawn as crossing white rods on black", "(max-width:700px) 50vw, 33vw")}<figcaption>Self portrait, 2024. White ink on archival paper.</figcaption></figure>
-  <figure>${img(root, "evan-emery-portrait", "Evan Emery", "(max-width:700px) 50vw, 33vw")}<figcaption>Evan Emery, Phoenix, Arizona.</figcaption></figure>
-  <div class="me-text"><p>Evan Emery is director of The Guild, the fabrication division of 180 Degrees Design + Build, and adjunct faculty at ASU’s Design School, where he is developing the school’s robotics lab.</p><p>Originally from upstate New York, he earned his Master of Architecture at SCI-Arc in Los Angeles, then settled in Phoenix. His graduate thesis asked how framing and pattern control the way a form is perceived, with dazzle camouflage as the case study.</p>${full ? `<p>He designs the process rather than the work itself: systems that generate geometry, handed to machines and materials that introduce their own drift. The same question runs through his <a href="https://evanemery.art">artwork</a>.</p>` : ""}</div>
+const me = root => `<div class="me">
+  <figure>${img(root, "evan-emery-portrait", "Evan Emery", "(max-width:700px) 100vw, 33vw")}</figure>
+  <div class="me-text"><p class="lead-line">Evan Emery is director of The Guild, the fabrication division of 180 Degrees Design + Build, and adjunct faculty at ASU’s Design School, where he is developing the school’s robotics lab.</p>
+  <p>He came to robotics through the Robot House at SCI-Arc in Los Angeles, where he earned his Master of Architecture and worked on <a href="${root}work/fin0/index.html">FIN.0</a> under Peter Testa. Since then he has built robot tools and operator software for a metal shop, run production, and led digital fabrication for architecture.</p>
+  <p>He has taught Rhino and Grasshopper, architectural studio, and digital design and fabrication at Arizona State University and the School of Architecture at Taliesin.</p></div>
 </div>`;
+const ART = [["art-fracture-head","Fracture Head"],["art-dazzle-dim","Dazzle Dim"],["art-self-portrait","Self Portrait"]];
+const art = root => `<section class="band last" id="artwork"><div class="band-head"><h2>Artwork</h2><a href="${ART_URL}">See the artwork</a></div>
+<div class="art">${ART.map(([id, t]) => `<a class="art-tile" href="${ART_URL}"><span class="pic">${img(root, id, `${t}, artwork by Evan Emery`, "(max-width:700px) 33vw, 25vw")}</span><span class="cap"><b>${t}</b></span></a>`).join("")}<div class="art-text"><p>Evan is also a practicing artist. He makes generative portraits and figures, plotted and printed on paper, about how pattern and framing change the way a form is read.</p></div></div></section>`;
 const entry = (R, e) => `<li><span class="when">${e.when}</span><div class="what"><h3>${e.link ? `<a href="${R}work/${e.link}/index.html">${esc(e.title)}</a>` : esc(e.title)}</h3><p>${esc(e.org)}</p></div><div class="how">${e.text ? `<p>${esc(e.text)}</p>` : ""}${e.points ? `<ul>${e.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></li>`;
 const ledger = (name, list) => `<section class="band"><div class="band-head"><h2>${name}</h2></div><ol class="ledger">${list.map(e => entry("../", e)).join("")}</ol></section>`;
 mkdirSync("about", { recursive: true });
 writeFileSync("about/index.html", page("../", "About, Evan Emery", "Evan Emery directs The Guild at 180 Degrees Design + Build and leads the Robotics Lab at ASU’s Design School. Experience, teaching, exhibitions and education.", `<div class="index-head about-head"><h1>About</h1></div>
-${me("../", true)}
+${me("../")}
 <section class="band"><div class="band-head"><h2>Now</h2></div><div class="now">${roles.filter(r => r.now).map((r, i) => `<article class="${["t-yellow","t-ink"][i]}"><p class="when">${r.when}</p><h3>${esc(r.org)}</h3><p class="role">${esc(r.title)}</p><p>${esc(r.text)}</p><ul>${r.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}</div></section>
 ${ledger("Experience", roles.filter(r => !r.now))}
 ${ledger("Teaching", teaching)}
 ${ledger("Exhibitions", shows)}
 ${ledger("Publications", press)}
 ${ledger("Education", schools)}
-<section class="band last"><div class="band-head"><h2>Tools</h2></div><dl class="tools">${Object.entries(tools).map(([k, v]) => `<div><dt>${k}</dt>${v.map(t => `<dd>${esc(t)}</dd>`).join("")}</div>`).join("")}</dl></section>`, "home"));
+<section class="band"><div class="band-head"><h2>Tools</h2></div><dl class="tools">${Object.entries(tools).map(([k, v]) => `<div><dt>${k}</dt>${v.map(t => `<dd>${esc(t)}</dd>`).join("")}</div>`).join("")}</dl></section>
+${art("../")}`, "home"));
 
 /* ---- home ---- */
 const axis = (n, i) => `<div><dt>${n}</dt><dd data-axis>${["+000.0°","+000.0°","+000.0°"][i%3]}</dd></div>`;

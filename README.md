@@ -16,3 +16,6 @@ Left out: the apparel shop, and a stock landscape photo on the transit shelter p
 ## Adding work
 - New projects: `content/added.json`, `{ "projects": [...], "dims": {...} }`, same shape as `content/projects.json`.
 - Looping clips: save `assets/video/<image-id>.mp4`; every tile using that image plays the clip instead.
+
+## About
+- `content/resume.json` holds the About page: roles, teaching, exhibitions, publications, education, tools. The opening text is `me()` in `tools/build.mjs`.

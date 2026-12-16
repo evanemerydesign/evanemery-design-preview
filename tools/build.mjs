@@ -81,7 +81,7 @@ ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="${root}index.html">Evan Emery</a>
-  <nav aria-label="Main"><a href="${root}work/index.html#robotics">Robotics</a><a href="${root}work/index.html#experiments">Experiments</a><a href="${root}work/index.html">Work</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="${root}work/index.html#robotics">Robotics</a><a href="${root}work/index.html#experiments">Experiments</a><a href="${root}work/index.html">Work</a><a href="${root}about/index.html">About</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -99,6 +99,27 @@ ${body}
 const tile = (root, p, sizes, o = {}) => `<a class="tile t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
   <span class="pic">${img(root, o.img || p.cover, "", sizes)}</span><span class="cap"><b>${esc(p.title)}</b>${o.text ? `<span>${esc(o.text)}</span>` : ""}</span></a>`;
 const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
+
+/* ---- about: from the October 2022 CV and the 2026 artist bio ---- */
+Object.assign(dims, { "evan-emery-abstract":[1500,1897,false], "evan-emery-portrait":[1267,1900,false] });
+const { roles, teaching, shows, press, schools, tools } = JSON.parse(readFileSync("content/resume.json", "utf8"));
+const me = (root, full) => `<div class="me">
+  <figure>${img(root, "evan-emery-abstract", "Self portrait drawn as crossing white rods on black", "(max-width:700px) 50vw, 33vw")}<figcaption>Self portrait, 2024. White ink on archival paper.</figcaption></figure>
+  <figure>${img(root, "evan-emery-portrait", "Evan Emery", "(max-width:700px) 50vw, 33vw")}<figcaption>Evan Emery, Phoenix, Arizona.</figcaption></figure>
+  <div class="me-text"><p>Evan Emery is director of The Guild, the fabrication division of 180 Degrees Design + Build, and adjunct faculty at ASU’s Design School, where he is developing the school’s robotics lab.</p><p>Originally from upstate New York, he earned his Master of Architecture at SCI-Arc in Los Angeles, then settled in Phoenix. His graduate thesis asked how framing and pattern control the way a form is perceived, with dazzle camouflage as the case study.</p>${full ? `<p>He designs the process rather than the work itself: systems that generate geometry, handed to machines and materials that introduce their own drift. The same question runs through his <a href="https://evanemery.art">artwork</a>.</p>` : ""}</div>
+</div>`;
+const entry = (R, e) => `<li><span class="when">${e.when}</span><div class="what"><h3>${e.link ? `<a href="${R}work/${e.link}/index.html">${esc(e.title)}</a>` : esc(e.title)}</h3><p>${esc(e.org)}</p></div><div class="how">${e.text ? `<p>${esc(e.text)}</p>` : ""}${e.points ? `<ul>${e.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></li>`;
+const ledger = (name, list) => `<section class="band"><div class="band-head"><h2>${name}</h2></div><ol class="ledger">${list.map(e => entry("../", e)).join("")}</ol></section>`;
+mkdirSync("about", { recursive: true });
+writeFileSync("about/index.html", page("../", "About, Evan Emery", "Evan Emery directs The Guild at 180 Degrees Design + Build and leads the Robotics Lab at ASU’s Design School. Experience, teaching, exhibitions and education.", `<div class="index-head about-head"><h1>About</h1></div>
+${me("../", true)}
+<section class="band"><div class="band-head"><h2>Now</h2></div><div class="now">${roles.filter(r => r.now).map((r, i) => `<article class="${["t-yellow","t-ink"][i]}"><p class="when">${r.when}</p><h3>${esc(r.org)}</h3><p class="role">${esc(r.title)}</p><p>${esc(r.text)}</p><ul>${r.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}</div></section>
+${ledger("Experience", roles.filter(r => !r.now))}
+${ledger("Teaching", teaching)}
+${ledger("Exhibitions", shows)}
+${ledger("Publications", press)}
+${ledger("Education", schools)}
+<section class="band last"><div class="band-head"><h2>Tools</h2></div><dl class="tools">${Object.entries(tools).map(([k, v]) => `<div><dt>${k}</dt>${v.map(t => `<dd>${esc(t)}</dd>`).join("")}</div>`).join("")}</dl></section>`, "home"));
 
 /* ---- home ---- */
 const axis = (n, i) => `<div><dt>${n}</dt><dd data-axis>${["+000.0°","+000.0°","+000.0°"][i%3]}</dd></div>`;
@@ -135,6 +156,9 @@ const home = `<section class="hero">
 
 <section class="band"><div class="band-head"><h2>Also</h2></div>
 <ul class="also">${["teaching","visualization","media","product"].map(c => `<li><a href="work/index.html#${c}">${CAT[c]}</a></li>`).join("")}</ul></section>
+
+<section class="band" id="about"><div class="band-head"><h2>About</h2><a href="about/index.html">Full resume</a></div>
+${me("")}</section>
 
 <section class="band"><div class="band-head"><h2>Worked with</h2></div>
   <ul class="logos">${CLIENTS.map(([k,n]) => `<li>${img("", "client-"+k, n, "140px")}</li>`).join("")}</ul>

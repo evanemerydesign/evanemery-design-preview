@@ -1,0 +1,182 @@
+{
+ "roles": [
+  {
+   "now": true,
+   "when": "2021 to present",
+   "title": "Director",
+   "org": "The Guild, 180 Degrees Design + Build",
+   "text": "The Guild is the in-house shop of an architect-led design-build firm, working in steel, wood and concrete. I joined as architectural designer and fabrication specialist.",
+   "points": [
+    "Lead the team that designs and fabricates architectural elements",
+    "Develop digital fabrication methods that raise throughput and cut error",
+    "Turn BIM models into production-ready fabrication models",
+    "Parametric design that holds both design intent and the way a part is made"
+   ]
+  },
+  {
+   "now": true,
+   "when": "2026 to present",
+   "title": "Adjunct faculty, founder and lab lead",
+   "org": "ASU Design School Robotics Lab",
+   "text": "Students use a six-axis KUKA robot to think about design: an instrument for experiment before production.",
+   "points": [
+    "Robotic drawing tool and a tested pen library",
+    "Hotwire foam cutter, designed and built for the robot",
+    "Workflow from Grasshopper through simulation to robot code",
+    "Course material for robotic drawing and digital workflow"
+   ]
+  },
+  {
+   "when": "2020 to 2021",
+   "title": "Operations manager, robotic automation specialist",
+   "org": "Robox Metal Fabrication, Phoenix",
+   "text": "",
+   "points": [
+    "Built the offline programming system and the operator’s interface for the robot",
+    "Designed, engineered and fabricated upgrades to the robot’s end-of-arm tool",
+    "Wrote parametric tools for cutting complex parts",
+    "Ran shop budget, hiring, estimating and schedule"
+   ],
+   "link": "robox"
+  },
+  {
+   "when": "2016 to 2020",
+   "title": "Research and development specialist",
+   "org": "Vintage Industrial, Phoenix",
+   "text": "",
+   "points": [
+    "Designed and engineered new products, with full-scale prototypes",
+    "Set the shop drawing standards and trained incoming staff on them",
+    "Built the visualization pipeline, from engineering model to game-ready asset"
+   ]
+  },
+  {
+   "when": "2012 to 2016",
+   "title": "Partner",
+   "org": "Asteriskos, Phoenix",
+   "text": "",
+   "points": [
+    "Designed and engineered architectural installations with complex geometry",
+    "Developed parametric fabrication tools; programmed and ran the CNC",
+    "Built interactive VR environments, including a hospitality space for Best Western"
+   ]
+  }
+ ],
+ "teaching": [
+  {
+   "when": "Spring 2022",
+   "title": "Intro to Rhino and Grasshopper, DSC 494/598",
+   "org": "Arizona State University",
+   "text": "Faculty associate. Architectural 3D modeling, drawing and representation.",
+   "link": "asu-rhino-spring-2022"
+  },
+  {
+   "when": "Fall 2016",
+   "title": "Architectural Studio, ADE 421",
+   "org": "Arizona State University",
+   "text": "Assisting professor. Computational methods applied to small-scale built work.",
+   "link": "asu-421"
+  },
+  {
+   "when": "Fall 2015",
+   "title": "Introduction to Digital Design and Fabrication",
+   "org": "The School of Architecture at Taliesin",
+   "text": "Teaching assistant. Digital technologies in contemporary architectural design.",
+   "link": "taliesin"
+  }
+ ],
+ "shows": [
+  {
+   "when": "2016",
+   "title": "Erosion Table",
+   "org": "Asteriskos",
+   "text": "Art object.",
+   "link": "erosion-table"
+  },
+  {
+   "when": "2015",
+   "title": "Mary O’Connor Memorial Transit Shelter",
+   "org": "Asteriskos, Tempe City Hall",
+   "text": "Memorial shelter for the City of Tempe, in heat-formed plastic.",
+   "link": "memorial-transit-shelter"
+  },
+  {
+   "when": "2012",
+   "title": "New Sculpturalism pavilion",
+   "org": "Asteriskos, MOCA, Los Angeles",
+   "text": "Composite monocoque with a variable-depth honeycomb core.",
+   "link": "moca-pavilion"
+  },
+  {
+   "when": "2012",
+   "title": "Yeasayer Crystalline Stage",
+   "org": "Asteriskos, for The Creators Project",
+   "text": "Touring stage set, made with Casey Reas, Aranda/Lasch, Yoshi Sodeoka and Aaron Meyers. Toured the US, Asia and Europe.",
+   "link": "yeasayer-crystalline-stage"
+  }
+ ],
+ "press": [
+  {
+   "when": "SCI-Arc Press",
+   "title": "Fabrication and Fabrication",
+   "org": "FIN.0 Robotic Interface",
+   "text": "With Nicholas Barger, Rangel Karaivanov and Andrew Kragness.",
+   "link": "fin0"
+  },
+  {
+   "when": "Online",
+   "title": "Sucker Punch Daily",
+   "org": "Memorial Transit Shelter",
+   "text": "With the City of Tempe and Architekton.",
+   "link": "memorial-transit-shelter"
+  },
+  {
+   "when": "Broadcast",
+   "title": "Late Night with Jimmy Fallon",
+   "org": "Yeasayer Crystalline Stage",
+   "text": "Stage debut, with The Creators Project.",
+   "link": "yeasayer-crystalline-stage"
+  }
+ ],
+ "schools": [
+  {
+   "when": "2011 to 2015",
+   "title": "Master of Architecture",
+   "org": "SCI-Arc, Los Angeles",
+   "text": ""
+  },
+  {
+   "when": "2007 to 2011",
+   "title": "Bachelor of Science in Architecture",
+   "org": "University at Buffalo",
+   "text": ""
+  }
+ ],
+ "tools": {
+  "Robotics": [
+   "KUKA|prc",
+   "KRL",
+   "IronPython"
+  ],
+  "Modeling": [
+   "Rhino",
+   "Grasshopper",
+   "Revit",
+   "SketchUp",
+   "Maya",
+   "3ds Max"
+  ],
+  "Image and real time": [
+   "Unreal Engine",
+   "Unity",
+   "V-Ray",
+   "KeyShot",
+   "Substance Painter"
+  ],
+  "Graphics": [
+   "Photoshop",
+   "Illustrator",
+   "After Effects"
+  ]
+ }
+}

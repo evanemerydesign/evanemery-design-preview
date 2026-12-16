@@ -1,6 +1,8 @@
 # evanemery.design (mockup)
 
-Static rebuild of robotmadeit.com. No dependencies at runtime.
+Static site. No dependencies at runtime.
+
+Design: follows the Evan Emery Design System (the live Claude artifact, not the older Drive copy). `css/tokens.css` and `css/bundle.css` are copies of its files; refresh them from there. One pop colour only, `--ee-yellow`, against ink and paper.
 
 - `python3 -m http.server 8941`, then http://127.0.0.1:8941/
 - `node tools/build.mjs` regenerates every page (`PROD=1` drops noindex)

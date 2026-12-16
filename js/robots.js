@@ -10,20 +10,20 @@
   gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.outputEncoding = T.sRGBEncoding;
   gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 60);
-  scene.add(new T.HemisphereLight(0xffffff, 0x8088ff, .8));
+  scene.add(new T.HemisphereLight(0xffffff, 0xb8a860, .85));
   const sun = new T.DirectionalLight(0xffffff, .75); sun.position.set(-3, 8, 5); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); scene.add(sun);
 
   // floor: 0.25 grid with a heavier 1.0 rule
-  const g1 = new T.GridHelper(24, 96, 0xffffff, 0xffffff), g2 = new T.GridHelper(24, 24, 0xffffff, 0xffffff);
-  [[g1, .16], [g2, .5]].forEach(([g, o]) => { g.material.transparent = true; g.material.opacity = o; g.material.depthWrite = false; scene.add(g); });
-  const floor = new T.Mesh(new T.PlaneGeometry(24, 24), new T.ShadowMaterial({ opacity: .38, color: 0x05063a })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.004; floor.receiveShadow = true; scene.add(floor);
+  const g1 = new T.GridHelper(24, 96, 0x161616, 0x161616), g2 = new T.GridHelper(24, 24, 0x161616, 0x161616);
+  [[g1, .12], [g2, .34]].forEach(([g, o]) => { g.material.transparent = true; g.material.opacity = o; g.material.depthWrite = false; scene.add(g); });
+  const floor = new T.Mesh(new T.PlaneGeometry(24, 24), new T.ShadowMaterial({ opacity: .3, color: 0x161616 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.004; floor.receiveShadow = true; scene.add(floor);
 
-  const skin = c => new T.MeshLambertMaterial({ color: new T.Color(c).convertSRGBToLinear(), flatShading: true }), INK = new T.LineBasicMaterial({ color: 0x10123a });
+  const skin = c => new T.MeshLambertMaterial({ color: new T.Color(c).convertSRGBToLinear(), flatShading: true }), INK = new T.LineBasicMaterial({ color: 0x161616 });
   const part = (geo, mat) => { const m = new T.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; m.add(new T.LineSegments(new T.EdgesGeometry(geo, 24), INK)); scene.add(m); return m; };
   const UP = V(0, 1, 0), L1 = 1.5, L2 = 1.45, SH = .86, OFF = .24, TOOL = .42, BAR = 1.05;
   function arm(x, dir) {
-    const o = skin(0xff5a1f), w = skin(0xffffff), k = skin(0x23264f), B = V(x, 0, 0);
+    const o = skin(0x2e2e2e), w = skin(0xfbf9f4), k = skin(0x161616), B = V(x, 0, 0);
     const base = part(new T.CylinderGeometry(.42, .5, .22, 12), k); base.position.set(x, .11, 0);
     const col = part(new T.CylinderGeometry(.3, .38, .5, 10), o); col.position.set(x, .47, 0);
     const a = part(new T.CylinderGeometry(.17, .25, 1, 8), o), b = part(new T.CylinderGeometry(.11, .19, 1, 8), o), t = part(new T.CylinderGeometry(.08, .1, 1, 8), w);
@@ -52,8 +52,8 @@
     fragmentShader: `varying vec2 u;varying vec3 n;
       float line(float v,float c){float x=v*c;float w=fwidth(x);return 1.-smoothstep(w*.6,w*1.5,abs(fract(x-.5)-.5));}
       void main(){vec3 m=normalize(n);float a=.5+.5*dot(m,normalize(vec3(.35,.8,.5)));
-      vec3 c=mix(vec3(1.,.24,.06),vec3(1.,.48,.08),smoothstep(.1,.4,a));c=mix(c,vec3(1.,.9,0.),smoothstep(.42,.62,a));c=mix(c,vec3(1.),smoothstep(.76,.95,a));
-      float l=max(line(u.x,36.),line(u.y,15.));gl_FragColor=vec4(mix(c,vec3(.06,.07,.23),l*.8),1.);}` });
+      vec3 c=mix(vec3(.66,.64,.59),vec3(.86,.84,.79),smoothstep(.1,.4,a));c=mix(c,vec3(.95,.93,.89),smoothstep(.42,.64,a));c=mix(c,vec3(.984,.976,.957),smoothstep(.76,.95,a));
+      float l=max(line(u.x,36.),line(u.y,15.));gl_FragColor=vec4(mix(c,vec3(.086),l*.75),1.);}` });
   const cloth = new T.Mesh(geo, mat); cloth.castShadow = true; cloth.frustumCulled = false; scene.add(cloth);
   const a0 = V(), b0 = V(), c1 = V(), c2 = V();
   function drape(pl, al, bl, pr, ar, br, t) {

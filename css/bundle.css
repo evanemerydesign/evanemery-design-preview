@@ -1,0 +1,166 @@
+/* Webfonts — Google Fonts.
+   NOTE: no custom font files were supplied with the brand. These are the
+   chosen stand-ins. The voice is TECHNICAL-FIRST (drafting instrument),
+   adopting the ASU-class approach as the basis:
+   - Chakra Petch  : squared technical display + headings + big numerals
+   - Space Grotesk : neutral grotesque body + UI
+   - Space Mono    : telemetry / labels — dimensions, editions, coordinates
+   The serif (Spectral) has been dropped: the direction is machine, not hand.
+   If you have licensed brand fonts, drop the files in assets/fonts/ and
+   replace these @import / @font-face rules. */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ============================================================
+   COLORS — Evan Emery (unified with the ASU-class language)
+   Paper + ink + grey ramp stay the quiet backbone so the artwork
+   carries the image color. ONE loud pop — drafting yellow — plus a
+   warm amber secondary, and a set of pale ledger grounds borrowed
+   from the ASU system for section rhythm.
+   Rule: yellow is a POP (one element per view) on paper/ink, or a
+   full-bleed FIELD for punctuation. Never under or around artwork.
+   ============================================================ */
+
+
+/* --- Inverse / dark scope: for gallery-dark sections -------- */
+.ee-dark {
+  --surface-page:    var(--ee-void);
+  --surface-raised:  var(--ee-ink-2);
+  --surface-sunken:  var(--ee-void);
+  --surface-inverse: var(--ee-paper);
+
+  /* Dark ground: shift text tiers UP the ramp so they stay legible on
+     void/ink (light greys instead of dark). faint stays decorative. */
+  --text-primary:    var(--ee-paper);
+  --text-secondary:  var(--ee-graphite-0);
+  --text-muted:      var(--ee-graphite-1);
+  --text-faint:      var(--ee-graphite-2);
+  --text-disabled:   var(--ee-graphite-2);
+
+  --border-hairline: #1c1e20;
+  --border-default:  #2b2e30;
+  --border-strong:   var(--ee-paper);
+
+  --field-bg:        var(--ee-ink-2);
+  --field-border:    #2b2e30;
+  --field-focus:     var(--ee-paper);
+}
+
+/* ============================================================
+   TYPOGRAPHY — Evan Emery
+   TECHNICAL-FIRST, drafting-instrument voice (ASU-class basis).
+   - Chakra Petch (display): squared technical headers, titles, big
+     numerals. Tracked tight (−0.02em). The machine's headline voice.
+   - Space Grotesk (body/UI): neutral grotesque working voice.
+   - Space Mono (label): telemetry — dimensions, editions, coordinates,
+     eyebrows. UPPERCASE, wide tracking.
+   The serif is gone; there is no "hand" voice — the machine leads.
+   ============================================================ */
+:root {
+  --font-heading: var(--font-display);
+  --font-body: var(--font-grotesk);
+  --font-ui: var(--font-grotesk);
+  --font-label: var(--font-mono);
+  --font-title: var(--font-display);
+}
+
+/* ============================================================
+   SPACING & LAYOUT — Evan Emery
+   8px base grid. Gallery-generous whitespace; content sits on a
+   quiet measure with wide margins.
+   ============================================================ */
+
+/* ============================================================
+   EFFECTS — Evan Emery
+   Shadows are restrained and warm (never blue-grey). The dominant
+   depth cue is the FRAME / MAT and hairline rules, not drop shadow.
+   Motion is calm: slow fades and small translations, no bounce.
+   ============================================================ */
+:root {
+  --focus-ring: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--ee-ink);
+  --ease-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0.0, 1, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  --dur-gallery: 720ms;
+  --grid-size: var(--grid-cell);
+  --grid-size-lg: calc(var(--grid-cell) * 5);
+  --hazard: repeating-linear-gradient(-45deg, var(--ee-ink) 0 14px, var(--ee-paper) 14px 28px);
+  --hazard-yellow: repeating-linear-gradient(-45deg, var(--ee-ink) 0 14px, var(--ee-yellow) 14px 28px);
+  --hazard-fine: repeating-linear-gradient(-45deg, var(--ee-ink) 0 7px, var(--ee-paper) 7px 14px);
+  --ledger-bg: linear-gradient(90deg, var(--ee-ledger-line) 1px, transparent 1px),
+    repeating-linear-gradient(var(--ee-ledger) 0 calc(var(--ledger-row) - 1px),
+      var(--ee-ledger-line) calc(var(--ledger-row) - 1px) var(--ledger-row));
+  --ledger-cream-bg: linear-gradient(90deg, var(--ee-cream-2) 1px, transparent 1px),
+    repeating-linear-gradient(var(--ee-cream) 0 calc(var(--ledger-row) - 1px),
+      var(--ee-cream-2) calc(var(--ledger-row) - 1px) var(--ledger-row));
+  --ledger-size: 88px var(--ledger-row);
+  --datafield-black: url('../assets/textures/datafield-black.png');
+  --datafield-white: url('../assets/textures/datafield-white.png');
+  --datafield-sparse: url('../assets/textures/datafield-sparse.png');
+}
+
+/* Reusable grain layer — now very faint. Apply .ee-grain to a
+   positioned element for a whisper of material under the machine grid. */
+.ee-grain { position: relative; }
+.ee-grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  opacity: var(--grain-opacity); mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.36 0 0 0 0 0.32 0 0 0 0 0.24 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* THE GRID. Lean into it: fine technical graph paper over the warm paper.
+   .ee-grid       — fine 16px engineering grid
+   .ee-grid-lg    — fine grid + heavier 80px major lines (blueprint)
+   Both sit on whatever background-color the element already has. */
+.ee-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+.ee-grid-lg {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(var(--grid-line-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-2) 1px, transparent 1px);
+  background-size:
+    var(--grid-size) var(--grid-size),
+    var(--grid-size) var(--grid-size),
+    var(--grid-size-lg) var(--grid-size-lg),
+    var(--grid-size-lg) var(--grid-size-lg);
+}
+
+/* HAZARD stripe — diagonal bars. Thin dividers, edge accents, section
+   breaks. Never behind artwork. */
+.ee-hazard { background: repeating-linear-gradient(-45deg, var(--ee-ink) 0 10px, transparent 10px 20px); }
+.ee-hazard-yellow { background: var(--hazard-yellow); }
+.ee-hazard-fine { background: var(--hazard-fine); }
+
+/* LEDGER grounds — quiet alternates to the construction grid. */
+.ee-ledger { background-color: var(--ee-ledger); background-image: var(--ledger-bg); background-size: var(--ledger-size); }
+.ee-ledger-cream { background-color: var(--ee-cream); background-image: var(--ledger-cream-bg); background-size: var(--ledger-size); }
+
+/* POP FIELDS — bold punctuation surfaces (title, section break, CTA).
+   .ee-field-yellow : full yellow + black dot-matrix data field
+   .ee-field-ink    : ink + white dot-matrix data field
+   Type on these is ink-on-yellow / paper-on-ink. Max one per 3–4 sections. */
+.ee-field-yellow { background: var(--datafield-black) center/cover no-repeat, var(--ee-yellow); color: var(--ee-ink); }
+.ee-field-ink { background: var(--datafield-white) center/cover no-repeat, var(--ee-ink); color: var(--ee-paper); }
+.ee-datafield-sparse { background-image: var(--datafield-sparse); background-size: cover; background-position: center; }
+
+::selection { background: var(--ee-yellow); color: var(--ee-ink); }
+
+/* Corner registration crosshair — the blueprint tick mark. Drop
+   .ee-tick on an element; it paints a small + at its top-left. */
+.ee-tick { position: relative; }
+.ee-tick::before {
+  content: ""; position: absolute; top: -1px; left: -1px; width: 11px; height: 11px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--border-strong), var(--border-strong)) no-repeat center/1px 11px,
+    linear-gradient(var(--border-strong), var(--border-strong)) no-repeat center/11px 1px;
+}

@@ -27,9 +27,9 @@ for (const [c] of CATS) {
   for (const p of [...pool.values()]) if (p.cat === c || (c === "experiments" && p.cat === "research")) { p.cat = c; projects.push(p); pool.delete(p.id); }
 }
 const by = Object.fromEntries(projects.map(p => [p.id, p]));
-/* One flat colour per field; a project can override. */
-const TINT = { robotics:"orange", experiments:"blue", fabrication:"yellow", teaching:"yellow", visualization:"blue", media:"orange", product:"grey" };
-const TINTS = { "workshop-02":"yellow", "incongruous-figures":"orange", "mute-form":"yellow", "whole-dichotomy":"orange", "swarmal-morphology":"blue", "the-promiscuous-cube":"orange", "fuzzy-robots":"orange", "fin0":"blue", "robox":"yellow", "beetle":"blue", "workshop-01":"yellow" };
+/* One pop colour. Each field is yellow, ink or white; a project can override. */
+const TINT = { robotics:"yellow", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
+const TINTS = { "workshop-02":"white", "incongruous-figures":"yellow", "mute-form":"yellow", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"yellow", "fin0":"ink", "robox":"white", "beetle":"white", "workshop-01":"white" };
 const tint = p => TINTS[p.id] || TINT[p.cat];
 /* Covers that print as ink on colour (light-ground or greyscale pictures). */
 const INKED = new Set("fuzzy-robots beetle workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
@@ -74,7 +74,7 @@ function page(root, title, desc, body, cls = "") {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">${PROD ? "" : '\n<meta name="robots" content="noindex">'}
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
-${["colors","effects","spacing","typography","fonts"].map(t => `<link rel="stylesheet" href="${root}css/tokens/${t}.css">`).join("\n")}
+${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css">`).join("\n")}
 <link rel="stylesheet" href="${root}css/site.css?v=${V}">
 </head>
 <body${cls ? ` class="${cls}"` : ""}>
@@ -86,6 +86,7 @@ ${["colors","effects","spacing","typography","fonts"].map(t => `<link rel="style
 <main id="main">
 ${body}
 </main>
+<div class="ee-hazard-yellow strip"></div>
 <footer id="contact">
   <p class="foot-mail">${EMAIL_LIVE ? `<a href="mailto:${EMAIL}">${EMAIL}</a>` : EMAIL}</p>
   <p>Phoenix, Arizona</p><p><a href="https://evanemery.art">Artwork: evanemery.art</a></p>
@@ -95,7 +96,7 @@ ${body}
 </html>
 `;
 }
-const tile = (root, p, sizes, o = {}) => `<a class="tile t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " ink" : ""}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
+const tile = (root, p, sizes, o = {}) => `<a class="tile t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
   <span class="pic">${img(root, o.img || p.cover, "", sizes)}</span><span class="cap"><b>${esc(p.title)}</b>${o.text ? `<span>${esc(o.text)}</span>` : ""}</span></a>`;
 const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
 
@@ -112,19 +113,19 @@ const home = `<section class="hero">
 <section class="band" id="robotics"><div class="band-head"><h2>Robotics</h2><a href="work/index.html#robotics">All robotics and tools</a></div>
 <div class="bento robo">
   ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
-  ${pic("fuzzy-robots-10", "t-yellow ink r-b", "Robot drawing a hatched toolpath")}
-  ${pic("fuzzy-robots-12", "t-orange ink r-c", "Robot tool punching a field of marks")}
-  ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-blue","t-paper","t-orange","t-yellow","t-paper","t-blue"][i]} ink r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
+  ${pic("fuzzy-robots-10", "t-white print r-b", "Robot drawing a hatched toolpath")}
+  ${pic("fuzzy-robots-12", "t-ink print r-c", "Robot tool punching a field of marks")}
+  ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-white","t-yellow","t-white","t-ink","t-yellow"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
   ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { cls:"r-d", text:"Two arms, one stretched surface: a platform for designing with the motion of form." })}
-  ${pic("fin0-06", "t-blue r-e", "Long exposure of robot motion in blue light")}
-  ${pic("fin0-03", "t-blue r-f", "FIN.0 motion interface with several robots")}
+  ${pic("fin0-06", "t-ink r-e", "Long exposure of robot motion in blue light")}
+  ${pic("fin0-03", "t-ink r-f", "FIN.0 motion interface with several robots")}
   ${tile("", by["robox"], "(max-width:700px) 100vw, 50vw", { cls:"r-g", text:"A robotic saw for architectural containers, with a custom tool and cut control that operators run without programming." })}
   ${tile("", by["beetle"], "(max-width:700px) 100vw, 50vw", { cls:"r-h", text:"A 20-command Rhino plugin that halved shop-drawing labor." })}
 </div></section>
 
 <section class="band" id="experiments"><div class="band-head"><h2>Experiments</h2><a href="work/index.html#experiments">All experiments</a></div>
 <div class="bento exp">
-  ${[["swarmal-morphology","x-tall"],["incongruous-figures",""],["kaledoscope","x-wide"],["workshop-02",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["mute-form","x-tall"],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["rose-window",""],["workshop-01",""],["manufactured-materiality-01",""]].map(([id,c]) => tile("", by[id], "(max-width:700px) 50vw, 50vw", { cls: c })).join("\n  ")}
+  ${[["swarmal-morphology","x-tall"],["incongruous-figures",""],["kaledoscope","x-wide"],["workshop-02",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["mute-form","x-tall"],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["rose-window",""],["workshop-01",""],["manufactured-materiality-01","x-wide"],["fabric-form",""],["manufactured-materiality-02",""]].map(([id,c]) => tile("", by[id], "(max-width:700px) 50vw, 50vw", { cls: c })).join("\n  ")}
 </div></section>
 
 <section class="band"><div class="band-head"><h2>Built</h2><a href="work/index.html#fabrication">All fabrication</a></div>

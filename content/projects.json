@@ -1,0 +1,5174 @@
+{
+ "projects": [
+  {
+   "id": "robox",
+   "title": "Robox Metal Fabrication",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "robox-cover",
+   "body": [
+    {
+     "h": "Robotic Fabrication"
+    },
+    {
+     "p": "Development of production-ready robotic integration within the field of architectural fabrication  (Developed while at Robox Metal Fabrication)"
+    },
+    {
+     "h": "Pipeline Development"
+    },
+    {
+     "p": "Through the usage of open source tools, we developed a workflow to streamline robotic fabrication in coordination with architectural BIM models."
+    },
+    {
+     "h": "Offline Programming & Simulation Tool Creation"
+    },
+    {
+     "p": "Allowing users the freedom to get real-time feedback of robotic toolpath, and preview cuts prior to executing programs."
+    },
+    {
+     "p": "Through the development of a universal cut control system, we eliminated the need for operators to be expert-level programmers."
+    },
+    {
+     "h": "End Arm Tool Design"
+    },
+    {
+     "p": "Custom end of arm design, engineering, and fabrication. Through the usage of a 5 hp electric motor mounted to a custom interface plate and blade guard, we were able to cut ~3mm corrugated steel within a production atmosphere."
+    },
+    {
+     "h": "Integrated with skilled humans"
+    },
+    {
+     "h": "Used in large scale architectural projects"
+    }
+   ],
+   "images": [
+    "robox-00",
+    "robox-01",
+    "robox-02",
+    "robox-03",
+    "robox-04",
+    "robox-05",
+    "robox-06",
+    "robox-07",
+    "robox-08",
+    "robox-09",
+    "robox-10",
+    "robox-11",
+    "robox-12",
+    "robox-13",
+    "robox-14"
+   ],
+   "videos": []
+  },
+  {
+   "id": "yeasayer-crystalline-stage",
+   "title": "Yeasayer Crystalline Stage",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "yeasayer-crystalline-stage-cover",
+   "body": [
+    {
+     "p": "The Yeasayer Set Design was a collaborative effort orchestrated and sponsored by The Creators Project. Casey Reas, software art pioneer was recruited to conceive the stage set and visuals. Taking inspiration from laboratory outposts, research stations and communications hubs, Reas envisioned a fractured time-space environment that utilizes the visual phenomena of reflection and refraction to create warped and glitchy tour visuals that collapse the physical environment of the stage in on itself. Architecture and design firm Aranda/Lasch headed the design for Reas’ vision of crystalline mirrored sculptures that will serve as the canvas for Yoshi Sodeoka’s Yeasayer videos and custom visuals developed by Reas and Aaron Meyers. Projectionists Nick Gould orchestrates the generative visuals that were created for the backdrop and how they were created specifically to match the contours of the prism-like structures. He breaks the visuals down into three different components: the graphics made by Yoshi Sodeoka, Reas’ custom “video synthesizer” software that helps them evolve, and the technology used to project them."
+    },
+    {
+     "p": "Aranda/Lasch teamed with the Architecture, design, and digital fabrication firm ASTERISKOS to research and develop materials, engineer 'living hinge', develop fabrication process, prototype, collaborate on the final design and fabricate the ambitious stage environment."
+    },
+    {
+     "h": "Debuted| Jimmy Fallon Show August 21st, 2012"
+    },
+    {
+     "h": "Tour| Nationally and Internationally"
+    },
+    {
+     "h": "Sponsored by The Creators Project (Intel + VICE)"
+    },
+    {
+     "h": "Design| Aranda/Lasch + ASTERISKOS"
+    },
+    {
+     "h": "Prototyping/Fabrication| ASTERISKOS"
+    },
+    {
+     "h": "Fabrication: July 2012 - August 2012"
+    }
+   ],
+   "images": [
+    "yeasayer-crystalline-stage-00",
+    "yeasayer-crystalline-stage-01",
+    "yeasayer-crystalline-stage-02",
+    "yeasayer-crystalline-stage-03",
+    "yeasayer-crystalline-stage-04",
+    "yeasayer-crystalline-stage-05",
+    "yeasayer-crystalline-stage-06",
+    "yeasayer-crystalline-stage-07",
+    "yeasayer-crystalline-stage-08",
+    "yeasayer-crystalline-stage-09",
+    "yeasayer-crystalline-stage-10",
+    "yeasayer-crystalline-stage-11"
+   ],
+   "videos": [
+    {
+     "type": "vimeo",
+     "id": "65269804",
+     "h": null
+    }
+   ]
+  },
+  {
+   "id": "manufactured-materiality-01",
+   "title": "Manufactured Materiality 01",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "manufactured-materiality-01-cover",
+   "body": [],
+   "images": [
+    "manufactured-materiality-01-00",
+    "manufactured-materiality-01-01",
+    "manufactured-materiality-01-02",
+    "manufactured-materiality-01-03",
+    "manufactured-materiality-01-04",
+    "manufactured-materiality-01-05",
+    "manufactured-materiality-01-06",
+    "manufactured-materiality-01-07",
+    "manufactured-materiality-01-08"
+   ],
+   "videos": []
+  },
+  {
+   "id": "erosion-table",
+   "title": "Erosion Table",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "erosion-table-cover",
+   "body": [
+    {
+     "p": "Erosion plays to the duality of the artificial and organic. Allowing them to exist within a singular expression. The muted form represents the purity of the manufactured; the void. This void is filled with the obscured organic, the abstracted natural. Light reveals the organic through the lens of the manufactured, transforming the absolute to the uncertain. Erosion stands as an embodiment of the duality, allowing each to playfully interact without succumbing to singularity."
+    },
+    {
+     "h": "Table Size: 12\" x 12\" x 23\" | Base Size 30\" x 30\""
+    }
+   ],
+   "images": [
+    "erosion-table-00",
+    "erosion-table-01",
+    "erosion-table-02",
+    "erosion-table-03",
+    "erosion-table-04"
+   ],
+   "videos": []
+  },
+  {
+   "id": "manifold-tectonics",
+   "title": "Manifold Tectonics",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "manifold-tectonics-cover",
+   "body": [],
+   "images": [
+    "manifold-tectonics-00",
+    "manifold-tectonics-01",
+    "manifold-tectonics-02",
+    "manifold-tectonics-03",
+    "manifold-tectonics-04",
+    "manifold-tectonics-05",
+    "manifold-tectonics-06",
+    "manifold-tectonics-07",
+    "manifold-tectonics-08",
+    "manifold-tectonics-09",
+    "manifold-tectonics-10",
+    "manifold-tectonics-11",
+    "manifold-tectonics-12",
+    "manifold-tectonics-13",
+    "manifold-tectonics-14",
+    "manifold-tectonics-15"
+   ],
+   "videos": []
+  },
+  {
+   "id": "memorial-transit-shelter",
+   "title": "Memorial Transit Shelter",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "memorial-transit-shelter-cover",
+   "body": [
+    {
+     "p": "This project, supported by numerous donors for The City of Tempe as a memorial for Mary O’Connor; is an investigation into the usage of parametric design processes, methods of digital fabrication and material adaptation. The goal was to create a generative and flexible retrofit strategy for the City’s existing transit shelters; a strategy that can be utilized to create an infinite number of designs each specific to its context and environment."
+    },
+    {
+     "p": "\"The transit shelter stands as an example of the power of collaborative efforts and the integration of traditional design methodology with new and emerging design and fabrication technologies.\""
+    },
+    {
+     "p": "The shelter design evolved with Architekton through the usage of a parametric design process that allows for generative solutions; ensuring the most appropriate design for any given shelter and its context. Pulling from the immediate context; a diagrid was employed to directly connect the formal nature of the existing site; Tempe City Hall. The diagrid introduces a 3-dimensional grid space that is generative, flexible and creates the initial formal scaffolding upon which the design in generated. Further utilizing parametric design processes, the design evolved to meet specific design parameters such as environmental performance, material efficiency, and code requirements. Through the strict governing of design criteria and parameters; a new process was created that provides a revolutionary way of thinking aesthetics and performance in architectural design."
+    },
+    {
+     "p": "Parametric design is a process based on procedural thinking that enables the expression of parameters and rules that, together, define and clarify the relationship between design intent and design response. Parametric design engenders a new opportunity to utilize emerging technologies to streamline design, fabrication and construction processes; where singular solution-thinking is replaced by procedural-thinking. This allows for unprecedented levels of flexibility and multiplicity of solutions that eliminate the barrier between design and fabrication processes. Parametric design process embeds relationships between elements that are used to manipulate, generate, and inform the design of complex geometries and structures.This process directly streamlines into the logic of how the shelter is actually produced. Using advanced methods of digital modeling, the entire design was digitally pre-fabricated to ensure extreme tolerances and part accuracy. Further leveraging advanced digital processes the shelter was all digitally fabricated with extreme accuracy using a CNC Router."
+    },
+    {
+     "p": "High Density Polyethylene (HDPE) is a class of materials that have been utilized in a variety of applications; this material implies a paradigm shift in architecture and fabrication. Typically used in industrial applications and most commonly in children’s playgrounds; HDPE has superior structural and environmental performance as well as providing unprecedented durability for transit shelters. This material is fully UV stabilized, impact resistant, graffiti proof and will not radiate heat.  In the context of Tempe, these are critical material traits for this application. This material allows real progress in the contemporary desire to unify formal, structural, ornamental and environmental performance systems. Strips of heat formed HDPE comprise the cladding of the structure in a simple wrapping logic, minimizing material and fabrication time. The creative usage of HDPE also allows opportunities in fabrication methodology, assembly, engineering and environmental performance; issues that are not typically addressed in a holistic manner"
+    },
+    {
+     "p": "The transit shelter stands as an example of the power of collaborative efforts and the integration of traditional design methodology with new and emerging design and fabrication technologies. The Mary O’Connor Memorial Transit Shelter is neither a simple expression of material tectonics nor a legible response to contextual forces. As in mathematics, it is a system which generates performative solutions in a fully optimized manner. It's form is not reducible; it can only be associated to a complex set of design and fabrication parameters. Efficiency and simplification define the project as much as the formal, structural and material intelligence."
+    },
+    {
+     "h": "DONORS"
+    },
+    {
+     "p": "Family & Friends of Mary O'Connor, Asteriskos, Architekton, NCounter, Alan Wulkan, Eric Iwersen, Tempe Tarts, Tempe Firefighters, City of Tempe, Urban Solar Corp., 180 Degrees"
+    }
+   ],
+   "images": [
+    "memorial-transit-shelter-00",
+    "memorial-transit-shelter-01",
+    "memorial-transit-shelter-02",
+    "memorial-transit-shelter-03",
+    "memorial-transit-shelter-04",
+    "memorial-transit-shelter-05",
+    "memorial-transit-shelter-07",
+    "memorial-transit-shelter-08",
+    "memorial-transit-shelter-09",
+    "memorial-transit-shelter-10",
+    "memorial-transit-shelter-11",
+    "memorial-transit-shelter-12",
+    "memorial-transit-shelter-13",
+    "memorial-transit-shelter-14",
+    "memorial-transit-shelter-15",
+    "memorial-transit-shelter-16",
+    "memorial-transit-shelter-17",
+    "memorial-transit-shelter-18",
+    "memorial-transit-shelter-19",
+    "memorial-transit-shelter-20",
+    "memorial-transit-shelter-21",
+    "memorial-transit-shelter-22",
+    "memorial-transit-shelter-23",
+    "memorial-transit-shelter-24"
+   ],
+   "videos": [
+    {
+     "type": "vimeo",
+     "id": "111574505",
+     "h": null
+    }
+   ]
+  },
+  {
+   "id": "manufactured-materiality-02",
+   "title": "Manufactured Materiality 02",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "manufactured-materiality-02-cover",
+   "body": [],
+   "images": [
+    "manufactured-materiality-02-00",
+    "manufactured-materiality-02-01",
+    "manufactured-materiality-02-02",
+    "manufactured-materiality-02-03",
+    "manufactured-materiality-02-04"
+   ],
+   "videos": []
+  },
+  {
+   "id": "immuring",
+   "title": "Immuring",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "immuring-cover",
+   "body": [
+    {
+     "p": "The cladding system - the exterior enclosure of a typical suburban home - is re-imagined as a fresco that pushes the third and the fourth dimensions. Immuring is a material study that takes the fresco’s illusive and painterly effects explores them in new scales - between Reas’ artwork and PlusClovers’ architecture. Three prototypes use Corian Exterior cladding, a flat panel material that is etched and formed to shape light and texture. The etching extracts material to create zones of thinner material, allowing for programmed, fiber optic lighting from behind to glow through the material. Using the identical fresco line work, three prototypes use Glass Fiber Reinforced Concrete (GFRC) as an alternative to the Corian cladding. This is fabricated using an additive process that builds up material on a wax mold. As such, these prototypes produce different effects with different means, yet both are nuanced and delicate, actually thin yet appearing tremendously thick."
+    },
+    {
+     "h": "Credit: David Clovers Sci-Arc Gallery 2010"
+    }
+   ],
+   "images": [
+    "immuring-00",
+    "immuring-01",
+    "immuring-02",
+    "immuring-03",
+    "immuring-04",
+    "immuring-05",
+    "immuring-06"
+   ],
+   "videos": []
+  },
+  {
+   "id": "expressive-morphologies",
+   "title": "Expressive Morphologies",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "expressive-morphologies-cover",
+   "body": [],
+   "images": [
+    "expressive-morphologies-00",
+    "expressive-morphologies-01",
+    "expressive-morphologies-02",
+    "expressive-morphologies-03",
+    "expressive-morphologies-04",
+    "expressive-morphologies-05",
+    "expressive-morphologies-06",
+    "expressive-morphologies-07",
+    "expressive-morphologies-08"
+   ],
+   "videos": []
+  },
+  {
+   "id": "moca-pavilion",
+   "title": "MOCA Pavilion",
+   "cat": "fabrication",
+   "client": "Tom Wiscombe Architecture",
+   "cover": "moca-pavilion-cover",
+   "body": [
+    {
+     "p": "This inhabitable pavilion is a study of surface-to-volume transformations, where mass is achieved by pushing into a surface like a fist through a rubber sheet. In this case, chunky objects are pushed into exterior skins, creating volumetric effects on the interior. The perimeter edges of the three components of the piece are razor-thin, creating visual tension between the realms of 2D/flat and 3D/massive. Through the triangular arrangement of the three super-components, the piece also reads as a series of objects nested within an implied outer enclosure. Placing objects inside other objects creates the effect of depth and internalized figuration like in an aquarium"
+    }
+   ],
+   "images": [
+    "moca-pavilion-00",
+    "moca-pavilion-01",
+    "moca-pavilion-02",
+    "moca-pavilion-03",
+    "moca-pavilion-04",
+    "moca-pavilion-05",
+    "moca-pavilion-06",
+    "moca-pavilion-07",
+    "moca-pavilion-08",
+    "moca-pavilion-09"
+   ],
+   "videos": []
+  },
+  {
+   "id": "manufactured-materiality-03",
+   "title": "Manufactured Materiality 03",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "manufactured-materiality-03-cover",
+   "body": [],
+   "images": [
+    "manufactured-materiality-03-00",
+    "manufactured-materiality-03-01",
+    "manufactured-materiality-03-02"
+   ],
+   "videos": []
+  },
+  {
+   "id": "rose-window",
+   "title": "Rose Window",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "rose-window-cover",
+   "body": [],
+   "images": [
+    "rose-window-00",
+    "rose-window-01",
+    "rose-window-02",
+    "rose-window-03",
+    "rose-window-04",
+    "rose-window-05",
+    "rose-window-06",
+    "rose-window-07"
+   ],
+   "videos": []
+  },
+  {
+   "id": "kaledoscope",
+   "title": "KaLEDoscope",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "kaledoscope-cover",
+   "body": [
+    {
+     "p": "KaLEDoscope is a LED based installation with mirrors, LED tape and a camera. The final images are projection mapped into an array of hanging triangles. The guest can choose the patterns across the LEDs via a controller."
+    }
+   ],
+   "images": [
+    "kaledoscope-00",
+    "kaledoscope-01",
+    "kaledoscope-02",
+    "kaledoscope-03",
+    "kaledoscope-04",
+    "kaledoscope-05",
+    "kaledoscope-06",
+    "kaledoscope-07",
+    "kaledoscope-08"
+   ],
+   "videos": []
+  },
+  {
+   "id": "manufactured-materiality-04",
+   "title": "Manufactured Materiality 04",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "manufactured-materiality-04-cover",
+   "body": [],
+   "images": [
+    "manufactured-materiality-04-00",
+    "manufactured-materiality-04-01",
+    "manufactured-materiality-04-02",
+    "manufactured-materiality-04-03",
+    "manufactured-materiality-04-04",
+    "manufactured-materiality-04-05",
+    "manufactured-materiality-04-06",
+    "manufactured-materiality-04-07",
+    "manufactured-materiality-04-08",
+    "manufactured-materiality-04-09",
+    "manufactured-materiality-04-10"
+   ],
+   "videos": []
+  },
+  {
+   "id": "asteriskos-light-diffusion-panel",
+   "title": "Light Diffusion Panel",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "asteriskos-light-diffusion-panel-cover",
+   "body": [],
+   "images": [
+    "asteriskos-light-diffusion-panel-00",
+    "asteriskos-light-diffusion-panel-01",
+    "asteriskos-light-diffusion-panel-02",
+    "asteriskos-light-diffusion-panel-03",
+    "asteriskos-light-diffusion-panel-04",
+    "asteriskos-light-diffusion-panel-05"
+   ],
+   "videos": []
+  },
+  {
+   "id": "faceted-console",
+   "title": "Faceted Console",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "faceted-console-cover",
+   "body": [],
+   "images": [
+    "faceted-console-00",
+    "faceted-console-01",
+    "faceted-console-02",
+    "faceted-console-03",
+    "faceted-console-04",
+    "faceted-console-05",
+    "faceted-console-06",
+    "faceted-console-07",
+    "faceted-console-08",
+    "faceted-console-09"
+   ],
+   "videos": []
+  },
+  {
+   "id": "tetra",
+   "title": "Tetra",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "tetra-cover",
+   "body": [],
+   "images": [
+    "tetra-00",
+    "tetra-01",
+    "tetra-02",
+    "tetra-03",
+    "tetra-04",
+    "tetra-05",
+    "tetra-06",
+    "tetra-07",
+    "tetra-08",
+    "tetra-09",
+    "tetra-10"
+   ],
+   "videos": []
+  },
+  {
+   "id": "duality-table",
+   "title": "Duality Table",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "duality-table-cover",
+   "body": [
+    {
+     "p": "The effortless elegance of the duality table derives from its fluidity of horizontal and vertical lines. The subtle part lines on the legs express the transformation of form and highlight the individuality of the design."
+    },
+    {
+     "p": "The soft lines and curves of the Duality table lend a friendly work-space for all who use it. A resounding coating finishes this design off perfectly and is sure to turn heads. Sophisticated technology integration catapults this table into a league of its own."
+    }
+   ],
+   "images": [
+    "duality-table-00",
+    "duality-table-01",
+    "duality-table-02",
+    "duality-table-03",
+    "duality-table-04",
+    "duality-table-05"
+   ],
+   "videos": []
+  },
+  {
+   "id": "voronoi-stool",
+   "title": "Voronoi Stool",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "voronoi-stool-cover",
+   "body": [],
+   "images": [
+    "voronoi-stool-00",
+    "voronoi-stool-01",
+    "voronoi-stool-02",
+    "voronoi-stool-03"
+   ],
+   "videos": [
+    {
+     "type": "vimeo",
+     "id": "382943390",
+     "h": null
+    }
+   ]
+  },
+  {
+   "id": "carrara-table",
+   "title": "Carrara Table",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "carrara-table-cover",
+   "body": [],
+   "images": [
+    "carrara-table-00",
+    "carrara-table-01",
+    "carrara-table-02",
+    "carrara-table-03"
+   ],
+   "videos": []
+  },
+  {
+   "id": "tree-shelf",
+   "title": "Tree Shelf",
+   "cat": "product",
+   "client": null,
+   "cover": "tree-shelf-cover",
+   "body": [],
+   "images": [
+    "tree-shelf-00",
+    "tree-shelf-01",
+    "tree-shelf-02",
+    "tree-shelf-03"
+   ],
+   "videos": []
+  },
+  {
+   "id": "vi-beam",
+   "title": "VI Beam",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "vi-beam-cover",
+   "body": [],
+   "images": [
+    "vi-beam-00",
+    "vi-beam-01",
+    "vi-beam-02",
+    "vi-beam-03",
+    "vi-beam-04",
+    "vi-beam-05",
+    "vi-beam-06",
+    "vi-beam-07"
+   ],
+   "videos": []
+  },
+  {
+   "id": "hughes",
+   "title": "Hughes",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "hughes-cover",
+   "body": [],
+   "images": [
+    "hughes-00",
+    "hughes-01",
+    "hughes-02",
+    "hughes-03",
+    "hughes-04"
+   ],
+   "videos": []
+  },
+  {
+   "id": "fuse-table",
+   "title": "Fuse Table",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "fuse-table-cover",
+   "body": [
+    {
+     "p": "Built to embody the connectivity that modern hospitals thrive on, this table seeks to redefine conference tables in the digital era of the 21st century. It is supported by two asymmetrical steel legs with a simple, streamline form that fosters collaboration among colleagues."
+    },
+    {
+     "p": "This modern, friendly design features an innovative top made with a colored core, faced in a white nano touch material. A combination never before seen."
+    },
+    {
+     "p": "Data ports are designed in the central vein of the table to ensure everyone is connected."
+    },
+    {
+     "p": "Proud and graceful like the Seattle skyline, this piece is more than a table. It is a destination. It is a place where professionals come together, where all participants in a conversation feel equally heard, respected, understood, and all roads lead to achieving a common goal."
+    }
+   ],
+   "images": [
+    "fuse-table-00",
+    "fuse-table-01",
+    "fuse-table-02",
+    "fuse-table-03",
+    "fuse-table-04",
+    "fuse-table-05",
+    "fuse-table-06",
+    "fuse-table-07"
+   ],
+   "videos": []
+  },
+  {
+   "id": "y-cabs",
+   "title": "YCab",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "y-cabs-cover",
+   "body": [],
+   "images": [
+    "y-cabs-00",
+    "y-cabs-01",
+    "y-cabs-02",
+    "y-cabs-03",
+    "y-cabs-04",
+    "y-cabs-05"
+   ],
+   "videos": []
+  },
+  {
+   "id": "pepper-table",
+   "title": "Pepper Table",
+   "cat": "product",
+   "client": null,
+   "cover": "pepper-table-cover",
+   "body": [
+    {
+     "p": "Based on the Opendesk project by Lynton Pepper known as the “Half Sheet Table”"
+    }
+   ],
+   "images": [
+    "pepper-table-00",
+    "pepper-table-01",
+    "pepper-table-02"
+   ],
+   "videos": []
+  },
+  {
+   "id": "electric-crank-desk",
+   "title": "Electric Crank Desk",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "electric-crank-desk-cover",
+   "body": [],
+   "images": [
+    "electric-crank-desk-00",
+    "electric-crank-desk-01",
+    "electric-crank-desk-02"
+   ],
+   "videos": []
+  },
+  {
+   "id": "audio-console",
+   "title": "Audio Console",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "audio-console-cover",
+   "body": [],
+   "images": [
+    "audio-console-00",
+    "audio-console-01",
+    "audio-console-02",
+    "audio-console-03",
+    "audio-console-04",
+    "audio-console-05"
+   ],
+   "videos": []
+  },
+  {
+   "id": "mira-table",
+   "title": "Mira Table",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "mira-table-cover",
+   "body": [
+    {
+     "p": "The Mira table is thoughtfully designed so all elements work together visually, and mechanically. With tapered baltic birch plywood legs, cased in powdered coated steel. This table will surely make a statement in any room."
+    },
+    {
+     "p": "This clean, modern design, features baltic birch plywood faced by a white nano touch material. An asymmetrical cutout in the middle highlights the beauty and purpose of the design."
+    },
+    {
+     "p": "Strategically placed ports embedded within the top, deliver a unique and highly functional work station."
+    },
+    {
+     "p": "The Mira table represents the backbone of your organization. Sturdy and innovative, you will have the right tool to collaborate with colleagues and work efficiently."
+    }
+   ],
+   "images": [
+    "mira-table-00",
+    "mira-table-01",
+    "mira-table-02",
+    "mira-table-03",
+    "mira-table-04",
+    "mira-table-05",
+    "mira-table-06",
+    "mira-table-07"
+   ],
+   "videos": []
+  },
+  {
+   "id": "90deg",
+   "title": "90Deg",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "90deg-cover",
+   "body": [],
+   "images": [
+    "90deg-00",
+    "90deg-01",
+    "90deg-02",
+    "90deg-03",
+    "90deg-04",
+    "90deg-05",
+    "90deg-06",
+    "90deg-07",
+    "90deg-08",
+    "90deg-09",
+    "90deg-10",
+    "90deg-11"
+   ],
+   "videos": []
+  },
+  {
+   "id": "z-table",
+   "title": "Z Table",
+   "cat": "product",
+   "client": null,
+   "cover": "z-table-cover",
+   "body": [],
+   "images": [
+    "z-table-00",
+    "z-table-01",
+    "z-table-02",
+    "z-table-03",
+    "z-table-04",
+    "z-table-05",
+    "z-table-06",
+    "z-table-07",
+    "z-table-08",
+    "z-table-09",
+    "z-table-10"
+   ],
+   "videos": []
+  },
+  {
+   "id": "digital-hure",
+   "title": "Digital Hure",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "digital-hure-cover",
+   "body": [
+    {
+     "p": "The Digital Hure attempts to play to the juxtaposition of 1900’s French machinery and modern parametric design. As we find ourselves inundated with the digital and always looking toward the future, the Digital Hure is an ode to the past with the optimism of the future. The patterns that are revealed through the design process express a modern digital aesthetic, and move one of our most successful products into a new era. Within the frame work of our timeless classic Hure we set out to use the mathematics of the “Delaunay” and “Voronoi” tessellation to reduce weight while maintaining structural rigidity. By removing approximately 45% of the material from the face we could achieve a 20% weight reduction of the product. The Digital Hure represents the youthful reinvigoration of our designs as we explore new digital processes."
+    }
+   ],
+   "images": [
+    "digital-hure-00",
+    "digital-hure-01",
+    "digital-hure-02",
+    "digital-hure-03",
+    "digital-hure-04",
+    "digital-hure-05",
+    "digital-hure-06",
+    "digital-hure-07",
+    "digital-hure-08"
+   ],
+   "videos": [
+    {
+     "type": "vimeo",
+     "id": "382943493",
+     "h": null
+    }
+   ]
+  },
+  {
+   "id": "tube-table",
+   "title": "Tube Table",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "tube-table-cover",
+   "body": [],
+   "images": [
+    "tube-table-00",
+    "tube-table-01",
+    "tube-table-02"
+   ],
+   "videos": []
+  },
+  {
+   "id": "play-table",
+   "title": "Play Table",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "play-table-cover",
+   "body": [
+    {
+     "p": "Built with a playful foundation, the Alphabet table is sure to leave you feeling nostalgic for the good old days. It is a reminder of why design and learning are fun and that children are the building blocks for the future."
+    }
+   ],
+   "images": [
+    "play-table-00",
+    "play-table-01",
+    "play-table-02",
+    "play-table-03",
+    "play-table-04"
+   ],
+   "videos": []
+  },
+  {
+   "id": "formlabs",
+   "title": "FormLabs",
+   "cat": "product",
+   "client": "Vintage Industrial",
+   "cover": "formlabs-cover",
+   "body": [
+    {
+     "h": "FormLabs Table"
+    }
+   ],
+   "images": [
+    "formlabs-00",
+    "formlabs-01",
+    "formlabs-02",
+    "formlabs-03"
+   ],
+   "videos": []
+  },
+  {
+   "id": "sarajevo-table",
+   "title": "Sarajevo Table",
+   "cat": "product",
+   "client": null,
+   "cover": "sarajevo-table-cover",
+   "body": [
+    {
+     "h": "Design and Steel work by"
+    },
+    {
+     "h": "Benjamin Hall Design"
+    },
+    {
+     "p": "This walnut table spans almost 7 feet in length by subtle increasing in thickness towards the center. I reference the underside of this table as having \"belly”. In addition the chromed steel legs are constructed as one continuous loop, nesting in a groove along the undersides and then jutting down on a slight incline to become the hairpin legs."
+    }
+   ],
+   "images": [
+    "sarajevo-table-00",
+    "sarajevo-table-01",
+    "sarajevo-table-02",
+    "sarajevo-table-03"
+   ],
+   "videos": []
+  },
+  {
+   "id": "fin0",
+   "title": "FIN.0",
+   "cat": "research",
+   "client": null,
+   "cover": "fin0-cover",
+   "body": [
+    {
+     "h": "Robotic Design Interface"
+    },
+    {
+     "p": "FIN.0 is a design platform comprised of repertoires of robotic motion, material logics, tool customization and real-time cinematic techniques networked into a dynamic interface that allows for the design and evaluation of dynamic surfaces and the motion of form."
+    },
+    {
+     "p": "With FIN.0 we are interested in spline geometry and motion, but not in terms of interpolating between state A and B, or the aggregated stasis of single positions derived from a moving body. Instead, we exploit the relationship between moving elements, their rhythm and the potential for multiple expressions within one form… through the choreography of form."
+    },
+    {
+     "p": "Students: Nicholas Barger, Evan Emery, Rangel Karaivanov, Andrew Kragness"
+    },
+    {
+     "h": "Instructor: Peter Testa with Brandon Kruysman, Jonathan Proto"
+    },
+    {
+     "h": "“Choreography of Form”"
+    },
+    {
+     "h": "Robotic Design Platform"
+    }
+   ],
+   "images": [
+    "fin0-00",
+    "fin0-01",
+    "fin0-02",
+    "fin0-03",
+    "fin0-04",
+    "fin0-05",
+    "fin0-06",
+    "fin0-07",
+    "fin0-08",
+    "fin0-09",
+    "fin0-10"
+   ],
+   "videos": [
+    {
+     "type": "vimeo",
+     "id": "54706385",
+     "h": "11ab6f1353"
+    }
+   ]
+  },
+  {
+   "id": "beetle",
+   "title": "Beetle for Rhino",
+   "cat": "research",
+   "client": null,
+   "cover": "beetle-cover",
+   "body": [
+    {
+     "h": "Beetle - Rhino Plugin"
+    },
+    {
+     "p": "Beetle is a production optimization plugin written in Iron Python for Rhino 6 and consists of 20 commands. Through the use of Beetle, we were able to reduce drawing production labor by 50% and double the throughput while completely eliminating human error. Further development is projected to reduce labor by an additional 45%-50% which will allow for an overall 70%-75% reduction in needed labor year after year."
+    },
+    {
+     "h": "Key Features"
+    },
+    {
+     "h": "Automated Part Layout"
+    },
+    {
+     "h": "Dynamic Part System"
+    },
+    {
+     "h": "Unified Project Settings"
+    },
+    {
+     "h": "Automatic Scheduling"
+    },
+    {
+     "h": "Part Labeling System"
+    },
+    {
+     "h": "GUI and UX Design"
+    },
+    {
+     "h": "Main GUI panels were created using ETO"
+    }
+   ],
+   "images": [
+    "beetle-05",
+    "beetle-06",
+    "beetle-07",
+    "beetle-08",
+    "beetle-09",
+    "beetle-10"
+   ],
+   "videos": [
+    {
+     "type": "vimeo",
+     "id": "402285814",
+     "h": "f1686b4cdf"
+    }
+   ]
+  },
+  {
+   "id": "fuzzy-robots",
+   "title": "Fuzzy Robots",
+   "cat": "research",
+   "client": null,
+   "cover": "fuzzy-robots-cover",
+   "body": [
+    {
+     "p": "Looking at the shifting hierarchies of simulation and fabrication through image & geometry, the studio focuses on an image driven WORKFLOW for mixed resolution modeling & fabrication process. Through the exploration of line to surface and surface to volume the image plays between implied form and perceived form."
+    },
+    {
+     "p": "To create this “Fuzzy” object we generate toolpaths through a swarming technique onto our enclosure and super imposing it with the concept of dynamic projection, generating a “misregistration” between the extrusion and the superimposed projection."
+    },
+    {
+     "p": "We want to try and achieve the effect of physical & digital smearing along with augmented behavior of the extrusion. Adding this dynamic projection, opens up the workflow of the project to interact more adequately and in-sync with the digital and physical relation i.e. the back & forth recircle in the workflow, to generate different iterations & all relating to the underlying image."
+    },
+    {
+     "p": "Starting with one of the less explored 'faceted prisms' of Mies's Friedricstrasse and superimposing them on the Mansion House, is our mandrel which is trying to give the enclosure a base for a new-materialism."
+    },
+    {
+     "p": "Another interesting concept explored in the project is the analogue-digital hybridity where the robot calibrates the mandrel with respect to itself to relate to toolpaths & then the produced extrusion is captured through them to retrieve it into the digital."
+    },
+    {
+     "p": "This anomaly in the workflow is the base of the studio and our project."
+    }
+   ],
+   "images": [
+    "fuzzy-robots-00",
+    "fuzzy-robots-01",
+    "fuzzy-robots-02",
+    "fuzzy-robots-03",
+    "fuzzy-robots-04",
+    "fuzzy-robots-05",
+    "fuzzy-robots-06",
+    "fuzzy-robots-07",
+    "fuzzy-robots-08",
+    "fuzzy-robots-09",
+    "fuzzy-robots-10",
+    "fuzzy-robots-11",
+    "fuzzy-robots-12",
+    "fuzzy-robots-13",
+    "fuzzy-robots-14"
+   ],
+   "videos": []
+  },
+  {
+   "id": "workshop-01",
+   "title": "Workshop 01",
+   "cat": "research",
+   "client": null,
+   "cover": "workshop-01-cover",
+   "body": [],
+   "images": [
+    "workshop-01-00",
+    "workshop-01-01",
+    "workshop-01-02",
+    "workshop-01-03",
+    "workshop-01-04",
+    "workshop-01-05",
+    "workshop-01-06",
+    "workshop-01-07",
+    "workshop-01-08"
+   ],
+   "videos": []
+  },
+  {
+   "id": "workshop-02",
+   "title": "Workshop 02",
+   "cat": "research",
+   "client": null,
+   "cover": "workshop-02-cover",
+   "body": [],
+   "images": [
+    "workshop-02-00",
+    "workshop-02-01",
+    "workshop-02-02",
+    "workshop-02-03",
+    "workshop-02-04",
+    "workshop-02-05",
+    "workshop-02-06",
+    "workshop-02-07",
+    "workshop-02-08",
+    "workshop-02-09",
+    "workshop-02-10",
+    "workshop-02-11",
+    "workshop-02-12",
+    "workshop-02-13",
+    "workshop-02-14",
+    "workshop-02-15",
+    "workshop-02-16",
+    "workshop-02-17",
+    "workshop-02-18"
+   ],
+   "videos": []
+  },
+  {
+   "id": "whole-dichotomy",
+   "title": "Whole Dichotomy",
+   "cat": "research",
+   "client": null,
+   "cover": "whole-dichotomy-cover",
+   "body": [],
+   "images": [
+    "whole-dichotomy-00",
+    "whole-dichotomy-01",
+    "whole-dichotomy-02",
+    "whole-dichotomy-03",
+    "whole-dichotomy-04",
+    "whole-dichotomy-05",
+    "whole-dichotomy-06",
+    "whole-dichotomy-07",
+    "whole-dichotomy-08",
+    "whole-dichotomy-09",
+    "whole-dichotomy-10",
+    "whole-dichotomy-11"
+   ],
+   "videos": []
+  },
+  {
+   "id": "swarmal-morphology",
+   "title": "Swarmal Morphology",
+   "cat": "research",
+   "client": null,
+   "cover": "swarmal-morphology-cover",
+   "body": [
+    {
+     "p": "Through the use of swarming logic developed as a form of biomimicry, the code becomes a form generator. Within this system the abstraction of form and formal networks allows for both an architectural-ization and articulation of data. This data is then abstracted and represented through animation to form ephemeral feeling. The growing lines velocity is proportional to the aforementioned biomimicry. The code itself becomes part of the design process, allowing the manipulation of data to alter the final formal logic."
+    },
+    {
+     "p": "Processing code that mimics swarm of birds chasing prey. As they develop lines are drawn between their positions . The sphere representing the bird changes scale to mimic the flapping wings. Also each biod's mass and scale is randomly generated between a range of values to give differentiation to each member of the swarm."
+    },
+    {
+     "p": "Through UDP the processing swarm was input into grasshopper in real time. This allows for a mesh to be developed between attractors. The mesh creates clusters that represent nodes of density. Between each node the abstracted lines connected the localized formal logic."
+    },
+    {
+     "h": "Sci-Arc 3GBX Code Form"
+    },
+    {
+     "h": "Professor Satoru Sugihara"
+    }
+   ],
+   "images": [
+    "swarmal-morphology-00",
+    "swarmal-morphology-01",
+    "swarmal-morphology-02",
+    "swarmal-morphology-03",
+    "swarmal-morphology-04"
+   ],
+   "videos": [
+    {
+     "type": "vimeo",
+     "id": "65344254",
+     "h": null
+    },
+    {
+     "type": "vimeo",
+     "id": "65352878",
+     "h": null
+    }
+   ]
+  },
+  {
+   "id": "mute-form",
+   "title": "Mute Form",
+   "cat": "research",
+   "client": null,
+   "cover": "mute-form-cover",
+   "body": [
+    {
+     "p": "“With the exception of monuments, architecture requires space for inhabitation. If the term monolith is taken literally to suggest material solidity, monolithic architecture would be impossible by definition. However, we understand monolithic to signify monolith-like, and hence to confer a sense of solidity and homogeneity on objects that are not and could not be integrally solid and homogeneous”"
+    },
+    {
+     "h": "Rodolfo Machado and Rudolph El-Khoury, Monolithic Architecture"
+    }
+   ],
+   "images": [
+    "mute-form-00",
+    "mute-form-01",
+    "mute-form-02",
+    "mute-form-03",
+    "mute-form-04",
+    "mute-form-05",
+    "mute-form-06",
+    "mute-form-07",
+    "mute-form-08",
+    "mute-form-09",
+    "mute-form-10"
+   ],
+   "videos": []
+  },
+  {
+   "id": "fabric-form",
+   "title": "Fabric Form",
+   "cat": "research",
+   "client": null,
+   "cover": "fabric-form-cover",
+   "body": [
+    {
+     "p": "We began exploring the potential of pouring a thick solution of water and plaster into the membrane. These tests, realised with nDynamics and finished off in Rhino, consider a play between bulging flexible material and creating a sense of constraint through more rigid components."
+    },
+    {
+     "p": "The next stage of testing involved a more complex system. Because of the relative success of the glove as formwork in the previous test, we decided to keep it for the time being. However, whereas the first iteration was limited to the individual glove shape, the second introduced connections between gloves. This simple addition brought about a considerable layer of complexity and an idea of network that was interesting, but much more difficult to control."
+    },
+    {
+     "p": "The third and final iteration sought to condense and rationalise the discoveries from the previous tests. Although the final object was difficult to extract from the latex and eventually broke, at this stage we gained a considerable amount of control over the material and processes compared to the initial output. The final formwork included a three arm membrane to be poured upside-down - eventually ,it should have been interpreted as a dome-like structure, also suitable for a modular production."
+    },
+    {
+     "p": "Final pour within the formwork. It can be noted how the flat ends of the three legs would be suitable for assembly in a modular fashion. Turning the object upside-down in the desired orientation would create an unusual effect by means of inverting the visual effect of gravity. The most bulged parts would e at the top and sit on thinner legs."
+    }
+   ],
+   "images": [
+    "fabric-form-00",
+    "fabric-form-01",
+    "fabric-form-02",
+    "fabric-form-03",
+    "fabric-form-04",
+    "fabric-form-05",
+    "fabric-form-06",
+    "fabric-form-07",
+    "fabric-form-08",
+    "fabric-form-09",
+    "fabric-form-10",
+    "fabric-form-11"
+   ],
+   "videos": []
+  },
+  {
+   "id": "the-promiscuous-cube",
+   "title": "The Promiscuous Cube",
+   "cat": "research",
+   "client": null,
+   "cover": "the-promiscuous-cube-cover",
+   "body": [
+    {
+     "p": "The promiscuous cube is a part of public square in West Hollywood, California which strives to create both magnificence and openness with a relatively smaller area."
+    },
+    {
+     "p": "The process started with investigative research of architectural and aesthetic application of certain 2D forms created by scripting software which were later turned into 2.5 D. These were further applied onto generic 3D forms before the much traditional shape of the cube was finalized. But instead of all, only one side was decided to be mutilated."
+    },
+    {
+     "p": "This was then hovered a little above the ground to free up space and only a few edges and points were made to strike the ground. These were either in the form of either razor sharp inflections or with soft meandering curves."
+    },
+    {
+     "p": "The resulting form is a contradiction at best, organic yet cubical, open yet in an enclosure. as an experience. It is enhanced further by reflections of the initial drawings projected all over the structure.  It is a project by the duo Varouzhan Torosdamy and Evan Emery."
+    }
+   ],
+   "images": [
+    "the-promiscuous-cube-00",
+    "the-promiscuous-cube-01",
+    "the-promiscuous-cube-02",
+    "the-promiscuous-cube-03",
+    "the-promiscuous-cube-04",
+    "the-promiscuous-cube-05",
+    "the-promiscuous-cube-06",
+    "the-promiscuous-cube-07",
+    "the-promiscuous-cube-08",
+    "the-promiscuous-cube-09",
+    "the-promiscuous-cube-10",
+    "the-promiscuous-cube-11"
+   ],
+   "videos": []
+  },
+  {
+   "id": "house-xi",
+   "title": "House XI",
+   "cat": "research",
+   "client": null,
+   "cover": "house-xi-cover",
+   "body": [],
+   "images": [
+    "house-xi-00",
+    "house-xi-01",
+    "house-xi-02",
+    "house-xi-03",
+    "house-xi-04",
+    "house-xi-05",
+    "house-xi-06",
+    "house-xi-07",
+    "house-xi-08",
+    "house-xi-09",
+    "house-xi-10",
+    "house-xi-11",
+    "house-xi-12",
+    "house-xi-13",
+    "house-xi-14"
+   ],
+   "videos": []
+  },
+  {
+   "id": "incongruous-figures",
+   "title": "Incongruous Figures",
+   "cat": "research",
+   "client": null,
+   "cover": "incongruous-figures-cover",
+   "body": [
+    {
+     "p": "Through the exploration of the optical artwork of Bridget Riley the formal language of the figure begins to be blurred. The visual perception of form speaks as an emerging ontology. Through the use of geometric adjacency along with visually complex patterns the network of geometry begins to read as a single entity."
+    }
+   ],
+   "images": [
+    "incongruous-figures-00",
+    "incongruous-figures-01",
+    "incongruous-figures-02",
+    "incongruous-figures-03",
+    "incongruous-figures-04",
+    "incongruous-figures-05",
+    "incongruous-figures-06"
+   ],
+   "videos": []
+  },
+  {
+   "id": "design-documentation",
+   "title": "Design Documentation",
+   "cat": "research",
+   "client": null,
+   "cover": "design-documentation-cover",
+   "body": [],
+   "images": [
+    "design-documentation-00",
+    "design-documentation-01",
+    "design-documentation-02",
+    "design-documentation-03",
+    "design-documentation-04",
+    "design-documentation-05",
+    "design-documentation-06",
+    "design-documentation-07",
+    "design-documentation-08",
+    "design-documentation-09",
+    "design-documentation-10",
+    "design-documentation-11",
+    "design-documentation-12",
+    "design-documentation-13",
+    "design-documentation-14",
+    "design-documentation-15",
+    "design-documentation-16"
+   ],
+   "videos": []
+  },
+  {
+   "id": "fashion-museum",
+   "title": "Fashion Museum",
+   "cat": "research",
+   "client": null,
+   "cover": "fashion-museum-cover",
+   "body": [],
+   "images": [
+    "fashion-museum-00",
+    "fashion-museum-01",
+    "fashion-museum-02",
+    "fashion-museum-03",
+    "fashion-museum-04",
+    "fashion-museum-05",
+    "fashion-museum-06",
+    "fashion-museum-07",
+    "fashion-museum-08"
+   ],
+   "videos": []
+  },
+  {
+   "id": "dynamic-spatial-configuration",
+   "title": "Dynamic Spatial Configuration",
+   "cat": "research",
+   "client": null,
+   "cover": "dynamic-spatial-configuration-cover",
+   "body": [],
+   "images": [
+    "dynamic-spatial-configuration-00",
+    "dynamic-spatial-configuration-01",
+    "dynamic-spatial-configuration-02",
+    "dynamic-spatial-configuration-03",
+    "dynamic-spatial-configuration-04",
+    "dynamic-spatial-configuration-05",
+    "dynamic-spatial-configuration-06"
+   ],
+   "videos": []
+  },
+  {
+   "id": "asu-rhino-spring-2022",
+   "title": "ASU Rhino & Grasshopper, Spring 2022",
+   "cat": "teaching",
+   "client": null,
+   "cover": "asu-rhino-spring-2022-cover",
+   "body": [
+    {
+     "h": "Form[al] Dictation"
+    },
+    {
+     "p": "Students were asked to design a singular architectural experience for one inhabitant. This small-scale architectural object will serve as a means for ingress, vertical circulation, and reorientation toward a specified view. The simple design parameters allow for students to focus on formal exploration to leverage Rhino’s surface and solids modeling tools"
+    },
+    {
+     "h": "Featured Project By"
+    },
+    {
+     "h": "Cheng Nam Ho"
+    }
+   ],
+   "images": [
+    "asu-rhino-spring-2022-00",
+    "asu-rhino-spring-2022-01",
+    "asu-rhino-spring-2022-02",
+    "asu-rhino-spring-2022-03",
+    "asu-rhino-spring-2022-04",
+    "asu-rhino-spring-2022-05",
+    "asu-rhino-spring-2022-06",
+    "asu-rhino-spring-2022-07",
+    "asu-rhino-spring-2022-08",
+    "asu-rhino-spring-2022-09",
+    "asu-rhino-spring-2022-10",
+    "asu-rhino-spring-2022-11",
+    "asu-rhino-spring-2022-12",
+    "asu-rhino-spring-2022-13",
+    "asu-rhino-spring-2022-14",
+    "asu-rhino-spring-2022-15",
+    "asu-rhino-spring-2022-16",
+    "asu-rhino-spring-2022-17"
+   ],
+   "videos": []
+  },
+  {
+   "id": "asu-421",
+   "title": "ASU ADE 421 Studio",
+   "cat": "teaching",
+   "client": null,
+   "cover": "asu-421-cover",
+   "body": [
+    {
+     "h": "Arizona State University  | ADE 421 Architectural Studio"
+    },
+    {
+     "p": "Creating a new dialog. Architecture is plagued by an ever increasing complexity of process. New digital tools have allowed architects to create entirely new forms with exceedingly complex computational techniques. These forms are no longer dictated by intent but rather, generative processes. Process in itself does not constitute a new architectural language, but rather introduces new methods of informing design intent. Computational processes have created a mentality of 'everything is on the table', relinquishing control and intent to the process. It is the role of the architect to control, and insert intention back into the design process. The conversation between the digital (computational generation) and the analog (process of making) is where architects can regain or reinsert intent."
+    },
+    {
+     "h": "Francisco Diaz | Real Fake"
+    },
+    {
+     "p": "The project aims to explore the realm of actuality and digital manipulation to produce a new reality suspended between the two. By first subtracting elements of an image of an all plywood room and then binding them together with distorted versions of the original images the piece aims to create discourse between real and distorted. Ostensible utilizes machine based algorithms to manipulate distorted imagery and reapplies it in a loop, back into its original context. Later with the use of transparency sheets and then projection mapping, the project was able to further explore digital manipulation of surface with machine based algorithms."
+    },
+    {
+     "h": "Sean Gaspar | Quarries"
+    },
+    {
+     "h": "Michael Anaya | X-Wing"
+    },
+    {
+     "h": "Xiaohan He | Library Proposal"
+    },
+    {
+     "h": "Nicole Bone | Library Proposal"
+    },
+    {
+     "h": "Megan Baker | Library Proposal"
+    }
+   ],
+   "images": [
+    "asu-421-00",
+    "asu-421-01",
+    "asu-421-02",
+    "asu-421-03",
+    "asu-421-04",
+    "asu-421-05",
+    "asu-421-06",
+    "asu-421-07",
+    "asu-421-08",
+    "asu-421-09",
+    "asu-421-10",
+    "asu-421-11",
+    "asu-421-12",
+    "asu-421-13",
+    "asu-421-14",
+    "asu-421-15",
+    "asu-421-16",
+    "asu-421-17",
+    "asu-421-18",
+    "asu-421-19",
+    "asu-421-20",
+    "asu-421-21",
+    "asu-421-22",
+    "asu-421-23",
+    "asu-421-24",
+    "asu-421-25",
+    "asu-421-26",
+    "asu-421-27"
+   ],
+   "videos": []
+  },
+  {
+   "id": "taliesin",
+   "title": "Taliesin School of Architecture",
+   "cat": "teaching",
+   "client": null,
+   "cover": "taliesin-cover",
+   "body": [
+    {
+     "h": "Introduction to Digital Design and Fabrication"
+    },
+    {
+     "p": "This course focuses on the digital technologies that are becoming increasingly common and utilized within the realm of contemporary architectural design."
+    },
+    {
+     "p": "At a time when designers and architects have an ever growing array of new tools at their disposal, there are, as in any period of rapid technological development; conflicting ideas of how new technology should be implemented into current design processes. We will use an array of digital technologies to learn and explore the potential possibilities and downside of integrating these tools into conventional architectural process."
+    },
+    {
+     "p": "To trace the transformations of architectural process and the relevance of digital tools, we will explore the historical and cultural theory and technological development that has led to the proliferation of digital tools within the entire building industry."
+    }
+   ],
+   "images": [
+    "taliesin-00",
+    "taliesin-01",
+    "taliesin-02",
+    "taliesin-03",
+    "taliesin-04",
+    "taliesin-05",
+    "taliesin-06",
+    "taliesin-07",
+    "taliesin-08",
+    "taliesin-09",
+    "taliesin-10",
+    "taliesin-11",
+    "taliesin-12",
+    "taliesin-13",
+    "taliesin-14",
+    "taliesin-15",
+    "taliesin-16",
+    "taliesin-17",
+    "taliesin-18",
+    "taliesin-19",
+    "taliesin-20"
+   ],
+   "videos": []
+  },
+  {
+   "id": "asteriskos-branding",
+   "title": "Asteriskos Branding",
+   "cat": "media",
+   "client": null,
+   "cover": "asteriskos-branding-cover",
+   "body": [
+    {
+     "h": "Asteriskos Brand Identity"
+    },
+    {
+     "h": "Website Development"
+    },
+    {
+     "h": "Logo Development"
+    },
+    {
+     "h": "Business Card Design"
+    },
+    {
+     "h": "Instagram Marketing"
+    },
+    {
+     "h": "Facebook Marketing"
+    },
+    {
+     "h": "Motion Graphics Intro"
+    },
+    {
+     "h": "T-Shirt Design"
+    },
+    {
+     "h": "UX Design"
+    }
+   ],
+   "images": [
+    "asteriskos-branding-00",
+    "asteriskos-branding-01",
+    "asteriskos-branding-02",
+    "asteriskos-branding-03",
+    "asteriskos-branding-04",
+    "asteriskos-branding-05",
+    "asteriskos-branding-06",
+    "asteriskos-branding-07",
+    "asteriskos-branding-08"
+   ],
+   "videos": []
+  },
+  {
+   "id": "vintage-branding",
+   "title": "Vintage Branding",
+   "cat": "media",
+   "client": null,
+   "cover": "vintage-branding-cover",
+   "body": [
+    {
+     "h": "Vintage Industrial Branding"
+    },
+    {
+     "h": "Newsletter Design"
+    },
+    {
+     "h": "Duality Booklet"
+    },
+    {
+     "h": "Fuse Booklet"
+    },
+    {
+     "h": "Bronx Print Advertisement"
+    },
+    {
+     "h": "Social Media Posting"
+    },
+    {
+     "h": "VI Modern Booklet"
+    },
+    {
+     "h": "Assembly Package Cover Design"
+    },
+    {
+     "h": "Website Design : Modern Section"
+    },
+    {
+     "h": "Play Booklet"
+    },
+    {
+     "h": "Mira Booklet"
+    }
+   ],
+   "images": [
+    "vintage-branding-00",
+    "vintage-branding-01",
+    "vintage-branding-02",
+    "vintage-branding-03",
+    "vintage-branding-04",
+    "vintage-branding-05",
+    "vintage-branding-06",
+    "vintage-branding-07",
+    "vintage-branding-08",
+    "vintage-branding-09",
+    "vintage-branding-10",
+    "vintage-branding-11",
+    "vintage-branding-12",
+    "vintage-branding-13",
+    "vintage-branding-14"
+   ],
+   "videos": [
+    {
+     "type": "youtube",
+     "id": "L25MWdyrFhY"
+    },
+    {
+     "type": "youtube",
+     "id": "P77rvcfZYdU"
+    }
+   ]
+  },
+  {
+   "id": "vine-stool",
+   "title": "Vine Stool",
+   "cat": "media",
+   "client": "Vintage Industrial",
+   "cover": "vine-stool-cover",
+   "body": [
+    {
+     "h": "Vine Stool Photography"
+    },
+    {
+     "p": "Designed by MohammadAmir Safari."
+    }
+   ],
+   "images": [
+    "vine-stool-00",
+    "vine-stool-01",
+    "vine-stool-02",
+    "vine-stool-03",
+    "vine-stool-04",
+    "vine-stool-05",
+    "vine-stool-06",
+    "vine-stool-07",
+    "vine-stool-08",
+    "vine-stool-09",
+    "vine-stool-10"
+   ],
+   "videos": []
+  },
+  {
+   "id": "dadash-chair",
+   "title": "Dadash Chair",
+   "cat": "media",
+   "client": "Vintage Industrial",
+   "cover": "dadash-chair-cover",
+   "body": [
+    {
+     "h": "Dadash Lounge Chair Photography"
+    },
+    {
+     "p": "Designed by MohammadAmir Safari."
+    }
+   ],
+   "images": [
+    "dadash-chair-00",
+    "dadash-chair-01",
+    "dadash-chair-02",
+    "dadash-chair-03",
+    "dadash-chair-04",
+    "dadash-chair-05",
+    "dadash-chair-06",
+    "dadash-chair-07"
+   ],
+   "videos": []
+  },
+  {
+   "id": "interactive-vr",
+   "title": "Interactive and virtual reality",
+   "cat": "visualization",
+   "client": null,
+   "cover": "interactive-vr-cover",
+   "body": [
+    {
+     "p": "Real-time interactive tools developed for desktop and VR distribution."
+    }
+   ],
+   "images": [
+    "interactive-vr-00",
+    "interactive-vr-01",
+    "interactive-vr-02",
+    "interactive-vr-03",
+    "interactive-vr-04"
+   ],
+   "videos": [
+    {
+     "type": "vimeo",
+     "id": "382948945",
+     "h": null
+    },
+    {
+     "type": "vimeo",
+     "id": "401694548",
+     "h": null
+    },
+    {
+     "type": "vimeo",
+     "id": "158209004",
+     "h": null
+    }
+   ]
+  },
+  {
+   "id": "architectural-visualization",
+   "title": "Architectural visualization",
+   "cat": "visualization",
+   "client": null,
+   "cover": "architectural-visualization-cover",
+   "body": [
+    {
+     "p": "Photorealistic images and animations created for web and print distribution."
+    }
+   ],
+   "images": [
+    "architectural-visualization-00",
+    "architectural-visualization-01",
+    "architectural-visualization-02",
+    "architectural-visualization-03",
+    "architectural-visualization-04",
+    "architectural-visualization-05",
+    "architectural-visualization-06",
+    "architectural-visualization-07",
+    "architectural-visualization-08",
+    "architectural-visualization-09",
+    "architectural-visualization-10",
+    "architectural-visualization-11"
+   ],
+   "videos": []
+  },
+  {
+   "id": "product-visualization",
+   "title": "Product visualization",
+   "cat": "visualization",
+   "client": null,
+   "cover": "product-visualization-cover",
+   "body": [
+    {
+     "p": "Photorealistic and concept images created for marketing and sales material."
+    }
+   ],
+   "images": [
+    "product-visualization-00",
+    "product-visualization-01",
+    "product-visualization-02",
+    "product-visualization-03",
+    "product-visualization-04",
+    "product-visualization-05",
+    "product-visualization-06",
+    "product-visualization-07",
+    "product-visualization-08",
+    "product-visualization-09",
+    "product-visualization-10",
+    "product-visualization-11",
+    "product-visualization-12",
+    "product-visualization-13",
+    "product-visualization-14"
+   ],
+   "videos": []
+  },
+  {
+   "id": "graphic-design",
+   "title": "Graphic design",
+   "cat": "media",
+   "client": null,
+   "cover": "graphic-design-cover",
+   "body": [
+    {
+     "p": "Print advertising, portfolios and booklets."
+    }
+   ],
+   "images": [
+    "graphic-design-00",
+    "graphic-design-01",
+    "graphic-design-02",
+    "graphic-design-03",
+    "graphic-design-04",
+    "graphic-design-05"
+   ],
+   "videos": []
+  }
+ ],
+ "dims": {
+  "robox-00": [
+   1500,
+   844,
+   0
+  ],
+  "robox-01": [
+   1500,
+   500,
+   0
+  ],
+  "robox-02": [
+   1500,
+   857,
+   0
+  ],
+  "robox-03": [
+   900,
+   422,
+   1
+  ],
+  "robox-04": [
+   1500,
+   1228,
+   0
+  ],
+  "robox-05": [
+   1500,
+   974,
+   0
+  ],
+  "robox-06": [
+   1472,
+   750,
+   0
+  ],
+  "robox-07": [
+   1500,
+   1000,
+   0
+  ],
+  "robox-08": [
+   1500,
+   1200,
+   0
+  ],
+  "robox-09": [
+   1500,
+   1000,
+   0
+  ],
+  "robox-10": [
+   1500,
+   1125,
+   0
+  ],
+  "robox-11": [
+   1500,
+   866,
+   0
+  ],
+  "robox-12": [
+   1500,
+   813,
+   0
+  ],
+  "robox-13": [
+   1500,
+   1000,
+   0
+  ],
+  "robox-14": [
+   1500,
+   1000,
+   0
+  ],
+  "robox-cover": [
+   1500,
+   554,
+   0
+  ],
+  "yeasayer-crystalline-stage-00": [
+   850,
+   567,
+   0
+  ],
+  "yeasayer-crystalline-stage-01": [
+   1500,
+   1000,
+   0
+  ],
+  "yeasayer-crystalline-stage-02": [
+   850,
+   567,
+   0
+  ],
+  "yeasayer-crystalline-stage-03": [
+   1000,
+   667,
+   0
+  ],
+  "yeasayer-crystalline-stage-04": [
+   1280,
+   720,
+   0
+  ],
+  "yeasayer-crystalline-stage-05": [
+   1500,
+   1125,
+   0
+  ],
+  "yeasayer-crystalline-stage-06": [
+   850,
+   567,
+   0
+  ],
+  "yeasayer-crystalline-stage-07": [
+   850,
+   567,
+   0
+  ],
+  "yeasayer-crystalline-stage-08": [
+   850,
+   567,
+   0
+  ],
+  "yeasayer-crystalline-stage-09": [
+   850,
+   567,
+   0
+  ],
+  "yeasayer-crystalline-stage-10": [
+   850,
+   567,
+   0
+  ],
+  "yeasayer-crystalline-stage-11": [
+   1250,
+   1667,
+   0
+  ],
+  "yeasayer-crystalline-stage-cover": [
+   850,
+   567,
+   0
+  ],
+  "manufactured-materiality-01-00": [
+   1500,
+   1000,
+   0
+  ],
+  "manufactured-materiality-01-01": [
+   500,
+   333,
+   0
+  ],
+  "manufactured-materiality-01-02": [
+   1500,
+   1000,
+   0
+  ],
+  "manufactured-materiality-01-03": [
+   1500,
+   1000,
+   0
+  ],
+  "manufactured-materiality-01-04": [
+   1500,
+   925,
+   0
+  ],
+  "manufactured-materiality-01-05": [
+   500,
+   333,
+   0
+  ],
+  "manufactured-materiality-01-06": [
+   1500,
+   1000,
+   0
+  ],
+  "manufactured-materiality-01-07": [
+   1500,
+   1000,
+   0
+  ],
+  "manufactured-materiality-01-08": [
+   1500,
+   779,
+   0
+  ],
+  "manufactured-materiality-01-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "erosion-table-00": [
+   1500,
+   1000,
+   0
+  ],
+  "erosion-table-01": [
+   1500,
+   1000,
+   0
+  ],
+  "erosion-table-02": [
+   1500,
+   1000,
+   0
+  ],
+  "erosion-table-03": [
+   1243,
+   933,
+   0
+  ],
+  "erosion-table-04": [
+   718,
+   404,
+   1
+  ],
+  "erosion-table-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "manifold-tectonics-00": [
+   850,
+   850,
+   0
+  ],
+  "manifold-tectonics-01": [
+   850,
+   850,
+   0
+  ],
+  "manifold-tectonics-02": [
+   850,
+   317,
+   0
+  ],
+  "manifold-tectonics-03": [
+   850,
+   258,
+   0
+  ],
+  "manifold-tectonics-04": [
+   850,
+   317,
+   0
+  ],
+  "manifold-tectonics-05": [
+   850,
+   258,
+   0
+  ],
+  "manifold-tectonics-06": [
+   850,
+   258,
+   0
+  ],
+  "manifold-tectonics-07": [
+   850,
+   258,
+   0
+  ],
+  "manifold-tectonics-08": [
+   850,
+   399,
+   0
+  ],
+  "manifold-tectonics-09": [
+   850,
+   557,
+   0
+  ],
+  "manifold-tectonics-10": [
+   850,
+   258,
+   0
+  ],
+  "manifold-tectonics-11": [
+   850,
+   850,
+   0
+  ],
+  "manifold-tectonics-12": [
+   850,
+   258,
+   0
+  ],
+  "manifold-tectonics-13": [
+   850,
+   258,
+   0
+  ],
+  "manifold-tectonics-14": [
+   850,
+   850,
+   0
+  ],
+  "manifold-tectonics-15": [
+   850,
+   570,
+   0
+  ],
+  "manifold-tectonics-cover": [
+   555,
+   370,
+   0
+  ],
+  "memorial-transit-shelter-00": [
+   1500,
+   1000,
+   0
+  ],
+  "memorial-transit-shelter-01": [
+   1500,
+   1000,
+   0
+  ],
+  "memorial-transit-shelter-02": [
+   1500,
+   1000,
+   0
+  ],
+  "memorial-transit-shelter-03": [
+   1500,
+   1000,
+   0
+  ],
+  "memorial-transit-shelter-04": [
+   1500,
+   1000,
+   0
+  ],
+  "memorial-transit-shelter-05": [
+   1500,
+   1000,
+   0
+  ],
+  "memorial-transit-shelter-07": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-08": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-09": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-10": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-11": [
+   1500,
+   823,
+   0
+  ],
+  "memorial-transit-shelter-12": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-13": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-14": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-15": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-16": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-17": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-18": [
+   1500,
+   1158,
+   0
+  ],
+  "memorial-transit-shelter-19": [
+   500,
+   281,
+   1
+  ],
+  "memorial-transit-shelter-20": [
+   1500,
+   1000,
+   0
+  ],
+  "memorial-transit-shelter-21": [
+   1500,
+   1000,
+   0
+  ],
+  "memorial-transit-shelter-22": [
+   1500,
+   1000,
+   0
+  ],
+  "memorial-transit-shelter-23": [
+   1500,
+   1000,
+   0
+  ],
+  "memorial-transit-shelter-24": [
+   1500,
+   971,
+   0
+  ],
+  "memorial-transit-shelter-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "manufactured-materiality-02-00": [
+   1500,
+   1000,
+   0
+  ],
+  "manufactured-materiality-02-01": [
+   1382,
+   1036,
+   0
+  ],
+  "manufactured-materiality-02-02": [
+   1380,
+   1035,
+   0
+  ],
+  "manufactured-materiality-02-03": [
+   1500,
+   844,
+   0
+  ],
+  "manufactured-materiality-02-04": [
+   1500,
+   844,
+   0
+  ],
+  "manufactured-materiality-02-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "immuring-00": [
+   850,
+   568,
+   0
+  ],
+  "immuring-01": [
+   850,
+   568,
+   0
+  ],
+  "immuring-02": [
+   850,
+   568,
+   0
+  ],
+  "immuring-03": [
+   850,
+   568,
+   0
+  ],
+  "immuring-04": [
+   850,
+   568,
+   0
+  ],
+  "immuring-05": [
+   850,
+   568,
+   0
+  ],
+  "immuring-06": [
+   850,
+   568,
+   0
+  ],
+  "immuring-cover": [
+   850,
+   568,
+   0
+  ],
+  "expressive-morphologies-00": [
+   1500,
+   1000,
+   0
+  ],
+  "expressive-morphologies-01": [
+   750,
+   1125,
+   0
+  ],
+  "expressive-morphologies-02": [
+   1500,
+   1000,
+   0
+  ],
+  "expressive-morphologies-03": [
+   500,
+   667,
+   0
+  ],
+  "expressive-morphologies-04": [
+   1000,
+   1333,
+   0
+  ],
+  "expressive-morphologies-05": [
+   750,
+   500,
+   0
+  ],
+  "expressive-morphologies-06": [
+   1500,
+   814,
+   0
+  ],
+  "expressive-morphologies-07": [
+   1500,
+   810,
+   0
+  ],
+  "expressive-morphologies-08": [
+   1500,
+   809,
+   0
+  ],
+  "expressive-morphologies-cover": [
+   1439,
+   959,
+   0
+  ],
+  "moca-pavilion-00": [
+   750,
+   1125,
+   0
+  ],
+  "moca-pavilion-01": [
+   750,
+   1125,
+   0
+  ],
+  "moca-pavilion-02": [
+   1500,
+   1000,
+   0
+  ],
+  "moca-pavilion-03": [
+   1500,
+   1000,
+   0
+  ],
+  "moca-pavilion-04": [
+   1500,
+   813,
+   0
+  ],
+  "moca-pavilion-05": [
+   1500,
+   813,
+   0
+  ],
+  "moca-pavilion-06": [
+   1500,
+   1000,
+   0
+  ],
+  "moca-pavilion-07": [
+   750,
+   1086,
+   0
+  ],
+  "moca-pavilion-08": [
+   1500,
+   1000,
+   0
+  ],
+  "moca-pavilion-09": [
+   1500,
+   1000,
+   0
+  ],
+  "moca-pavilion-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "manufactured-materiality-03-00": [
+   1500,
+   1080,
+   0
+  ],
+  "manufactured-materiality-03-01": [
+   1500,
+   989,
+   0
+  ],
+  "manufactured-materiality-03-02": [
+   1500,
+   1000,
+   0
+  ],
+  "manufactured-materiality-03-cover": [
+   1500,
+   989,
+   0
+  ],
+  "rose-window-00": [
+   850,
+   487,
+   0
+  ],
+  "rose-window-01": [
+   850,
+   676,
+   0
+  ],
+  "rose-window-02": [
+   850,
+   690,
+   0
+  ],
+  "rose-window-03": [
+   850,
+   350,
+   0
+  ],
+  "rose-window-04": [
+   850,
+   850,
+   0
+  ],
+  "rose-window-05": [
+   850,
+   570,
+   0
+  ],
+  "rose-window-06": [
+   850,
+   570,
+   0
+  ],
+  "rose-window-07": [
+   850,
+   570,
+   0
+  ],
+  "rose-window-cover": [
+   730,
+   487,
+   0
+  ],
+  "kaledoscope-00": [
+   800,
+   450,
+   1
+  ],
+  "kaledoscope-01": [
+   1500,
+   1000,
+   0
+  ],
+  "kaledoscope-02": [
+   1500,
+   1000,
+   0
+  ],
+  "kaledoscope-03": [
+   1500,
+   1125,
+   0
+  ],
+  "kaledoscope-04": [
+   1500,
+   1125,
+   0
+  ],
+  "kaledoscope-05": [
+   1500,
+   1125,
+   0
+  ],
+  "kaledoscope-06": [
+   1500,
+   1000,
+   0
+  ],
+  "kaledoscope-07": [
+   1500,
+   1125,
+   0
+  ],
+  "kaledoscope-08": [
+   1500,
+   1361,
+   0
+  ],
+  "kaledoscope-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "manufactured-materiality-04-00": [
+   1500,
+   574,
+   0
+  ],
+  "manufactured-materiality-04-01": [
+   1400,
+   509,
+   0
+  ],
+  "manufactured-materiality-04-02": [
+   1400,
+   509,
+   0
+  ],
+  "manufactured-materiality-04-03": [
+   1400,
+   509,
+   0
+  ],
+  "manufactured-materiality-04-04": [
+   1400,
+   509,
+   0
+  ],
+  "manufactured-materiality-04-05": [
+   1400,
+   509,
+   0
+  ],
+  "manufactured-materiality-04-06": [
+   1400,
+   509,
+   0
+  ],
+  "manufactured-materiality-04-07": [
+   1400,
+   509,
+   0
+  ],
+  "manufactured-materiality-04-08": [
+   1400,
+   509,
+   0
+  ],
+  "manufactured-materiality-04-09": [
+   1400,
+   509,
+   0
+  ],
+  "manufactured-materiality-04-10": [
+   1400,
+   509,
+   0
+  ],
+  "manufactured-materiality-04-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "asteriskos-light-diffusion-panel-00": [
+   1500,
+   1013,
+   0
+  ],
+  "asteriskos-light-diffusion-panel-01": [
+   1500,
+   1000,
+   0
+  ],
+  "asteriskos-light-diffusion-panel-02": [
+   1500,
+   801,
+   0
+  ],
+  "asteriskos-light-diffusion-panel-03": [
+   1500,
+   1125,
+   0
+  ],
+  "asteriskos-light-diffusion-panel-04": [
+   750,
+   1125,
+   0
+  ],
+  "asteriskos-light-diffusion-panel-05": [
+   750,
+   1125,
+   0
+  ],
+  "asteriskos-light-diffusion-panel-cover": [
+   749,
+   499,
+   0
+  ],
+  "faceted-console-00": [
+   1500,
+   1000,
+   0
+  ],
+  "faceted-console-01": [
+   1500,
+   1000,
+   0
+  ],
+  "faceted-console-02": [
+   1500,
+   1000,
+   0
+  ],
+  "faceted-console-03": [
+   1500,
+   1000,
+   0
+  ],
+  "faceted-console-04": [
+   1500,
+   1000,
+   0
+  ],
+  "faceted-console-05": [
+   1500,
+   844,
+   0
+  ],
+  "faceted-console-06": [
+   1500,
+   844,
+   0
+  ],
+  "faceted-console-07": [
+   1500,
+   844,
+   0
+  ],
+  "faceted-console-08": [
+   1500,
+   844,
+   0
+  ],
+  "faceted-console-09": [
+   1500,
+   844,
+   0
+  ],
+  "faceted-console-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "tetra-00": [
+   1500,
+   1000,
+   0
+  ],
+  "tetra-01": [
+   1500,
+   1000,
+   0
+  ],
+  "tetra-02": [
+   1500,
+   1000,
+   0
+  ],
+  "tetra-03": [
+   1500,
+   1000,
+   0
+  ],
+  "tetra-04": [
+   1500,
+   1000,
+   0
+  ],
+  "tetra-05": [
+   1500,
+   1500,
+   0
+  ],
+  "tetra-06": [
+   1500,
+   1500,
+   0
+  ],
+  "tetra-07": [
+   1500,
+   1500,
+   0
+  ],
+  "tetra-08": [
+   1500,
+   1500,
+   0
+  ],
+  "tetra-09": [
+   1500,
+   1500,
+   0
+  ],
+  "tetra-10": [
+   1500,
+   1500,
+   0
+  ],
+  "tetra-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "duality-table-00": [
+   1500,
+   1002,
+   0
+  ],
+  "duality-table-01": [
+   1500,
+   796,
+   0
+  ],
+  "duality-table-02": [
+   1500,
+   1159,
+   0
+  ],
+  "duality-table-03": [
+   1500,
+   1159,
+   0
+  ],
+  "duality-table-04": [
+   1500,
+   1159,
+   0
+  ],
+  "duality-table-05": [
+   1500,
+   1159,
+   0
+  ],
+  "duality-table-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "voronoi-stool-00": [
+   1500,
+   1971,
+   0
+  ],
+  "voronoi-stool-01": [
+   1500,
+   844,
+   0
+  ],
+  "voronoi-stool-02": [
+   1500,
+   844,
+   0
+  ],
+  "voronoi-stool-03": [
+   1500,
+   844,
+   0
+  ],
+  "voronoi-stool-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "carrara-table-00": [
+   1500,
+   844,
+   0
+  ],
+  "carrara-table-01": [
+   600,
+   338,
+   1
+  ],
+  "carrara-table-02": [
+   1500,
+   844,
+   0
+  ],
+  "carrara-table-03": [
+   600,
+   338,
+   1
+  ],
+  "carrara-table-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "tree-shelf-00": [
+   1500,
+   1875,
+   0
+  ],
+  "tree-shelf-01": [
+   500,
+   375,
+   1
+  ],
+  "tree-shelf-02": [
+   500,
+   281,
+   1
+  ],
+  "tree-shelf-03": [
+   1500,
+   845,
+   0
+  ],
+  "tree-shelf-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "vi-beam-00": [
+   1500,
+   670,
+   0
+  ],
+  "vi-beam-01": [
+   1500,
+   1000,
+   0
+  ],
+  "vi-beam-02": [
+   1500,
+   1000,
+   0
+  ],
+  "vi-beam-03": [
+   1500,
+   1000,
+   0
+  ],
+  "vi-beam-04": [
+   1500,
+   1000,
+   0
+  ],
+  "vi-beam-05": [
+   1500,
+   844,
+   0
+  ],
+  "vi-beam-06": [
+   1500,
+   844,
+   0
+  ],
+  "vi-beam-07": [
+   1500,
+   844,
+   0
+  ],
+  "vi-beam-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "hughes-00": [
+   1500,
+   1000,
+   0
+  ],
+  "hughes-01": [
+   1333,
+   2000,
+   0
+  ],
+  "hughes-02": [
+   1500,
+   1000,
+   0
+  ],
+  "hughes-03": [
+   1500,
+   1000,
+   0
+  ],
+  "hughes-04": [
+   1333,
+   2000,
+   0
+  ],
+  "hughes-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "fuse-table-00": [
+   1500,
+   958,
+   0
+  ],
+  "fuse-table-01": [
+   1500,
+   739,
+   0
+  ],
+  "fuse-table-02": [
+   1500,
+   1159,
+   0
+  ],
+  "fuse-table-03": [
+   1500,
+   1159,
+   0
+  ],
+  "fuse-table-04": [
+   1500,
+   1159,
+   0
+  ],
+  "fuse-table-05": [
+   1500,
+   1159,
+   0
+  ],
+  "fuse-table-06": [
+   1500,
+   1159,
+   0
+  ],
+  "fuse-table-07": [
+   1500,
+   1159,
+   0
+  ],
+  "fuse-table-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "y-cabs-00": [
+   1500,
+   1159,
+   0
+  ],
+  "y-cabs-01": [
+   1500,
+   1159,
+   0
+  ],
+  "y-cabs-02": [
+   1500,
+   1159,
+   0
+  ],
+  "y-cabs-03": [
+   1500,
+   1159,
+   0
+  ],
+  "y-cabs-04": [
+   1500,
+   1159,
+   0
+  ],
+  "y-cabs-05": [
+   1500,
+   961,
+   0
+  ],
+  "y-cabs-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "pepper-table-00": [
+   1024,
+   689,
+   0
+  ],
+  "pepper-table-01": [
+   1500,
+   844,
+   0
+  ],
+  "pepper-table-02": [
+   1500,
+   1500,
+   0
+  ],
+  "pepper-table-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "electric-crank-desk-00": [
+   900,
+   600,
+   1
+  ],
+  "electric-crank-desk-01": [
+   1500,
+   1000,
+   0
+  ],
+  "electric-crank-desk-02": [
+   600,
+   338,
+   1
+  ],
+  "electric-crank-desk-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "audio-console-00": [
+   1500,
+   623,
+   0
+  ],
+  "audio-console-01": [
+   1500,
+   1500,
+   0
+  ],
+  "audio-console-02": [
+   1500,
+   1000,
+   0
+  ],
+  "audio-console-03": [
+   1500,
+   1500,
+   0
+  ],
+  "audio-console-04": [
+   1500,
+   1159,
+   0
+  ],
+  "audio-console-05": [
+   1500,
+   1159,
+   0
+  ],
+  "audio-console-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "mira-table-00": [
+   1500,
+   923,
+   0
+  ],
+  "mira-table-01": [
+   1500,
+   724,
+   0
+  ],
+  "mira-table-02": [
+   1500,
+   1159,
+   0
+  ],
+  "mira-table-03": [
+   1500,
+   1159,
+   0
+  ],
+  "mira-table-04": [
+   1500,
+   1159,
+   0
+  ],
+  "mira-table-05": [
+   1500,
+   1159,
+   0
+  ],
+  "mira-table-06": [
+   1500,
+   1159,
+   0
+  ],
+  "mira-table-07": [
+   1500,
+   1159,
+   0
+  ],
+  "mira-table-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "90deg-00": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-01": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-02": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-03": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-04": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-05": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-06": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-07": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-08": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-09": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-10": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-11": [
+   1500,
+   844,
+   0
+  ],
+  "90deg-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "z-table-00": [
+   1500,
+   844,
+   0
+  ],
+  "z-table-01": [
+   850,
+   481,
+   0
+  ],
+  "z-table-02": [
+   850,
+   366,
+   0
+  ],
+  "z-table-03": [
+   850,
+   376,
+   0
+  ],
+  "z-table-04": [
+   850,
+   600,
+   0
+  ],
+  "z-table-05": [
+   850,
+   500,
+   0
+  ],
+  "z-table-06": [
+   850,
+   500,
+   0
+  ],
+  "z-table-07": [
+   850,
+   500,
+   0
+  ],
+  "z-table-08": [
+   850,
+   850,
+   0
+  ],
+  "z-table-09": [
+   850,
+   500,
+   0
+  ],
+  "z-table-10": [
+   850,
+   560,
+   0
+  ],
+  "z-table-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "digital-hure-00": [
+   1500,
+   1159,
+   0
+  ],
+  "digital-hure-01": [
+   1500,
+   844,
+   0
+  ],
+  "digital-hure-02": [
+   1500,
+   1000,
+   0
+  ],
+  "digital-hure-03": [
+   1500,
+   1000,
+   0
+  ],
+  "digital-hure-04": [
+   1500,
+   1000,
+   0
+  ],
+  "digital-hure-05": [
+   1500,
+   844,
+   0
+  ],
+  "digital-hure-06": [
+   1500,
+   1000,
+   0
+  ],
+  "digital-hure-07": [
+   1500,
+   1000,
+   0
+  ],
+  "digital-hure-08": [
+   1500,
+   1000,
+   0
+  ],
+  "digital-hure-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "tube-table-00": [
+   1500,
+   623,
+   0
+  ],
+  "tube-table-01": [
+   1500,
+   844,
+   0
+  ],
+  "tube-table-02": [
+   1500,
+   844,
+   0
+  ],
+  "tube-table-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "play-table-00": [
+   1500,
+   1000,
+   0
+  ],
+  "play-table-01": [
+   1500,
+   1000,
+   0
+  ],
+  "play-table-02": [
+   1500,
+   641,
+   0
+  ],
+  "play-table-03": [
+   1500,
+   1159,
+   0
+  ],
+  "play-table-04": [
+   1500,
+   1159,
+   0
+  ],
+  "play-table-cover": [
+   1110,
+   740,
+   0
+  ],
+  "formlabs-00": [
+   1500,
+   1159,
+   0
+  ],
+  "formlabs-01": [
+   1500,
+   1159,
+   0
+  ],
+  "formlabs-02": [
+   1500,
+   1159,
+   0
+  ],
+  "formlabs-03": [
+   1500,
+   1159,
+   0
+  ],
+  "formlabs-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "sarajevo-table-00": [
+   1500,
+   843,
+   0
+  ],
+  "sarajevo-table-01": [
+   1500,
+   843,
+   0
+  ],
+  "sarajevo-table-02": [
+   1500,
+   871,
+   0
+  ],
+  "sarajevo-table-03": [
+   1500,
+   843,
+   0
+  ],
+  "sarajevo-table-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "fin0-00": [
+   1500,
+   996,
+   0
+  ],
+  "fin0-01": [
+   1500,
+   996,
+   0
+  ],
+  "fin0-02": [
+   1440,
+   809,
+   0
+  ],
+  "fin0-03": [
+   1500,
+   844,
+   0
+  ],
+  "fin0-04": [
+   1500,
+   1000,
+   0
+  ],
+  "fin0-05": [
+   1500,
+   1000,
+   0
+  ],
+  "fin0-06": [
+   1500,
+   996,
+   0
+  ],
+  "fin0-07": [
+   1280,
+   720,
+   0
+  ],
+  "fin0-08": [
+   1280,
+   960,
+   0
+  ],
+  "fin0-09": [
+   1280,
+   960,
+   0
+  ],
+  "fin0-10": [
+   1500,
+   844,
+   0
+  ],
+  "fin0-cover": [
+   1500,
+   996,
+   0
+  ],
+  "beetle-05": [
+   1500,
+   794,
+   0
+  ],
+  "beetle-06": [
+   1446,
+   201,
+   0
+  ],
+  "beetle-07": [
+   1394,
+   2000,
+   0
+  ],
+  "beetle-08": [
+   827,
+   400,
+   0
+  ],
+  "beetle-09": [
+   685,
+   295,
+   0
+  ],
+  "beetle-10": [
+   1188,
+   1290,
+   0
+  ],
+  "beetle-cover": [
+   1500,
+   659,
+   0
+  ],
+  "fuzzy-robots-00": [
+   1500,
+   844,
+   0
+  ],
+  "fuzzy-robots-01": [
+   1011,
+   1674,
+   0
+  ],
+  "fuzzy-robots-02": [
+   1500,
+   1026,
+   0
+  ],
+  "fuzzy-robots-03": [
+   1500,
+   844,
+   0
+  ],
+  "fuzzy-robots-04": [
+   1294,
+   2000,
+   0
+  ],
+  "fuzzy-robots-05": [
+   1294,
+   2000,
+   0
+  ],
+  "fuzzy-robots-06": [
+   1294,
+   2000,
+   0
+  ],
+  "fuzzy-robots-07": [
+   1294,
+   2000,
+   0
+  ],
+  "fuzzy-robots-08": [
+   1294,
+   2000,
+   0
+  ],
+  "fuzzy-robots-09": [
+   1294,
+   2000,
+   0
+  ],
+  "fuzzy-robots-10": [
+   600,
+   338,
+   1
+  ],
+  "fuzzy-robots-11": [
+   600,
+   338,
+   1
+  ],
+  "fuzzy-robots-12": [
+   600,
+   338,
+   1
+  ],
+  "fuzzy-robots-13": [
+   1500,
+   671,
+   0
+  ],
+  "fuzzy-robots-14": [
+   1333,
+   2000,
+   0
+  ],
+  "fuzzy-robots-cover": [
+   1500,
+   1026,
+   0
+  ],
+  "workshop-01-00": [
+   1500,
+   1000,
+   0
+  ],
+  "workshop-01-01": [
+   700,
+   394,
+   1
+  ],
+  "workshop-01-02": [
+   700,
+   394,
+   1
+  ],
+  "workshop-01-03": [
+   700,
+   394,
+   1
+  ],
+  "workshop-01-04": [
+   1500,
+   844,
+   0
+  ],
+  "workshop-01-05": [
+   1500,
+   844,
+   0
+  ],
+  "workshop-01-06": [
+   1500,
+   1007,
+   0
+  ],
+  "workshop-01-07": [
+   1500,
+   1007,
+   0
+  ],
+  "workshop-01-08": [
+   1500,
+   1007,
+   0
+  ],
+  "workshop-01-cover": [
+   1500,
+   659,
+   0
+  ],
+  "workshop-02-00": [
+   1500,
+   1500,
+   0
+  ],
+  "workshop-02-01": [
+   1500,
+   1500,
+   0
+  ],
+  "workshop-02-02": [
+   1500,
+   1500,
+   0
+  ],
+  "workshop-02-03": [
+   1500,
+   1500,
+   0
+  ],
+  "workshop-02-04": [
+   1500,
+   1000,
+   0
+  ],
+  "workshop-02-05": [
+   1500,
+   1500,
+   0
+  ],
+  "workshop-02-06": [
+   1500,
+   1000,
+   0
+  ],
+  "workshop-02-07": [
+   1500,
+   1500,
+   0
+  ],
+  "workshop-02-08": [
+   1500,
+   1000,
+   0
+  ],
+  "workshop-02-09": [
+   1500,
+   1159,
+   0
+  ],
+  "workshop-02-10": [
+   1500,
+   1000,
+   0
+  ],
+  "workshop-02-11": [
+   1500,
+   1000,
+   0
+  ],
+  "workshop-02-12": [
+   1500,
+   637,
+   0
+  ],
+  "workshop-02-13": [
+   1333,
+   2000,
+   0
+  ],
+  "workshop-02-14": [
+   700,
+   394,
+   1
+  ],
+  "workshop-02-15": [
+   1500,
+   1000,
+   0
+  ],
+  "workshop-02-16": [
+   1500,
+   636,
+   0
+  ],
+  "workshop-02-17": [
+   1500,
+   1000,
+   0
+  ],
+  "workshop-02-18": [
+   700,
+   394,
+   1
+  ],
+  "workshop-02-cover": [
+   1500,
+   502,
+   0
+  ],
+  "whole-dichotomy-00": [
+   1500,
+   875,
+   0
+  ],
+  "whole-dichotomy-01": [
+   1500,
+   626,
+   0
+  ],
+  "whole-dichotomy-02": [
+   1500,
+   626,
+   0
+  ],
+  "whole-dichotomy-03": [
+   1500,
+   1124,
+   0
+  ],
+  "whole-dichotomy-04": [
+   1500,
+   802,
+   0
+  ],
+  "whole-dichotomy-05": [
+   1500,
+   321,
+   0
+  ],
+  "whole-dichotomy-06": [
+   600,
+   338,
+   1
+  ],
+  "whole-dichotomy-07": [
+   1500,
+   1000,
+   0
+  ],
+  "whole-dichotomy-08": [
+   622,
+   2000,
+   0
+  ],
+  "whole-dichotomy-09": [
+   1280,
+   1920,
+   0
+  ],
+  "whole-dichotomy-10": [
+   1246,
+   1920,
+   0
+  ],
+  "whole-dichotomy-11": [
+   1280,
+   1920,
+   0
+  ],
+  "whole-dichotomy-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "swarmal-morphology-00": [
+   1500,
+   1000,
+   0
+  ],
+  "swarmal-morphology-01": [
+   1500,
+   1479,
+   0
+  ],
+  "swarmal-morphology-02": [
+   1500,
+   994,
+   0
+  ],
+  "swarmal-morphology-03": [
+   750,
+   1075,
+   0
+  ],
+  "swarmal-morphology-04": [
+   1500,
+   1000,
+   0
+  ],
+  "swarmal-morphology-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "mute-form-00": [
+   600,
+   400,
+   0
+  ],
+  "mute-form-01": [
+   1500,
+   1867,
+   0
+  ],
+  "mute-form-02": [
+   1442,
+   2000,
+   0
+  ],
+  "mute-form-03": [
+   1500,
+   1483,
+   0
+  ],
+  "mute-form-04": [
+   1500,
+   937,
+   0
+  ],
+  "mute-form-05": [
+   1500,
+   1197,
+   0
+  ],
+  "mute-form-06": [
+   1500,
+   774,
+   0
+  ],
+  "mute-form-07": [
+   1500,
+   774,
+   0
+  ],
+  "mute-form-08": [
+   1500,
+   774,
+   0
+  ],
+  "mute-form-09": [
+   1500,
+   1000,
+   0
+  ],
+  "mute-form-10": [
+   1333,
+   2000,
+   0
+  ],
+  "mute-form-cover": [
+   1000,
+   667,
+   0
+  ],
+  "fabric-form-00": [
+   1500,
+   1473,
+   0
+  ],
+  "fabric-form-01": [
+   1500,
+   683,
+   0
+  ],
+  "fabric-form-02": [
+   1500,
+   683,
+   0
+  ],
+  "fabric-form-03": [
+   1500,
+   1125,
+   0
+  ],
+  "fabric-form-04": [
+   1500,
+   1000,
+   0
+  ],
+  "fabric-form-05": [
+   1500,
+   1000,
+   0
+  ],
+  "fabric-form-06": [
+   1500,
+   1473,
+   0
+  ],
+  "fabric-form-07": [
+   1500,
+   1473,
+   0
+  ],
+  "fabric-form-08": [
+   1500,
+   1473,
+   0
+  ],
+  "fabric-form-09": [
+   1500,
+   1473,
+   0
+  ],
+  "fabric-form-10": [
+   1336,
+   1336,
+   0
+  ],
+  "fabric-form-11": [
+   1308,
+   1308,
+   0
+  ],
+  "fabric-form-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "the-promiscuous-cube-00": [
+   1500,
+   1500,
+   0
+  ],
+  "the-promiscuous-cube-01": [
+   600,
+   338,
+   1
+  ],
+  "the-promiscuous-cube-02": [
+   1474,
+   2000,
+   0
+  ],
+  "the-promiscuous-cube-03": [
+   1500,
+   433,
+   0
+  ],
+  "the-promiscuous-cube-04": [
+   1500,
+   1963,
+   0
+  ],
+  "the-promiscuous-cube-05": [
+   1500,
+   1000,
+   0
+  ],
+  "the-promiscuous-cube-06": [
+   1500,
+   1000,
+   0
+  ],
+  "the-promiscuous-cube-07": [
+   1500,
+   1177,
+   0
+  ],
+  "the-promiscuous-cube-08": [
+   1500,
+   1000,
+   0
+  ],
+  "the-promiscuous-cube-09": [
+   1500,
+   1000,
+   0
+  ],
+  "the-promiscuous-cube-10": [
+   1500,
+   1000,
+   0
+  ],
+  "the-promiscuous-cube-11": [
+   1500,
+   1235,
+   0
+  ],
+  "the-promiscuous-cube-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "house-xi-00": [
+   850,
+   478,
+   0
+  ],
+  "house-xi-01": [
+   850,
+   478,
+   0
+  ],
+  "house-xi-02": [
+   850,
+   478,
+   0
+  ],
+  "house-xi-03": [
+   850,
+   478,
+   0
+  ],
+  "house-xi-04": [
+   850,
+   850,
+   0
+  ],
+  "house-xi-05": [
+   850,
+   850,
+   0
+  ],
+  "house-xi-06": [
+   850,
+   672,
+   0
+  ],
+  "house-xi-07": [
+   850,
+   516,
+   0
+  ],
+  "house-xi-08": [
+   850,
+   672,
+   0
+  ],
+  "house-xi-09": [
+   850,
+   541,
+   0
+  ],
+  "house-xi-10": [
+   850,
+   850,
+   0
+  ],
+  "house-xi-11": [
+   850,
+   850,
+   0
+  ],
+  "house-xi-12": [
+   680,
+   1000,
+   0
+  ],
+  "house-xi-13": [
+   850,
+   565,
+   0
+  ],
+  "house-xi-14": [
+   850,
+   565,
+   0
+  ],
+  "house-xi-cover": [
+   850,
+   478,
+   0
+  ],
+  "incongruous-figures-00": [
+   500,
+   507,
+   0
+  ],
+  "incongruous-figures-01": [
+   1500,
+   1500,
+   0
+  ],
+  "incongruous-figures-02": [
+   1500,
+   1500,
+   0
+  ],
+  "incongruous-figures-03": [
+   1500,
+   1000,
+   0
+  ],
+  "incongruous-figures-04": [
+   1500,
+   1191,
+   0
+  ],
+  "incongruous-figures-05": [
+   1500,
+   706,
+   0
+  ],
+  "incongruous-figures-06": [
+   1500,
+   706,
+   0
+  ],
+  "incongruous-figures-cover": [
+   1500,
+   1500,
+   0
+  ],
+  "design-documentation-00": [
+   576,
+   850,
+   0
+  ],
+  "design-documentation-01": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-02": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-03": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-04": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-05": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-06": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-07": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-08": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-09": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-10": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-11": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-12": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-13": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-14": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-15": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-16": [
+   850,
+   850,
+   0
+  ],
+  "design-documentation-cover": [
+   576,
+   850,
+   0
+  ],
+  "fashion-museum-00": [
+   850,
+   1000,
+   0
+  ],
+  "fashion-museum-01": [
+   850,
+   516,
+   0
+  ],
+  "fashion-museum-02": [
+   850,
+   516,
+   0
+  ],
+  "fashion-museum-03": [
+   850,
+   850,
+   0
+  ],
+  "fashion-museum-04": [
+   850,
+   850,
+   0
+  ],
+  "fashion-museum-05": [
+   850,
+   850,
+   0
+  ],
+  "fashion-museum-06": [
+   850,
+   850,
+   0
+  ],
+  "fashion-museum-07": [
+   850,
+   850,
+   0
+  ],
+  "fashion-museum-08": [
+   850,
+   850,
+   0
+  ],
+  "fashion-museum-cover": [
+   850,
+   1000,
+   0
+  ],
+  "dynamic-spatial-configuration-00": [
+   850,
+   850,
+   0
+  ],
+  "dynamic-spatial-configuration-01": [
+   850,
+   517,
+   0
+  ],
+  "dynamic-spatial-configuration-02": [
+   850,
+   680,
+   0
+  ],
+  "dynamic-spatial-configuration-03": [
+   850,
+   517,
+   0
+  ],
+  "dynamic-spatial-configuration-04": [
+   850,
+   610,
+   0
+  ],
+  "dynamic-spatial-configuration-05": [
+   850,
+   567,
+   0
+  ],
+  "dynamic-spatial-configuration-06": [
+   850,
+   545,
+   0
+  ],
+  "dynamic-spatial-configuration-cover": [
+   1500,
+   1500,
+   0
+  ],
+  "asu-rhino-spring-2022-00": [
+   1500,
+   667,
+   0
+  ],
+  "asu-rhino-spring-2022-01": [
+   1500,
+   441,
+   0
+  ],
+  "asu-rhino-spring-2022-02": [
+   1500,
+   844,
+   0
+  ],
+  "asu-rhino-spring-2022-03": [
+   1500,
+   999,
+   0
+  ],
+  "asu-rhino-spring-2022-04": [
+   1500,
+   999,
+   0
+  ],
+  "asu-rhino-spring-2022-05": [
+   1500,
+   1000,
+   0
+  ],
+  "asu-rhino-spring-2022-06": [
+   1500,
+   844,
+   0
+  ],
+  "asu-rhino-spring-2022-07": [
+   1500,
+   844,
+   0
+  ],
+  "asu-rhino-spring-2022-08": [
+   1500,
+   844,
+   0
+  ],
+  "asu-rhino-spring-2022-09": [
+   1500,
+   844,
+   0
+  ],
+  "asu-rhino-spring-2022-10": [
+   1500,
+   844,
+   0
+  ],
+  "asu-rhino-spring-2022-11": [
+   1500,
+   1000,
+   0
+  ],
+  "asu-rhino-spring-2022-12": [
+   1500,
+   1000,
+   0
+  ],
+  "asu-rhino-spring-2022-13": [
+   1500,
+   999,
+   0
+  ],
+  "asu-rhino-spring-2022-14": [
+   1500,
+   1125,
+   0
+  ],
+  "asu-rhino-spring-2022-15": [
+   1500,
+   844,
+   0
+  ],
+  "asu-rhino-spring-2022-16": [
+   1500,
+   844,
+   0
+  ],
+  "asu-rhino-spring-2022-17": [
+   1500,
+   844,
+   0
+  ],
+  "asu-rhino-spring-2022-cover": [
+   1500,
+   566,
+   0
+  ],
+  "asu-421-00": [
+   1500,
+   416,
+   0
+  ],
+  "asu-421-01": [
+   1500,
+   1500,
+   0
+  ],
+  "asu-421-02": [
+   1500,
+   1500,
+   0
+  ],
+  "asu-421-03": [
+   1500,
+   1502,
+   0
+  ],
+  "asu-421-04": [
+   1500,
+   1500,
+   0
+  ],
+  "asu-421-05": [
+   1500,
+   1533,
+   0
+  ],
+  "asu-421-06": [
+   900,
+   900,
+   0
+  ],
+  "asu-421-07": [
+   900,
+   900,
+   0
+  ],
+  "asu-421-08": [
+   1500,
+   1500,
+   0
+  ],
+  "asu-421-09": [
+   1500,
+   1500,
+   0
+  ],
+  "asu-421-10": [
+   1500,
+   1500,
+   0
+  ],
+  "asu-421-11": [
+   1500,
+   971,
+   0
+  ],
+  "asu-421-12": [
+   1500,
+   971,
+   0
+  ],
+  "asu-421-13": [
+   1051,
+   1723,
+   0
+  ],
+  "asu-421-14": [
+   1500,
+   971,
+   0
+  ],
+  "asu-421-15": [
+   1500,
+   841,
+   0
+  ],
+  "asu-421-16": [
+   1500,
+   535,
+   0
+  ],
+  "asu-421-17": [
+   1500,
+   826,
+   0
+  ],
+  "asu-421-18": [
+   1500,
+   826,
+   0
+  ],
+  "asu-421-19": [
+   1500,
+   1126,
+   0
+  ],
+  "asu-421-20": [
+   1500,
+   1126,
+   0
+  ],
+  "asu-421-21": [
+   1500,
+   1125,
+   0
+  ],
+  "asu-421-22": [
+   1500,
+   1125,
+   0
+  ],
+  "asu-421-23": [
+   1500,
+   1125,
+   0
+  ],
+  "asu-421-24": [
+   1500,
+   1908,
+   0
+  ],
+  "asu-421-25": [
+   1500,
+   887,
+   0
+  ],
+  "asu-421-26": [
+   1500,
+   971,
+   0
+  ],
+  "asu-421-27": [
+   1500,
+   964,
+   0
+  ],
+  "asu-421-cover": [
+   1500,
+   841,
+   0
+  ],
+  "taliesin-00": [
+   700,
+   298,
+   1
+  ],
+  "taliesin-01": [
+   1333,
+   2000,
+   0
+  ],
+  "taliesin-02": [
+   1333,
+   2000,
+   0
+  ],
+  "taliesin-03": [
+   1333,
+   2000,
+   0
+  ],
+  "taliesin-04": [
+   1333,
+   2000,
+   0
+  ],
+  "taliesin-05": [
+   1333,
+   2000,
+   0
+  ],
+  "taliesin-06": [
+   700,
+   394,
+   1
+  ],
+  "taliesin-07": [
+   700,
+   394,
+   1
+  ],
+  "taliesin-08": [
+   1024,
+   683,
+   0
+  ],
+  "taliesin-09": [
+   700,
+   394,
+   1
+  ],
+  "taliesin-10": [
+   1500,
+   1000,
+   0
+  ],
+  "taliesin-11": [
+   1500,
+   1000,
+   0
+  ],
+  "taliesin-12": [
+   1500,
+   1000,
+   0
+  ],
+  "taliesin-13": [
+   1500,
+   1000,
+   0
+  ],
+  "taliesin-14": [
+   1500,
+   1000,
+   0
+  ],
+  "taliesin-15": [
+   1500,
+   1000,
+   0
+  ],
+  "taliesin-16": [
+   1500,
+   1000,
+   0
+  ],
+  "taliesin-17": [
+   1500,
+   1000,
+   0
+  ],
+  "taliesin-18": [
+   1024,
+   683,
+   0
+  ],
+  "taliesin-19": [
+   1500,
+   1000,
+   0
+  ],
+  "taliesin-20": [
+   1500,
+   1000,
+   0
+  ],
+  "taliesin-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "asteriskos-branding-00": [
+   1500,
+   1000,
+   0
+  ],
+  "asteriskos-branding-01": [
+   1500,
+   1200,
+   0
+  ],
+  "asteriskos-branding-02": [
+   1500,
+   1000,
+   0
+  ],
+  "asteriskos-branding-03": [
+   1500,
+   900,
+   0
+  ],
+  "asteriskos-branding-04": [
+   1500,
+   900,
+   0
+  ],
+  "asteriskos-branding-05": [
+   900,
+   599,
+   1
+  ],
+  "asteriskos-branding-06": [
+   900,
+   599,
+   1
+  ],
+  "asteriskos-branding-07": [
+   1500,
+   1050,
+   0
+  ],
+  "asteriskos-branding-08": [
+   1500,
+   1000,
+   0
+  ],
+  "asteriskos-branding-cover": [
+   1500,
+   1200,
+   0
+  ],
+  "vintage-branding-00": [
+   900,
+   540,
+   1
+  ],
+  "vintage-branding-01": [
+   882,
+   1152,
+   1
+  ],
+  "vintage-branding-02": [
+   1500,
+   1000,
+   0
+  ],
+  "vintage-branding-03": [
+   1500,
+   1050,
+   0
+  ],
+  "vintage-branding-04": [
+   1500,
+   1125,
+   0
+  ],
+  "vintage-branding-05": [
+   900,
+   540,
+   1
+  ],
+  "vintage-branding-06": [
+   1500,
+   900,
+   0
+  ],
+  "vintage-branding-07": [
+   1500,
+   1050,
+   0
+  ],
+  "vintage-branding-08": [
+   1500,
+   1500,
+   0
+  ],
+  "vintage-branding-09": [
+   1500,
+   1500,
+   0
+  ],
+  "vintage-branding-10": [
+   1500,
+   1500,
+   0
+  ],
+  "vintage-branding-11": [
+   900,
+   675,
+   1
+  ],
+  "vintage-branding-12": [
+   500,
+   333,
+   1
+  ],
+  "vintage-branding-13": [
+   1281,
+   856,
+   0
+  ],
+  "vintage-branding-14": [
+   1281,
+   856,
+   0
+  ],
+  "vintage-branding-cover": [
+   1500,
+   1200,
+   0
+  ],
+  "vine-stool-00": [
+   1500,
+   1000,
+   0
+  ],
+  "vine-stool-01": [
+   1500,
+   1000,
+   0
+  ],
+  "vine-stool-02": [
+   1500,
+   1000,
+   0
+  ],
+  "vine-stool-03": [
+   1500,
+   1000,
+   0
+  ],
+  "vine-stool-04": [
+   1280,
+   1920,
+   0
+  ],
+  "vine-stool-05": [
+   1500,
+   1000,
+   0
+  ],
+  "vine-stool-06": [
+   1500,
+   1000,
+   0
+  ],
+  "vine-stool-07": [
+   1280,
+   1920,
+   0
+  ],
+  "vine-stool-08": [
+   1280,
+   1920,
+   0
+  ],
+  "vine-stool-09": [
+   1500,
+   1000,
+   0
+  ],
+  "vine-stool-10": [
+   1500,
+   1000,
+   0
+  ],
+  "vine-stool-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "dadash-chair-00": [
+   1500,
+   1000,
+   0
+  ],
+  "dadash-chair-01": [
+   1500,
+   1000,
+   0
+  ],
+  "dadash-chair-02": [
+   1500,
+   1000,
+   0
+  ],
+  "dadash-chair-03": [
+   1500,
+   1000,
+   0
+  ],
+  "dadash-chair-04": [
+   1500,
+   1000,
+   0
+  ],
+  "dadash-chair-05": [
+   1500,
+   1000,
+   0
+  ],
+  "dadash-chair-06": [
+   1280,
+   1920,
+   0
+  ],
+  "dadash-chair-07": [
+   1500,
+   1000,
+   0
+  ],
+  "dadash-chair-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "interactive-vr-cover": [
+   1500,
+   844,
+   0
+  ],
+  "interactive-vr-00": [
+   1500,
+   844,
+   0
+  ],
+  "interactive-vr-01": [
+   800,
+   600,
+   1
+  ],
+  "interactive-vr-02": [
+   800,
+   600,
+   1
+  ],
+  "interactive-vr-03": [
+   1500,
+   806,
+   0
+  ],
+  "interactive-vr-04": [
+   1500,
+   845,
+   0
+  ],
+  "architectural-visualization-cover": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-00": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-01": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-02": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-03": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-04": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-05": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-06": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-07": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-08": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-09": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-10": [
+   1500,
+   844,
+   0
+  ],
+  "architectural-visualization-11": [
+   1500,
+   844,
+   0
+  ],
+  "product-visualization-cover": [
+   1500,
+   844,
+   0
+  ],
+  "product-visualization-00": [
+   1422,
+   1067,
+   0
+  ],
+  "product-visualization-01": [
+   1500,
+   1000,
+   0
+  ],
+  "product-visualization-02": [
+   1500,
+   938,
+   0
+  ],
+  "product-visualization-03": [
+   1500,
+   844,
+   0
+  ],
+  "product-visualization-04": [
+   1500,
+   844,
+   0
+  ],
+  "product-visualization-05": [
+   1500,
+   844,
+   0
+  ],
+  "product-visualization-06": [
+   1500,
+   844,
+   0
+  ],
+  "product-visualization-07": [
+   1500,
+   844,
+   0
+  ],
+  "product-visualization-08": [
+   1500,
+   1159,
+   0
+  ],
+  "product-visualization-09": [
+   1500,
+   844,
+   0
+  ],
+  "product-visualization-10": [
+   1500,
+   1159,
+   0
+  ],
+  "product-visualization-11": [
+   1500,
+   844,
+   0
+  ],
+  "product-visualization-12": [
+   1500,
+   844,
+   0
+  ],
+  "product-visualization-13": [
+   1500,
+   843,
+   0
+  ],
+  "product-visualization-14": [
+   1500,
+   844,
+   0
+  ],
+  "graphic-design-cover": [
+   1500,
+   1000,
+   0
+  ],
+  "graphic-design-00": [
+   1500,
+   1000,
+   0
+  ],
+  "graphic-design-01": [
+   1500,
+   1000,
+   0
+  ],
+  "graphic-design-02": [
+   1500,
+   1050,
+   0
+  ],
+  "graphic-design-03": [
+   1500,
+   1000,
+   0
+  ],
+  "graphic-design-04": [
+   1500,
+   1000,
+   0
+  ],
+  "graphic-design-05": [
+   1500,
+   999,
+   0
+  ],
+  "client-best-western": [
+   600,
+   600,
+   0
+  ],
+  "client-intel": [
+   1362,
+   1363,
+   0
+  ],
+  "client-vice": [
+   982,
+   982,
+   0
+  ],
+  "client-creators-project": [
+   400,
+   400,
+   0
+  ],
+  "client-moca": [
+   936,
+   936,
+   0
+  ],
+  "client-tempe": [
+   979,
+   974,
+   0
+  ],
+  "client-aeg": [
+   982,
+   982,
+   0
+  ],
+  "client-architekton": [
+   1219,
+   1219,
+   0
+  ],
+  "client-asy": [
+   332,
+   333,
+   0
+  ],
+  "client-thfp": [
+   300,
+   300,
+   0
+  ],
+  "client-180": [
+   640,
+   640,
+   0
+  ],
+  "client-red-bull": [
+   1500,
+   1500,
+   0
+  ],
+  "cap-fabrication": [
+   1500,
+   1000,
+   0
+  ],
+  "cap-product": [
+   1500,
+   519,
+   0
+  ],
+  "cap-visualization": [
+   1500,
+   748,
+   0
+  ],
+  "cap-architecture": [
+   1500,
+   612,
+   0
+  ]
+ }
+}

@@ -5,7 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 from PIL import Image,ImageSequence
 Image.MAX_IMAGE_PIXELS=None
 RAW=sys.argv[1]; os.makedirs('assets/img',exist_ok=True)
-d=json.load(open('content/crawl.json')); m=json.load(open('content/map.json'))
+d=json.load(open('_snapshot/crawl.json')); m=json.load(open('_snapshot/map.json'))
 def key(u):
     u=u.split('?')[0]; return m.get('https:'+u if u.startswith('//') else u)
 FAB='robox yeasayer-crystalline-stage manufactured-materiality-01 erosion-table manifold-tectonics memorial-transit-shelter manufactured-materiality-02 immuring expressive-morphologies moca-pavilion manufactured-materiality-03 rose-window kaledoscope manufactured-materiality-04 asteriskos-light-diffusion-panel'.split()
@@ -51,7 +51,7 @@ def vids(v):
     return r
 for cat,L in (('fabrication',FAB),('product',PROD),('research',RES),('teaching',TEA),('media',MED)):
     for s in L:
-        x=d['/'+s]; t=TITLE.get(s,x['title'].replace(' — Design Bits',''))
+        x=d['/'+s]; t=TITLE.get(s,x['title'].split(' — ')[0])
         ks=[(i,key(q['u'])) for i,q in enumerate(x['images'])]
         if s=='beetle': ks=[q for q in ks if q[0]>4]
         imgs=[im(k,f'{s}-{i:02d}') for i,k in ks if k and i not in DROP.get(s,())]

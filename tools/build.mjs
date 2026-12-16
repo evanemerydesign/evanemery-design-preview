@@ -3,13 +3,39 @@
  *   PROD=1 node tools/build.mjs     production build
  * Reads content/projects.json (from tools/extract.py) and the edits below;
  * writes index.html, work/index.html and work/<id>/index.html. */
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
-const { projects, dims } = JSON.parse(readFileSync("content/projects.json", "utf8"));
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
+const { projects: base, dims } = JSON.parse(readFileSync("content/projects.json", "utf8"));
+/* New work (Guild and later) goes in content/added.json, same shape as a project
+   in projects.json; `dims` there holds [width, height, animated] per image. */
+const added = existsSync("content/added.json") ? JSON.parse(readFileSync("content/added.json", "utf8")) : { projects: [], dims: {} };
+Object.assign(dims, added.dims);
 const PROD = process.env.PROD === "1", V = Date.now().toString(36);
-const by = Object.fromEntries(projects.map(p => [p.id, p]));
+const EMAIL = "hello@evanemery.design", EMAIL_LIVE = false;   // set true once the mailbox exists
 
-const CATS = [["fabrication","Digital fabrication"],["product","Product development"],["visualization","Visualization"],["research","Research"],["media","Media"],["teaching","Teaching"]];
+/* Order is priority: robotics and experiments lead, product closes. */
+const CATS = [["robotics","Robotics and tools"],["experiments","Experiments"],["fabrication","Fabrication"],["teaching","Teaching"],["visualization","Visualization"],["media","Media"],["product","Furniture and product"]];
 const CAT = Object.fromEntries(CATS);
+const ORDER = {
+  robotics: "fuzzy-robots fin0 robox beetle",
+  experiments: "swarmal-morphology workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy kaledoscope asteriskos-light-diffusion-panel rose-window expressive-morphologies manufactured-materiality-01 fabric-form workshop-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04 fashion-museum dynamic-spatial-configuration house-xi design-documentation",
+  fabrication: "yeasayer-crystalline-stage moca-pavilion memorial-transit-shelter immuring manifold-tectonics",
+};
+const pool = new Map([...base, ...added.projects].map(p => [p.id, p])), projects = [];
+pool.get("erosion-table").cat = "product";
+for (const [c] of CATS) {
+  for (const id of (ORDER[c] || "").split(" ").filter(Boolean)) { const p = pool.get(id); p.cat = c; projects.push(p); pool.delete(id); }
+  for (const p of [...pool.values()]) if (p.cat === c || (c === "experiments" && p.cat === "research")) { p.cat = c; projects.push(p); pool.delete(p.id); }
+}
+const by = Object.fromEntries(projects.map(p => [p.id, p]));
+/* One flat colour per field; a project can override. */
+const TINT = { robotics:"orange", experiments:"blue", fabrication:"yellow", teaching:"yellow", visualization:"blue", media:"orange", product:"grey" };
+const TINTS = { "workshop-02":"yellow", "incongruous-figures":"orange", "mute-form":"yellow", "whole-dichotomy":"orange", "swarmal-morphology":"blue", "the-promiscuous-cube":"orange", "fuzzy-robots":"orange", "fin0":"blue", "robox":"yellow", "beetle":"blue", "workshop-01":"yellow" };
+const tint = p => TINTS[p.id] || TINT[p.cat];
+/* Covers that print as ink on colour (light-ground or greyscale pictures). */
+const INKED = new Set("fuzzy-robots beetle workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
+const COVER = { "swarmal-morphology":"swarmal-morphology-01", "incongruous-figures":"incongruous-figures-01", "mute-form":"mute-form-01", "whole-dichotomy":"whole-dichotomy-00", "the-promiscuous-cube":"the-promiscuous-cube-00", "workshop-02":"workshop-02-00", "workshop-01":"workshop-01-00", "kaledoscope":"kaledoscope-05", "asteriskos-light-diffusion-panel":"asteriskos-light-diffusion-panel-03", "fuzzy-robots":"fuzzy-robots-00", "fin0":"fin0-05", "robox":"robox-05", "beetle":"beetle-05" };
+for (const [k,v] of Object.entries(COVER)) by[k].cover = v;
+INKED.add("swarmal-morphology");
 
 /* Credits and facts, lifted out of the old site's running text. */
 const FACTS = {
@@ -31,26 +57,11 @@ const FACTS = {
 const LISTS = { "beetle": "Key features", "asteriskos-branding": "Scope", "vintage-branding": "Scope" };
 const NOHEADS = new Set(Object.keys(FACTS).filter(k => !["robox","beetle"].includes(k)).concat("formlabs","vine-stool","dadash-chair"));
 
-/* Model / built pairs for the opening comparison. Image ids from assets/img. */
-const PAIRS = [
-  ["memorial-transit-shelter","memorial-transit-shelter-07","memorial-transit-shelter-02","contain"],
-  ["moca-pavilion","moca-pavilion-04","moca-pavilion-cover","cover"],
-  ["expressive-morphologies","expressive-morphologies-07","expressive-morphologies-cover","cover"],
-  ["manufactured-materiality-01","manufactured-materiality-01-08","manufactured-materiality-01-00","cover"],
-  ["robox","robox-03","robox-05","contain"],
-  ["faceted-console","faceted-console-07","faceted-console-01","contain"],
-];
-const SELECTED = ["yeasayer-crystalline-stage","memorial-transit-shelter","fuzzy-robots","voronoi-stool","moca-pavilion","fin0","faceted-console","kaledoscope"];
-const CAPS = [
-  ["product","Product development","cap-product","Full-service product development that allows clients to take their ideas and bring them to market. Design Bits develops products with design, engineering, and manufacturing taken into consideration, so you can go from concept to full product release."],
-  ["fabrication","Digital fabrication","cap-fabrication","Real-world knowledge of both traditional and digital methods of making, working in conjunction with new and emerging digital software and technologies."],
-  ["visualization","Visualization","cap-visualization","Sales, marketing, and training materials in the form of images, animations, interactive applications, and immersive virtual reality experiences."],
-  [null,"Architecture","cap-architecture","Working with the architecture, construction and interior design industries, we develop creative design and manufacturing solutions while facilitating cost-saving workflow advancements."],
-];
 const CLIENTS = [["best-western","Best Western"],["intel","Intel"],["vice","VICE"],["creators-project","The Creators Project"],["moca","MOCA"],["tempe","City of Tempe"],["aeg","AEG"],["architekton","Architekton"],["180","180 Degrees"],["red-bull","Red Bull"]];
 
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 function img(root, id, alt, sizes, o = {}) {
+  if (existsSync(`assets/video/${id}.mp4`)) return `<video src="${root}assets/video/${id}.mp4" poster="${root}assets/img/${id}-sm.webp" width="${dims[id][0]}" height="${dims[id][1]}" muted loop playsinline preload="none" data-loop aria-label="${esc(alt)}"></video>`;
   const [w,h,anim] = dims[id], src = `${root}assets/img/${id}`, sw = Math.round(Math.min(750, w, 1400*w/h));
   return `<img src="${src}.webp"${anim ? "" : ` srcset="${src}-sm.webp ${sw}w, ${src}.webp ${w}w" sizes="${sizes}"`} width="${w}" height="${h}" alt="${esc(alt)}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="${o.eager ? "sync" : "async"}"${o.cls ? ` class="${o.cls}"` : ""}>`;
 }
@@ -70,72 +81,73 @@ ${["colors","effects","spacing","typography","fonts"].map(t => `<link rel="style
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="${root}index.html">Evan Emery</a>
-  <nav aria-label="Main"><a href="${root}work/index.html">Work</a><a href="${root}index.html#capabilities">Capabilities</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="${root}work/index.html#robotics">Robotics</a><a href="${root}work/index.html#experiments">Experiments</a><a href="${root}work/index.html">Work</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main">
 ${body}
 </main>
 <footer id="contact">
-  <p class="foot-lead">Have something to build?</p>
-  <a class="foot-mail" href="mailto:info@designbits.org">info@designbits.org</a>
-  <p class="foot-meta"><span>Design Bits, Phoenix, AZ</span><a href="https://evanemery.art">Artwork at evanemery.art</a></p>
+  <p class="foot-mail">${EMAIL_LIVE ? `<a href="mailto:${EMAIL}">${EMAIL}</a>` : EMAIL}</p>
+  <p>Phoenix, Arizona</p><p><a href="https://evanemery.art">Artwork: evanemery.art</a></p>
 </footer>
 <script src="${root}js/site.js?v=${V}" defer></script>
 </body>
 </html>
 `;
 }
-const card = (root, p, sizes, cls = "") => `<a class="card${cls}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
-  <span class="card-img">${img(root, p.cover, "", sizes)}</span>
-  <span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(p.client ? `For ${p.client}` : CAT[p.cat])}</span>
-</a>`;
+const tile = (root, p, sizes, o = {}) => `<a class="tile t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " ink" : ""}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
+  <span class="pic">${img(root, o.img || p.cover, "", sizes)}</span><span class="cap"><b>${esc(p.title)}</b>${o.text ? `<span>${esc(o.text)}</span>` : ""}</span></a>`;
+const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
 
 /* ---- home ---- */
-const pair = ([id,m,b,fit], i) => `<div class="pair" data-fit="${fit}"${i ? " hidden" : ""} data-id="${id}">
-    <div class="pair-built">${img("", b, `${by[id].title}, finished`, "100vw", { eager: !i })}</div>
-    <div class="pair-model">${img("", m, `${by[id].title}, digital model`, "100vw", { eager: !i })}</div>
-  </div>`;
-const home = `<section class="intro">
-  <h1>Bridging the gap between designer and fabricator</h1>
-  <p>Design Bits is a collaborative design firm that focuses on design, workflow optimization and manufacturing solutions in architecture, visualization, manufacturing and product development.</p>
+const axis = (n, i) => `<div><dt>${n}</dt><dd data-axis>${["+000.0°","+000.0°","+000.0°"][i%3]}</dd></div>`;
+const home = `<section class="hero">
+  <div class="cell-title"><h1>Robotics, code and experimental fabrication</h1></div>
+  <div class="cell-text"><p>Evan Emery writes toolpaths, builds robot tools and interfaces, and tests what machines can do to form, light and material.</p></div>
+  <div class="cell-scene"><canvas aria-label="Two robot arms stretching one surface between them" role="img"></canvas><noscript>${img("", "fin0-05", "Robot arms stretching fabric in the FIN.0 project", "100vw")}</noscript></div>
+  <dl class="axes" aria-hidden="true">${["A1","A2","A3"].map(axis).join("")}${["B1","B2","B3"].map(axis).join("")}</dl>
+  <p class="cell-note"><span>Move or drag sideways to pose arm B. After <a href="work/fin0/index.html">FIN.0</a>, a two-robot surface interface.</span></p>
 </section>
-<section class="compare" aria-label="Digital model and finished piece, compared">
-  <div class="stage" style="--split:50%">
-  ${PAIRS.map(pair).join("\n  ")}
-  <span class="tag tag-l" aria-hidden="true">Model</span><span class="tag tag-r" aria-hidden="true">Built</span>
-  <span class="handle" aria-hidden="true"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 1 1 6l5 5M16 1l5 5-5 5"/></svg></span>
-  <input class="range" type="range" min="0" max="100" value="50" aria-label="Reveal the model or the built piece">
-  </div>
-  <div class="picker" role="group" aria-label="Choose a project">
-    ${PAIRS.map(([id],i) => `<button type="button" data-id="${id}" aria-pressed="${!i}">${esc(by[id].title)}</button>`).join("\n    ")}
-  </div>
+
+<section class="band" id="robotics"><div class="band-head"><h2>Robotics</h2><a href="work/index.html#robotics">All robotics and tools</a></div>
+<div class="bento robo">
+  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
+  ${pic("fuzzy-robots-10", "t-yellow ink r-b", "Robot drawing a hatched toolpath")}
+  ${pic("fuzzy-robots-12", "t-orange ink r-c", "Robot tool punching a field of marks")}
+  ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-blue","t-paper","t-orange","t-yellow","t-paper","t-blue"][i]} ink r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
+  ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { cls:"r-d", text:"Two arms, one stretched surface: a platform for designing with the motion of form." })}
+  ${pic("fin0-06", "t-blue r-e", "Long exposure of robot motion in blue light")}
+  ${pic("fin0-03", "t-blue r-f", "FIN.0 motion interface with several robots")}
+  ${tile("", by["robox"], "(max-width:700px) 100vw, 50vw", { cls:"r-g", text:"A robotic saw for architectural containers, with a custom tool and cut control that operators run without programming." })}
+  ${tile("", by["beetle"], "(max-width:700px) 100vw, 50vw", { cls:"r-h", text:"A 20-command Rhino plugin that halved shop-drawing labor." })}
+</div></section>
+
+<section class="band" id="experiments"><div class="band-head"><h2>Experiments</h2><a href="work/index.html#experiments">All experiments</a></div>
+<div class="bento exp">
+  ${[["swarmal-morphology","x-tall"],["incongruous-figures",""],["kaledoscope","x-wide"],["workshop-02",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["mute-form","x-tall"],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["rose-window",""],["workshop-01",""],["manufactured-materiality-01",""]].map(([id,c]) => tile("", by[id], "(max-width:700px) 50vw, 50vw", { cls: c })).join("\n  ")}
+</div></section>
+
+<section class="band"><div class="band-head"><h2>Built</h2><a href="work/index.html#fabrication">All fabrication</a></div>
+<div class="bento built">
+  ${["yeasayer-crystalline-stage","moca-pavilion","memorial-transit-shelter"].map(id => tile("", by[id], "(max-width:700px) 100vw, 50vw")).join("\n  ")}
+</div></section>
+
+<section class="band"><div class="band-head"><h2>Also</h2></div>
+<ul class="also">${["teaching","visualization","media","product"].map(c => `<li><a href="work/index.html#${c}">${CAT[c]}</a></li>`).join("")}</ul></section>
+
+<section class="band"><div class="band-head"><h2>Worked with</h2></div>
+  <ul class="logos">${CLIENTS.map(([k,n]) => `<li>${img("", "client-"+k, n, "140px")}</li>`).join("")}</ul>
 </section>
-<section class="sec">
-  <div class="sec-head"><h2>Selected work</h2><a class="more" href="work/index.html">All ${projects.length} projects</a></div>
-  <div class="selected">
-  ${SELECTED.map((id,i) => card("", by[id], i % 4 === 0 || i % 4 === 3 ? "(max-width:700px) 100vw, 60vw" : "(max-width:700px) 100vw, 40vw")).join("\n  ")}
-  </div>
-</section>
-<section class="sec" id="capabilities">
-  <h2>Capabilities</h2>
-  ${CAPS.map(([c,t,im,tx]) => `<div class="cap">
-    <div class="cap-img">${img("", im, "", "(max-width:700px) 100vw, 45vw")}</div>
-    <div class="cap-txt"><h3>${t}</h3><p>${tx}</p>${c ? `<a class="more" href="work/index.html#${c}">See ${t.toLowerCase()}</a>` : ""}</div>
-  </div>`).join("\n  ")}
-</section>
-<section class="sec clients"><h2>Clients and collaborators</h2>
-  <ul>${CLIENTS.map(([k,n]) => `<li>${img("", "client-"+k, n, "140px")}</li>`).join("")}</ul>
-</section>`;
-writeFileSync("index.html", page("", "Evan Emery, design and fabrication", "Product development, digital fabrication, visualization and research by Evan Emery and Design Bits, Phoenix, AZ.", home, "home"));
+<script src="assets/vendor/three.min.js" defer></script><script src="js/robots.js?v=${V}" defer></script>`;
+writeFileSync("index.html", page("", "Evan Emery, robotics and experimental fabrication", "Robotic toolpaths, custom tools, interfaces and experimental fabrication by Evan Emery, Phoenix, Arizona.", home, "home"));
 
 /* ---- work index ---- */
 rmSync("work", { recursive: true, force: true }); mkdirSync("work");
-writeFileSync("work/index.html", page("../", "Work, Evan Emery", "Fabrication, product, visualization, research, media and teaching projects.", `<section class="sec index">
-  <h1>Work</h1>
+writeFileSync("work/index.html", page("../", "Work, Evan Emery", "Robotics, experiments, fabrication, teaching, visualization, media and product work.", `<section class="index">
+  <div class="index-head"><h1>Work</h1></div>
   <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button>${CATS.map(([k,n]) => `<button type="button" data-f="${k}" aria-pressed="false">${n}</button>`).join("")}</div>
-  <div class="grid">
-  ${projects.map(p => card("../", p, "(max-width:700px) 50vw, 33vw")).join("\n  ")}
-  </div>
+  ${CATS.map(([k,n]) => `<section class="group g-${k}" data-cat="${k}"><h2>${n}</h2><div class="bento list">
+  ${projects.filter(p => p.cat === k).map(p => tile("../", p, "(max-width:700px) 50vw, 33vw")).join("\n  ")}</div></section>`).join("\n  ")}
 </section>`));
 
 /* ---- projects ---- */
@@ -162,13 +174,12 @@ projects.forEach((p, i) => {
   mkdirSync(`work/${p.id}`);
   const tall = dims[lead][1] > dims[lead][0];
   writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, (body.find(b => b.p)?.p || `${p.title}, ${CAT[p.cat].toLowerCase()} project by Evan Emery.`).slice(0,155), `<article class="project">
-  <h1>${esc(p.title)}</h1>
-  <figure class="lead${tall ? " tall" : ""}">${img(R, lead, p.title, "100vw", { eager: true })}</figure>
+  <div class="open t-${tint(p)}"><h1>${esc(p.title)}</h1><figure class="lead${tall ? " tall" : ""}">${img(R, lead, p.title, "100vw", { eager: true })}</figure></div>
   <div class="about"><dl>${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
   <div class="prose">${body.map(b => b.h ? `<h2>${esc(b.h)}</h2>` : `<p>${esc(b.p)}</p>`).join("")}${list}</div></div>
   ${vids ? `<div class="videos">${vids}</div>` : ""}
   <div class="gallery">${rows(rest).map(r => { const s = r.reduce((t,x) => t+x[1],0); return `<div class="row" data-n="${r.length}" style="--fill:${Math.min(1, s/2.2).toFixed(3)}">${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}</figure>`).join("")}</div>`; }).join("\n  ")}</div>
-  <nav class="next" aria-label="More projects"><a href="${R}work/index.html#${p.cat}">All ${CAT[p.cat].toLowerCase()}</a><a href="../${next.id}/index.html">Next: ${esc(next.title)}</a></nav>
+  <nav class="next t-${tint(next)}" aria-label="More projects"><a href="${R}work/index.html#${p.cat}">All ${CAT[p.cat].toLowerCase()}</a><a href="../${next.id}/index.html">Next: ${esc(next.title)}</a></nav>
 </article>`));
 });
 writeFileSync("robots.txt", PROD ? "User-agent: *\nAllow: /\n" : "User-agent: *\nDisallow: /\n");

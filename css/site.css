@@ -197,3 +197,5 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 .social { flex-wrap:wrap; gap:0 22px; align-content:end; } footer .social a { padding:6px 0; }
 @media (min-width:701px) and (max-width:1000px) { footer { grid-template-columns:1fr 1fr; } footer p { min-height:80px; } footer p:nth-child(-n+2) { border-bottom:var(--rule); } footer p:nth-child(2) { border-right:0; } }
 @media (max-width:700px) { .social { gap:0 26px; } footer .social a { min-height:44px; display:flex; align-items:center; } footer .social { padding-block:6px; } }
+/* Phones and tablets: rounded corners and the home bar cover the bottom edge, so titles stop above them. */
+@media (max-width:700px), (hover:none) { :root { --clear:max(40px,calc(env(safe-area-inset-bottom,0px) + 12px)); } footer { padding-bottom:var(--clear); } }

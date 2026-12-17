@@ -77,6 +77,7 @@
     let at = 0, form = 0, seen = true, held = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const show = n => {
       if (n === at) return;
+      hero.querySelector(".picks").classList.toggle("back", n < at && !(n === 0 && at === slides.length - 1));
       slides.forEach((s, i) => { s.className = i === n ? "on" : i === at ? "was" : ""; s.tabIndex = i === n ? 0 : -1; s.toggleAttribute("aria-hidden", false); if (i !== n) s.setAttribute("aria-hidden", "true"); });
       picks.forEach((b, i) => b.setAttribute("aria-pressed", i === n)); at = n;
     };

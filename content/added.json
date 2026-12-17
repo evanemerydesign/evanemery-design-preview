@@ -1094,7 +1094,7 @@
    "title": "Pika for Rhino",
    "cat": "robotics",
    "client": null,
-   "cover": "pika-cover",
+   "cover": "pika-logo",
    "body": [
     {
      "p": "Pika is a plugin I design and build for Rhino 8. One docked panel takes a fabrication model from shapes and parts to marks, cut lists, nests and print-ready shop sheets. On the wood side it takes cabinets and joinery to nested CNC sheets."
@@ -1116,7 +1116,7 @@
    "captions": {},
    "alts": {
     "pika-hero": "The Pika panel in Rhino: Cut List, Weld Symbol and Cabinets screens side by side",
-    "pika-cover": "Three Pika panels side by side: steel nesting, weld symbols and cabinets"
+    "pika-logo": "Pika logo: a round-eared animal face beside the word pika"
    },
    "facts": [
     [
@@ -1152,7 +1152,7 @@
    ],
    "line": "Steel and wood fabrication, native to Rhino 8",
    "share": "pika-hero",
-   "phone": "pika-cover",
+   "phone": "pika-logo",
    "sections": [
     {
      "h": "Two workspaces",
@@ -2483,7 +2483,7 @@
    1800,
    0
   ],
-  "pika-cover": [
+  "pika-logo": [
    1800,
    1350,
    0

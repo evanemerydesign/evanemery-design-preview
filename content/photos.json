@@ -7,17 +7,14 @@
     "asu-robot-lab-08",
     "asu-robot-lab-17",
     "asu-robot-lab-22",
-    "asu-robot-lab-01",
     "asu-robot-lab-26",
-    "asu-robot-lab-02",
     "asu-robot-lab-25",
-    "asu-robot-lab-09",
-    "asu-robot-lab-11",
     "asu-robot-lab-27",
     "asu-robot-lab-28",
     "asu-robot-lab-30",
     "asu-robot-lab-32",
-    "asu-robot-lab-33"
+    "asu-robot-lab-33",
+    "asu-robot-lab-35"
    ],
    "cover": "asu-robot-lab-34",
    "alts": {
@@ -29,6 +26,16 @@
   "asu-robot-lab-34": [
    1800,
    1260,
+   0
+  ],
+  "asu-robot-lab-35": [
+   891,
+   1183,
+   0
+  ],
+  "asu-robot-lab-36": [
+   891,
+   1183,
    0
   ]
  },

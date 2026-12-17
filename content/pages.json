@@ -1,0 +1,124 @@
+{
+ "hidden": [],
+ "projects": {
+  "asu-robot-lab": {
+   "title": "ASU Robot Lab",
+   "line": "Physical to digital",
+   "body": [
+    {
+     "p": "A robotics workshop at ASU’s Design School, built around a KUKA KR 10 industrial arm. We treat the robot as an instrument for thinking, not a production machine. We build our own tools, write our own workflows and use what goes wrong as material. Summer 2026 was the lab’s first build season."
+    },
+    {
+     "h": "The full loop"
+    },
+    {
+     "p": "One continuous loop between digital and physical guided the summer: create a form in 3D, cut it from foam with the robot, scan the cut object, then draw on it."
+    },
+    {
+     "steps": [
+      [
+       "Create in 3D",
+       "Works"
+      ],
+      [
+       "Cut with the hotwire",
+       "Works"
+      ],
+      [
+       "Scan the object",
+       "Software built, sensor next"
+      ],
+      [
+       "Draw on the object",
+       "Tool to be decided"
+      ]
+     ]
+    },
+    {
+     "h": "Drawing tool"
+    },
+    {
+     "p": "A pen on the robot’s flange, driven by a Grasshopper script. The script sorts the lines into an efficient order, splits them into layers by pen, simulates the run and writes the robot program. The robot draws one layer, pauses for a pen change and goes on."
+    },
+    {
+     "p": "Reordering the lines cut wasted pen-up travel from 45.5 m to 10.2 m on a 425-line test drawing. Over the summer the holder went from a rigid marker mount to a spring-guided one that lets the pen float onto the paper. A library of 358 pens feeds the pen-change prompts."
+    },
+    {
+     "h": "Hotwire cutter"
+    },
+    {
+     "p": "A heated nichrome wire stretched across a bow and carried through foam by the robot. The rig was designed and built from scratch and made its first cuts on July 10. In August the third version of the bow was finished, with its first verified settings: XPS foam at 20 mm/s, with the wire at 13 V and 3.6 A."
+    },
+    {
+     "p": "One Grasshopper component turns a 3D form straight into robot toolpaths, with no custom code for each design."
+    },
+    {
+     "h": "Orbit Cam"
+    },
+    {
+     "p": "For the scanning stage, the arm carries a webcam through five stacked rings, 95 positions in all, with the lens always on the object. The video is meant for photogrammetry. It is built in Grasshopper and validated in simulation."
+    },
+    {
+     "h": "The lab itself"
+    },
+    {
+     "p": "I also designed the room. A 72 by 36 in worktable puts the arm’s full reach inside the enclosure, with benches along one wall, plywood and clear panels between the robot and the student tables, and a door at one end. The plan is at its fourth revision, September 2026."
+    },
+    {
+     "p": "Robotic Drawing: The Post-Digital Hand runs in spring 2027 as DSC 494 / 598. Students build drawing systems, work with drift and error, and end with a public exhibition. Still open in the lab: turning the foam between hotwire passes, a scanner sensor, a tool for drawing on objects, and commissioning the workcell."
+    }
+   ],
+   "facts": [
+    [
+     "Role",
+     "Founder and lab lead; tool, software and lab design"
+    ],
+    [
+     "Faculty",
+     "Paola Sanguinetti"
+    ],
+    [
+     "School",
+     "The Design School, Herberger Institute, ASU"
+    ],
+    [
+     "First season",
+     "May 18 to July 31, 2026, and August"
+    ],
+    [
+     "Robot",
+     "KUKA KR 10 R1100-2, six axes"
+    ],
+    [
+     "Reach",
+     "1,101 mm"
+    ],
+    [
+     "Repeatability",
+     "±0.02 mm"
+    ],
+    [
+     "Controller",
+     "KR C5, smartPAD-2"
+    ],
+    [
+     "Software",
+     "Rhino, Grasshopper, KUKA|prc, KRL"
+    ],
+    [
+     "Tools built",
+     "Pen, hotwire"
+    ]
+   ],
+   "links": [
+    [
+     "Summer 2026 report (PDF, 12 pages)",
+     "../../assets/docs/asu-robot-lab-summer-2026.pdf"
+    ]
+   ]
+  }
+ },
+ "order": {},
+ "home": {},
+ "about": {}
+}

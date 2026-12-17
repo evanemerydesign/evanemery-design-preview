@@ -218,3 +218,5 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 .row figure,.lead,.me figure { overflow:clip; } .row figcaption { position:relative; z-index:1; background:var(--white); } .row figure { isolation:isolate; }
 /* In the black sections the bar stays black behind the orange; the words turn dark once the orange is under them. */
 .dark :is(a.tile:hover,.here,.tile.here,.tile:hover) .cap,.dark .tile:is(:hover,.here) .cap { background:var(--ink); } .dark .tile .cap :is(b,small) { transition:color .12s .1s; }
+/* Review option: an orange frame drawn inside the picture under the mouse, instead of motion */
+.lead { position:relative; } :root[data-hover="outline"] :is(.tile:hover .pic,.thumbs a:hover .pic,.row figure:hover,.lead:hover,.art-tile:hover .pic)::after { content:""; position:absolute; inset:0; z-index:1; box-shadow:inset 0 0 0 4px var(--marker); pointer-events:none; }

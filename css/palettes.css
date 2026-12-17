@@ -1,15 +1,16 @@
-/* Site palettes. A6 is the default; the switcher sets data-palette on <html>.
-   field  quiet neutral for large areas   on-field its text
-   pop    the one loud colour, about one accent per screen, never a whole section   on-pop its text */
-:root, :root[data-palette="a6"] { /* Milled aluminium */
+/* Site palettes. M1 is the default; the review bar sets data-palette on <html>.
+   field  quiet panels        head  page heads        on-*  text on that colour
+   pop    the loud colour: controls, the lead print, ruler edge
+   second, third, deep  the other inks: halftone prints, study tiles, one dark panel */
+:root, :root[data-palette="m1"] { /* Vermilion, tangerine, marigold, rust */
+  --ee-paper:#fbf8f2; --ee-paper-2:#f6f0e4; --ee-paper-3:#efe6d5; --ee-mist:#d6ccba; --ee-white:#fffefb; --ee-ink:#161616; --ee-graphite-2:#5c5c5c;
+  --field:#f8ebd0; --on-field:#161616; --head:#f4a62a; --pop:#f0532d; --on-pop:#161616; --second:#f58220; --third:#f4a62a; --deep:#9a3712; }
+:root[data-palette="a6"] { /* Milled aluminium */
   --ee-paper:#e6e8e9; --ee-paper-2:#dcdfe1; --ee-paper-3:#cfd4d7; --ee-mist:#b9c0c4; --ee-white:#f8f9fa; --ee-ink:#1c1f22; --ee-graphite-2:#5a6167;
-  --field:#b9c0c4; --on-field:#1c1f22; --pop:#f2602a; --on-pop:#1c1f22; }
-:root[data-palette="m1"] { /* Vermilion and tangerine */
-  --ee-paper:#f4efe6; --ee-paper-2:#ede6d9; --ee-paper-3:#e2d9c9; --ee-mist:#cabfac; --ee-white:#fcfaf5; --ee-ink:#161616; --ee-graphite-2:#5c5c5c;
-  --field:#e2d9c9; --on-field:#161616; --pop:#f0532d; --on-pop:#161616; }
+  --field:#b9c0c4; --on-field:#1c1f22; --head:#b9c0c4; --pop:#f2602a; --on-pop:#1c1f22; --second:#f2602a; --third:#a3abb0; --deep:#4a5157; }
 :root[data-palette="c2"] { /* Rodchenko kiosk */
   --ee-paper:#efe7d8; --ee-paper-2:#e6dcc9; --ee-paper-3:#d9cdb8; --ee-mist:#c6b99f; --ee-white:#faf5ea; --ee-ink:#15161a; --ee-graphite-2:#5c5b59;
-  --field:#d3c8b3; --on-field:#15161a; --pop:#d8301f; --on-pop:#ffffff; }
+  --field:#d3c8b3; --on-field:#15161a; --head:#d3c8b3; --pop:#d8301f; --on-pop:#ffffff; --second:#1f6f78; --third:#9db7b0; --deep:#1f6f78; }
 
 /* Type sets. IBM Plex Sans is the default; the review bar sets data-type on <html>.
    --head-s heading scale, --body-s text scale, --track heading letter spacing */
@@ -31,3 +32,10 @@
   --font-display:"Space Mono",Menlo,monospace; --font-grotesk:"Space Mono",Menlo,monospace; --font-body:"Space Mono",Menlo,monospace; --font-mono:"Space Mono",Menlo,monospace; --head-s:.77; --body-s:.88; --track:-.035em; }
 :root[data-type="mono"] .top nav a { font-size:clamp(12px,3.5vw,15px); } :root[data-type="mono"] :is(.h-text,.prose,.me-text,.art-text) { font-size:16px; } :root[data-type="mono"] .picks button { font-size:13px; }
 @media (max-width:700px) { :root[data-type="mono"] .band-head a { white-space:normal; text-align:right; font-size:14px; } :root[data-type="mono"] .picks button { padding-inline:8px; font-size:clamp(12px,3.5vw,13px); } }
+
+/* Big titles: page heads and section heads have their own face. Space Mono is the default. */
+:root, :root[data-title="spacemono"] { --font-title:"Space Mono",Menlo,monospace; --title-s:.97; --title-track:-.025em; }
+:root[data-title="plexmono"] { --font-title:"IBM Plex Mono",Menlo,monospace; --title-s:.97; --title-track:-.035em; }
+:root[data-title="plexcond"] { --font-title:"IBM Plex Sans Condensed","Arial Narrow",sans-serif; --title-s:1.12; --title-track:-.02em; }
+:root[data-title="same"] { --font-title:var(--font-display); --title-s:var(--head-s); --title-track:var(--track); }
+@media (max-width:700px) { :root:not([data-title="plexcond"]):not([data-title="same"]) { --title-s:.79; } }

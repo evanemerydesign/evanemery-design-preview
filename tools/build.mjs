@@ -34,7 +34,7 @@ const by = Object.fromEntries(projects.map(p => [p.id, p]));
    Pop is about one accent per screen: two tiles on the home page, the current
    name in the opening, the ruler edge, the footer address, controls and hover. */
 const TINT = { robotics:"field", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
-const TINTS = { "workshop-02":"white", "incongruous-figures":"pop", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "robox":"white", "beetle":"white", "workshop-01":"white" };
+const TINTS = { "workshop-02":"white", "incongruous-figures":"pop", "mute-form":"third", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "robox":"white", "beetle":"white", "workshop-01":"white" };
 const tint = p => TINTS[p.id] || TINT[p.cat];
 /* Covers that print as ink on colour (light-ground or greyscale pictures). */
 const INKED = new Set("fuzzy-robots beetle workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
@@ -72,7 +72,7 @@ function img(root, id, alt, sizes, o = {}) {
   return `<img src="${src}.webp"${anim ? "" : ` srcset="${src}-sm.webp ${sw}w, ${src}.webp ${w}w" sizes="${sizes}"`} width="${w}" height="${h}" alt="${esc(alt)}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="${o.eager ? "sync" : "async"}"${o.cls ? ` class="${o.cls}"` : ""}>`;
 }
 /* Review bar: the first of each list is the default and is what production ships. */
-const PALETTES = [["a6","Milled aluminium","#b9c0c4","#f2602a"],["m1","Vermilion and tangerine","#e2d9c9","#f0532d"],["c2","Rodchenko kiosk","#d3c8b3","#d8301f"]];
+const PALETTES = [["m1","Vermilion and tangerine","#f0532d","#f4a62a"],["a6","Milled aluminium","#b9c0c4","#f2602a"],["c2","Rodchenko kiosk","#d8301f","#1f6f78"]];
 const TYPES = [
   ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@400;500;600;700","IBM+Plex+Mono:wght@400;700"]],
   ["inter","Inter",["Inter:wght@400..700","JetBrains+Mono:wght@400;700"]],
@@ -83,9 +83,16 @@ const TYPES = [
   ["jost","Jost",["Jost:wght@400..700","DM+Mono:wght@400;500"]],
   ["sofia","Sofia Sans",["Sofia+Sans:wght@400..700","Sofia+Sans+Extra+Condensed:wght@600..800","Sometype+Mono:wght@400;700"]],
 ];
-const FONTS = (PROD ? TYPES.slice(0, 1) : TYPES).flatMap(t => t[2]).map(f => "family=" + f).join("&amp;");
+/* faces for the big titles; "same" follows the text face */
+const TITLES = [
+  ["spacemono","Space Mono",["Space+Mono:wght@400;700"]],
+  ["plexmono","IBM Plex Mono",["IBM+Plex+Mono:wght@400;700"]],
+  ["plexcond","Plex Condensed",["IBM+Plex+Sans+Condensed:wght@700"]],
+  ["same","Same as text",[]],
+];
+const FONTS = [...new Set((PROD ? [TYPES[0], TITLES[0]] : [...TYPES, ...TITLES]).flatMap(t => t[2]))].map(f => "family=" + f).join("&amp;");
 const opt = (k, [id, n, a, c], i) => `<button type="button" data-k="${k}" data-v="${id}" aria-pressed="${i === 0}" aria-label="${id.toUpperCase()}, ${n}" title="${n}">${a ? `<i style="--a:${a};--b:${c}"></i>` : ""}${id.toUpperCase()}</button>`;
-const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div><label><span>Type</span><select data-k="type">${TYPES.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label></div>`;
+const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div>${[["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${name} font">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
 function page(root, title, desc, body, cls = "") {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -95,7 +102,7 @@ function page(root, title, desc, body, cls = "") {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">${PROD ? "" : '\n<meta name="robots" content="noindex">'}
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
-${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||localStorage.getItem(k)}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/],["title",/^(${TITLES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||localStorage.getItem(k)}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&amp;display=swap">
 ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css">`).join("\n")}
 <link rel="stylesheet" href="${root}css/palettes.css?v=${V}">
@@ -121,11 +128,11 @@ ${REVIEW}
 </html>
 `;
 }
-/* Screen prints: halftone masks from tools/halftone.py, pop colour over white. */
-const PRINTS = new Set("fuzzy-robots-02 incongruous-figures-01 moca-pavilion-cover".split(" "));
-const ht = (root, id, cls = "") => `<i class="ht${cls}" style="-webkit-mask-image:url(${root}assets/print/${id}.webp);mask-image:url(${root}assets/print/${id}.webp)"></i>`;
+/* Screen prints: halftone masks from tools/halftone.py, one palette ink over white. */
+const PRINTS = new Map([["fuzzy-robots-02","pop"],["incongruous-figures-01","second"],["moca-pavilion-cover","deep"]]);   // picture -> ink
+const ht = (root, id, tone, cls = "") => `<i class="ht${cls}" style="--tone:var(--${tone});-webkit-mask-image:url(${root}assets/print/${id}.webp);mask-image:url(${root}assets/print/${id}.webp)"></i>`;
 const tile = (root, p, sizes, o = {}) => `<a class="tile ${PRINTS.has(o.img || p.cover) ? "t-white screen" : `t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}`}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
-  <span class="pic">${img(root, o.img || p.cover, "", sizes)}${PRINTS.has(o.img || p.cover) ? ht(root, o.img || p.cover) : ""}</span><span class="cap"><b>${esc(p.title)}</b>${o.text ? `<span>${esc(o.text)}</span>` : ""}</span></a>`;
+  <span class="pic">${img(root, o.img || p.cover, "", sizes)}${PRINTS.has(o.img || p.cover) ? ht(root, o.img || p.cover, PRINTS.get(o.img || p.cover)) : ""}</span><span class="cap"><b>${esc(p.title)}</b>${o.text ? `<span>${esc(o.text)}</span>` : ""}</span></a>`;
 const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
 
 /* ---- about: from the October 2022 CV and the 2026 artist bio ---- */
@@ -145,7 +152,7 @@ const ledger = (name, list) => `<section class="band"><div class="band-head"><h2
 mkdirSync("about", { recursive: true });
 writeFileSync("about/index.html", page("../", "About, Evan Emery", "Evan Emery directs The Guild at 180 Degrees Design + Build and leads the Robotics Lab at ASU’s Design School. Experience, teaching, exhibitions and education.", `<div class="index-head about-head"><h1>About</h1></div>
 ${me("../")}
-<section class="band"><div class="band-head"><h2>Now</h2></div><div class="now">${roles.filter(r => r.now).map((r, i) => `<article class="${["t-field","t-ink"][i]}"><p class="when">${r.when}</p><h3>${esc(r.org)}</h3><p class="role">${esc(r.title)}</p><p>${esc(r.text)}</p><ul>${r.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}</div></section>
+<section class="band"><div class="band-head"><h2>Now</h2></div><div class="now">${roles.filter(r => r.now).map((r, i) => `<article class="${["t-field","t-deep"][i]}"><p class="when">${r.when}</p><h3>${esc(r.org)}</h3><p class="role">${esc(r.title)}</p><p>${esc(r.text)}</p><ul>${r.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}</div></section>
 ${ledger("Experience", roles.filter(r => !r.now))}
 ${ledger("Teaching", teaching)}
 ${ledger("Exhibitions", shows)}
@@ -170,7 +177,7 @@ const clip = (cls, id, p, alt) => `<a class="${cls}" href="work/${p}/index.html"
 const home = `<section class="hero">
   <div class="stage">${LEAD.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${spec}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}<span class="spec">${spec}</span></a>`).join("")}<button type="button" class="hold" aria-pressed="false">Pause</button></div>
   ${clip("h-draw", "fuzzy-robots-10", "fuzzy-robots", "Robot arm drawing a hatched toolpath on paper")}
-  <a class="h-forms" href="work/workshop-02/index.html" aria-label="Workshop 02, folded forms printed as halftones">${FORMS.map((id, i) => ht("", id, i ? "" : " on")).join("")}</a>
+  <a class="h-forms" href="work/workshop-02/index.html" aria-label="Workshop 02, folded forms printed as halftones">${FORMS.map((id, i) => ht("", id, ["pop","second","deep"][i % 3], i ? "" : " on")).join("")}</a>
   ${clip("h-punch", "fuzzy-robots-12", "fuzzy-robots", "Robot tool punching a field of marks")}
   <div class="picks" role="group" aria-label="Featured projects">${LEAD.map(([p], i) => `<button type="button" aria-pressed="${!i}">${esc(by[p].title)}</button>`).join("")}</div>
   <h1>Robotics, code and experimental fabrication</h1>
@@ -182,7 +189,7 @@ const home = `<section class="hero">
   ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", ink:true, cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
   ${pic("fuzzy-robots-11", "t-ink r-b", "Projected toolpaths shifting over the printed form")}
   ${pic("fuzzy-robots-03", "t-ink r-c", "Printed toolpath lines up close")}
-  ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-white","t-field","t-white","t-pop","t-ink"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
+  ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-white","t-third","t-white","t-pop","t-deep"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
   ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { img:"fin0-04", cls:"r-d", text:"Two arms, one stretched surface: a platform for designing with the motion of form." })}
   ${pic("fin0-06", "t-ink r-e", "Long exposure of robot motion in blue light")}
   ${pic("fin0-03", "t-ink r-f", "FIN.0 motion interface with several robots")}

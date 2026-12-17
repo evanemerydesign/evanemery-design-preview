@@ -158,33 +158,6 @@
    "videos": []
   },
   {
-   "id": "manifold-tectonics",
-   "title": "Manifold Tectonics",
-   "cat": "fabrication",
-   "client": null,
-   "cover": "manifold-tectonics-cover",
-   "body": [],
-   "images": [
-    "manifold-tectonics-00",
-    "manifold-tectonics-01",
-    "manifold-tectonics-02",
-    "manifold-tectonics-03",
-    "manifold-tectonics-04",
-    "manifold-tectonics-05",
-    "manifold-tectonics-06",
-    "manifold-tectonics-07",
-    "manifold-tectonics-08",
-    "manifold-tectonics-09",
-    "manifold-tectonics-10",
-    "manifold-tectonics-11",
-    "manifold-tectonics-12",
-    "manifold-tectonics-13",
-    "manifold-tectonics-14",
-    "manifold-tectonics-15"
-   ],
-   "videos": []
-  },
-  {
    "id": "memorial-transit-shelter",
    "title": "Memorial Transit Shelter",
    "cat": "fabrication",
@@ -267,31 +240,6 @@
    "videos": []
   },
   {
-   "id": "immuring",
-   "title": "Immuring",
-   "cat": "fabrication",
-   "client": null,
-   "cover": "immuring-cover",
-   "body": [
-    {
-     "p": "The cladding system - the exterior enclosure of a typical suburban home - is re-imagined as a fresco that pushes the third and the fourth dimensions. Immuring is a material study that takes the fresco’s illusive and painterly effects explores them in new scales - between Reas’ artwork and PlusClovers’ architecture. Three prototypes use Corian Exterior cladding, a flat panel material that is etched and formed to shape light and texture. The etching extracts material to create zones of thinner material, allowing for programmed, fiber optic lighting from behind to glow through the material. Using the identical fresco line work, three prototypes use Glass Fiber Reinforced Concrete (GFRC) as an alternative to the Corian cladding. This is fabricated using an additive process that builds up material on a wax mold. As such, these prototypes produce different effects with different means, yet both are nuanced and delicate, actually thin yet appearing tremendously thick."
-    },
-    {
-     "h": "Credit: David Clovers Sci-Arc Gallery 2010"
-    }
-   ],
-   "images": [
-    "immuring-00",
-    "immuring-01",
-    "immuring-02",
-    "immuring-03",
-    "immuring-04",
-    "immuring-05",
-    "immuring-06"
-   ],
-   "videos": []
-  },
-  {
    "id": "expressive-morphologies",
    "title": "Expressive Morphologies",
    "cat": "fabrication",
@@ -347,25 +295,6 @@
     "manufactured-materiality-03-00",
     "manufactured-materiality-03-01",
     "manufactured-materiality-03-02"
-   ],
-   "videos": []
-  },
-  {
-   "id": "rose-window",
-   "title": "Rose Window",
-   "cat": "fabrication",
-   "client": null,
-   "cover": "rose-window-cover",
-   "body": [],
-   "images": [
-    "rose-window-00",
-    "rose-window-01",
-    "rose-window-02",
-    "rose-window-03",
-    "rose-window-04",
-    "rose-window-05",
-    "rose-window-06",
-    "rose-window-07"
    ],
    "videos": []
   },
@@ -532,21 +461,6 @@
     "carrara-table-01",
     "carrara-table-02",
     "carrara-table-03"
-   ],
-   "videos": []
-  },
-  {
-   "id": "tree-shelf",
-   "title": "Tree Shelf",
-   "cat": "product",
-   "client": null,
-   "cover": "tree-shelf-cover",
-   "body": [],
-   "images": [
-    "tree-shelf-00",
-    "tree-shelf-01",
-    "tree-shelf-02",
-    "tree-shelf-03"
    ],
    "videos": []
   },
@@ -739,28 +653,6 @@
    "videos": []
   },
   {
-   "id": "z-table",
-   "title": "Z Table",
-   "cat": "product",
-   "client": null,
-   "cover": "z-table-cover",
-   "body": [],
-   "images": [
-    "z-table-00",
-    "z-table-01",
-    "z-table-02",
-    "z-table-03",
-    "z-table-04",
-    "z-table-05",
-    "z-table-06",
-    "z-table-07",
-    "z-table-08",
-    "z-table-09",
-    "z-table-10"
-   ],
-   "videos": []
-  },
-  {
    "id": "digital-hure",
    "title": "Digital Hure",
    "cat": "product",
@@ -919,60 +811,6 @@
    ]
   },
   {
-   "id": "beetle",
-   "title": "Beetle for Rhino",
-   "cat": "research",
-   "client": null,
-   "cover": "beetle-cover",
-   "body": [
-    {
-     "h": "Beetle - Rhino Plugin"
-    },
-    {
-     "p": "Beetle is a production optimization plugin written in Iron Python for Rhino 6 and consists of 20 commands. Through the use of Beetle, we were able to reduce drawing production labor by 50% and double the throughput while completely eliminating human error. Further development is projected to reduce labor by an additional 45%-50% which will allow for an overall 70%-75% reduction in needed labor year after year."
-    },
-    {
-     "h": "Key Features"
-    },
-    {
-     "h": "Automated Part Layout"
-    },
-    {
-     "h": "Dynamic Part System"
-    },
-    {
-     "h": "Unified Project Settings"
-    },
-    {
-     "h": "Automatic Scheduling"
-    },
-    {
-     "h": "Part Labeling System"
-    },
-    {
-     "h": "GUI and UX Design"
-    },
-    {
-     "h": "Main GUI panels were created using ETO"
-    }
-   ],
-   "images": [
-    "beetle-05",
-    "beetle-06",
-    "beetle-07",
-    "beetle-08",
-    "beetle-09",
-    "beetle-10"
-   ],
-   "videos": [
-    {
-     "type": "vimeo",
-     "id": "402285814",
-     "h": "f1686b4cdf"
-    }
-   ]
-  },
-  {
    "id": "fuzzy-robots",
    "title": "Fuzzy Robots",
    "cat": "research",
@@ -1019,7 +857,7 @@
   },
   {
    "id": "workshop-01",
-   "title": "Workshop 01",
+   "title": "Fault Lines",
    "cat": "research",
    "client": null,
    "cover": "workshop-01-cover",
@@ -1039,7 +877,7 @@
   },
   {
    "id": "workshop-02",
-   "title": "Workshop 02",
+   "title": "Folded Beasts",
    "cat": "research",
    "client": null,
    "cover": "workshop-02-cover",
@@ -1235,32 +1073,6 @@
    "videos": []
   },
   {
-   "id": "house-xi",
-   "title": "House XI",
-   "cat": "research",
-   "client": null,
-   "cover": "house-xi-cover",
-   "body": [],
-   "images": [
-    "house-xi-00",
-    "house-xi-01",
-    "house-xi-02",
-    "house-xi-03",
-    "house-xi-04",
-    "house-xi-05",
-    "house-xi-06",
-    "house-xi-07",
-    "house-xi-08",
-    "house-xi-09",
-    "house-xi-10",
-    "house-xi-11",
-    "house-xi-12",
-    "house-xi-13",
-    "house-xi-14"
-   ],
-   "videos": []
-  },
-  {
    "id": "incongruous-figures",
    "title": "Incongruous Figures",
    "cat": "research",
@@ -1279,72 +1091,6 @@
     "incongruous-figures-04",
     "incongruous-figures-05",
     "incongruous-figures-06"
-   ],
-   "videos": []
-  },
-  {
-   "id": "design-documentation",
-   "title": "Design Documentation",
-   "cat": "research",
-   "client": null,
-   "cover": "design-documentation-cover",
-   "body": [],
-   "images": [
-    "design-documentation-00",
-    "design-documentation-01",
-    "design-documentation-02",
-    "design-documentation-03",
-    "design-documentation-04",
-    "design-documentation-05",
-    "design-documentation-06",
-    "design-documentation-07",
-    "design-documentation-08",
-    "design-documentation-09",
-    "design-documentation-10",
-    "design-documentation-11",
-    "design-documentation-12",
-    "design-documentation-13",
-    "design-documentation-14",
-    "design-documentation-15",
-    "design-documentation-16"
-   ],
-   "videos": []
-  },
-  {
-   "id": "fashion-museum",
-   "title": "Fashion Museum",
-   "cat": "research",
-   "client": null,
-   "cover": "fashion-museum-cover",
-   "body": [],
-   "images": [
-    "fashion-museum-00",
-    "fashion-museum-01",
-    "fashion-museum-02",
-    "fashion-museum-03",
-    "fashion-museum-04",
-    "fashion-museum-05",
-    "fashion-museum-06",
-    "fashion-museum-07",
-    "fashion-museum-08"
-   ],
-   "videos": []
-  },
-  {
-   "id": "dynamic-spatial-configuration",
-   "title": "Dynamic Spatial Configuration",
-   "cat": "research",
-   "client": null,
-   "cover": "dynamic-spatial-configuration-cover",
-   "body": [],
-   "images": [
-    "dynamic-spatial-configuration-00",
-    "dynamic-spatial-configuration-01",
-    "dynamic-spatial-configuration-02",
-    "dynamic-spatial-configuration-03",
-    "dynamic-spatial-configuration-04",
-    "dynamic-spatial-configuration-05",
-    "dynamic-spatial-configuration-06"
    ],
    "videos": []
   },
@@ -2015,91 +1761,6 @@
    1000,
    0
   ],
-  "manifold-tectonics-00": [
-   850,
-   850,
-   0
-  ],
-  "manifold-tectonics-01": [
-   850,
-   850,
-   0
-  ],
-  "manifold-tectonics-02": [
-   850,
-   317,
-   0
-  ],
-  "manifold-tectonics-03": [
-   850,
-   258,
-   0
-  ],
-  "manifold-tectonics-04": [
-   850,
-   317,
-   0
-  ],
-  "manifold-tectonics-05": [
-   850,
-   258,
-   0
-  ],
-  "manifold-tectonics-06": [
-   850,
-   258,
-   0
-  ],
-  "manifold-tectonics-07": [
-   850,
-   258,
-   0
-  ],
-  "manifold-tectonics-08": [
-   850,
-   399,
-   0
-  ],
-  "manifold-tectonics-09": [
-   850,
-   557,
-   0
-  ],
-  "manifold-tectonics-10": [
-   850,
-   258,
-   0
-  ],
-  "manifold-tectonics-11": [
-   850,
-   850,
-   0
-  ],
-  "manifold-tectonics-12": [
-   850,
-   258,
-   0
-  ],
-  "manifold-tectonics-13": [
-   850,
-   258,
-   0
-  ],
-  "manifold-tectonics-14": [
-   850,
-   850,
-   0
-  ],
-  "manifold-tectonics-15": [
-   850,
-   570,
-   0
-  ],
-  "manifold-tectonics-cover": [
-   555,
-   370,
-   0
-  ],
   "memorial-transit-shelter-00": [
    1500,
    1000,
@@ -2255,46 +1916,6 @@
    1000,
    0
   ],
-  "immuring-00": [
-   850,
-   568,
-   0
-  ],
-  "immuring-01": [
-   850,
-   568,
-   0
-  ],
-  "immuring-02": [
-   850,
-   568,
-   0
-  ],
-  "immuring-03": [
-   850,
-   568,
-   0
-  ],
-  "immuring-04": [
-   850,
-   568,
-   0
-  ],
-  "immuring-05": [
-   850,
-   568,
-   0
-  ],
-  "immuring-06": [
-   850,
-   568,
-   0
-  ],
-  "immuring-cover": [
-   850,
-   568,
-   0
-  ],
   "expressive-morphologies-00": [
    1500,
    1000,
@@ -2418,51 +2039,6 @@
   "manufactured-materiality-03-cover": [
    1500,
    989,
-   0
-  ],
-  "rose-window-00": [
-   850,
-   487,
-   0
-  ],
-  "rose-window-01": [
-   850,
-   676,
-   0
-  ],
-  "rose-window-02": [
-   850,
-   690,
-   0
-  ],
-  "rose-window-03": [
-   850,
-   350,
-   0
-  ],
-  "rose-window-04": [
-   850,
-   850,
-   0
-  ],
-  "rose-window-05": [
-   850,
-   570,
-   0
-  ],
-  "rose-window-06": [
-   850,
-   570,
-   0
-  ],
-  "rose-window-07": [
-   850,
-   570,
-   0
-  ],
-  "rose-window-cover": [
-   730,
-   487,
    0
   ],
   "kaledoscope-00": [
@@ -2810,31 +2386,6 @@
    1000,
    0
   ],
-  "tree-shelf-00": [
-   1500,
-   1875,
-   0
-  ],
-  "tree-shelf-01": [
-   500,
-   375,
-   1
-  ],
-  "tree-shelf-02": [
-   500,
-   281,
-   1
-  ],
-  "tree-shelf-03": [
-   1500,
-   845,
-   0
-  ],
-  "tree-shelf-cover": [
-   1500,
-   1000,
-   0
-  ],
   "vi-beam-00": [
    1500,
    670,
@@ -3175,66 +2726,6 @@
    1000,
    0
   ],
-  "z-table-00": [
-   1500,
-   844,
-   0
-  ],
-  "z-table-01": [
-   850,
-   481,
-   0
-  ],
-  "z-table-02": [
-   850,
-   366,
-   0
-  ],
-  "z-table-03": [
-   850,
-   376,
-   0
-  ],
-  "z-table-04": [
-   850,
-   600,
-   0
-  ],
-  "z-table-05": [
-   850,
-   500,
-   0
-  ],
-  "z-table-06": [
-   850,
-   500,
-   0
-  ],
-  "z-table-07": [
-   850,
-   500,
-   0
-  ],
-  "z-table-08": [
-   850,
-   850,
-   0
-  ],
-  "z-table-09": [
-   850,
-   500,
-   0
-  ],
-  "z-table-10": [
-   850,
-   560,
-   0
-  ],
-  "z-table-cover": [
-   1500,
-   1000,
-   0
-  ],
   "digital-hure-00": [
    1500,
    1159,
@@ -3443,41 +2934,6 @@
   "fin0-cover": [
    1500,
    996,
-   0
-  ],
-  "beetle-05": [
-   1500,
-   794,
-   0
-  ],
-  "beetle-06": [
-   1446,
-   201,
-   0
-  ],
-  "beetle-07": [
-   1394,
-   2000,
-   0
-  ],
-  "beetle-08": [
-   827,
-   400,
-   0
-  ],
-  "beetle-09": [
-   685,
-   295,
-   0
-  ],
-  "beetle-10": [
-   1188,
-   1290,
-   0
-  ],
-  "beetle-cover": [
-   1500,
-   659,
    0
   ],
   "fuzzy-robots-00": [
@@ -3995,86 +3451,6 @@
    1000,
    0
   ],
-  "house-xi-00": [
-   850,
-   478,
-   0
-  ],
-  "house-xi-01": [
-   850,
-   478,
-   0
-  ],
-  "house-xi-02": [
-   850,
-   478,
-   0
-  ],
-  "house-xi-03": [
-   850,
-   478,
-   0
-  ],
-  "house-xi-04": [
-   850,
-   850,
-   0
-  ],
-  "house-xi-05": [
-   850,
-   850,
-   0
-  ],
-  "house-xi-06": [
-   850,
-   672,
-   0
-  ],
-  "house-xi-07": [
-   850,
-   516,
-   0
-  ],
-  "house-xi-08": [
-   850,
-   672,
-   0
-  ],
-  "house-xi-09": [
-   850,
-   541,
-   0
-  ],
-  "house-xi-10": [
-   850,
-   850,
-   0
-  ],
-  "house-xi-11": [
-   850,
-   850,
-   0
-  ],
-  "house-xi-12": [
-   680,
-   1000,
-   0
-  ],
-  "house-xi-13": [
-   850,
-   565,
-   0
-  ],
-  "house-xi-14": [
-   850,
-   565,
-   0
-  ],
-  "house-xi-cover": [
-   850,
-   478,
-   0
-  ],
   "incongruous-figures-00": [
    500,
    507,
@@ -4111,186 +3487,6 @@
    0
   ],
   "incongruous-figures-cover": [
-   1500,
-   1500,
-   0
-  ],
-  "design-documentation-00": [
-   576,
-   850,
-   0
-  ],
-  "design-documentation-01": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-02": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-03": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-04": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-05": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-06": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-07": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-08": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-09": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-10": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-11": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-12": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-13": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-14": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-15": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-16": [
-   850,
-   850,
-   0
-  ],
-  "design-documentation-cover": [
-   576,
-   850,
-   0
-  ],
-  "fashion-museum-00": [
-   850,
-   1000,
-   0
-  ],
-  "fashion-museum-01": [
-   850,
-   516,
-   0
-  ],
-  "fashion-museum-02": [
-   850,
-   516,
-   0
-  ],
-  "fashion-museum-03": [
-   850,
-   850,
-   0
-  ],
-  "fashion-museum-04": [
-   850,
-   850,
-   0
-  ],
-  "fashion-museum-05": [
-   850,
-   850,
-   0
-  ],
-  "fashion-museum-06": [
-   850,
-   850,
-   0
-  ],
-  "fashion-museum-07": [
-   850,
-   850,
-   0
-  ],
-  "fashion-museum-08": [
-   850,
-   850,
-   0
-  ],
-  "fashion-museum-cover": [
-   850,
-   1000,
-   0
-  ],
-  "dynamic-spatial-configuration-00": [
-   850,
-   850,
-   0
-  ],
-  "dynamic-spatial-configuration-01": [
-   850,
-   517,
-   0
-  ],
-  "dynamic-spatial-configuration-02": [
-   850,
-   680,
-   0
-  ],
-  "dynamic-spatial-configuration-03": [
-   850,
-   517,
-   0
-  ],
-  "dynamic-spatial-configuration-04": [
-   850,
-   610,
-   0
-  ],
-  "dynamic-spatial-configuration-05": [
-   850,
-   567,
-   0
-  ],
-  "dynamic-spatial-configuration-06": [
-   850,
-   545,
-   0
-  ],
-  "dynamic-spatial-configuration-cover": [
    1500,
    1500,
    0

@@ -773,48 +773,6 @@
    "links": []
   },
   {
-   "id": "ravenscroft",
-   "title": "Ravenscroft Breeze Block Wall",
-   "cat": "fabrication",
-   "client": null,
-   "cover": "ravenscroft-00",
-   "body": [
-    {
-     "p": "A breeze block wall and an AV enclosure for Ravenscroft, a music venue. The blocks hang on a notched steel frame, and the enclosure is made of perforated steel panels."
-    }
-   ],
-   "images": [
-    "ravenscroft-00",
-    "ravenscroft-01",
-    "ravenscroft-02",
-    "ravenscroft-03",
-    "ravenscroft-04",
-    "ravenscroft-05",
-    "ravenscroft-06",
-    "ravenscroft-07",
-    "ravenscroft-08",
-    "ravenscroft-09",
-    "ravenscroft-10",
-    "ravenscroft-11"
-   ],
-   "videos": [],
-   "facts": [
-    [
-     "Place",
-     "Ravenscroft"
-    ],
-    [
-     "Work",
-     "Breeze block wall, AV enclosure"
-    ],
-    [
-     "Studio",
-     "The Guild, 180 Degrees Design + Build"
-    ]
-   ],
-   "links": []
-  },
-  {
    "id": "modern-manor",
    "title": "Modern Manor Precast Panels",
    "cat": "fabrication",
@@ -1419,66 +1377,6 @@
   "perforated-steel-trellis-03": [
    1363,
    934,
-   0
-  ],
-  "ravenscroft-00": [
-   1800,
-   1200,
-   0
-  ],
-  "ravenscroft-01": [
-   1800,
-   1200,
-   0
-  ],
-  "ravenscroft-02": [
-   1800,
-   743,
-   0
-  ],
-  "ravenscroft-03": [
-   1800,
-   743,
-   0
-  ],
-  "ravenscroft-04": [
-   1800,
-   743,
-   0
-  ],
-  "ravenscroft-05": [
-   1800,
-   993,
-   0
-  ],
-  "ravenscroft-06": [
-   1800,
-   1200,
-   0
-  ],
-  "ravenscroft-07": [
-   1800,
-   1200,
-   0
-  ],
-  "ravenscroft-08": [
-   1800,
-   1198,
-   0
-  ],
-  "ravenscroft-09": [
-   1800,
-   994,
-   0
-  ],
-  "ravenscroft-10": [
-   1428,
-   924,
-   0
-  ],
-  "ravenscroft-11": [
-   958,
-   660,
    0
   ],
   "salvaged-precast-facade-00": [

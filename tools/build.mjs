@@ -19,9 +19,9 @@ const ART_URL = PROD ? "https://evanemery.art" : "https://evanemerydesign.github
 const CATS = [["robotics","Robotics and tools"],["experiments","Experiments"],["fabrication","Fabrication"],["teaching","Teaching"],["visualization","Visualization"],["media","Media"],["product","Furniture and product"]];
 const CAT = Object.fromEntries(CATS);
 const ORDER = {
-  robotics: "fuzzy-robots asu-robot-lab fin0 robox beetle",
-  experiments: "workshop-02 swarmal-morphology incongruous-figures the-promiscuous-cube mute-form whole-dichotomy kaledoscope asteriskos-light-diffusion-panel rose-window expressive-morphologies manufactured-materiality-01 fabric-form workshop-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04 fashion-museum dynamic-spatial-configuration house-xi design-documentation",
-  fabrication: "the-weave wrights-office-roof parametric-concrete-wall the-burrow printed-concrete-landscape parametric-steel-sink twisted-screen-wall folded-steel-breeze-blocks yeasayer-crystalline-stage topo-line-pipe-wall ceiling-dome moca-pavilion folded-aluminum-trellis memorial-transit-shelter salvaged-precast-facade elliptical-concrete-spa lister-ranch-pool lister-ranch-trellis oregon-street-trellis perforated-steel-trellis ravenscroft modern-manor kiva-craft-center steel-plaster-fireplace immuring manifold-tectonics",
+  robotics: "fuzzy-robots asu-robot-lab fin0 robox",
+  experiments: "workshop-02 swarmal-morphology incongruous-figures the-promiscuous-cube mute-form whole-dichotomy kaledoscope asteriskos-light-diffusion-panel expressive-morphologies manufactured-materiality-01 fabric-form workshop-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04",
+  fabrication: "the-weave wrights-office-roof parametric-concrete-wall the-burrow printed-concrete-landscape parametric-steel-sink twisted-screen-wall folded-steel-breeze-blocks yeasayer-crystalline-stage topo-line-pipe-wall ceiling-dome moca-pavilion folded-aluminum-trellis memorial-transit-shelter salvaged-precast-facade elliptical-concrete-spa lister-ranch-pool lister-ranch-trellis oregon-street-trellis perforated-steel-trellis modern-manor kiva-craft-center steel-plaster-fireplace",
 };
 const pool = new Map([...base, ...added.projects].map(p => [p.id, p])), projects = [];
 pool.get("erosion-table").cat = "product";
@@ -37,9 +37,9 @@ const SECTION = Object.fromEntries(SECTIONS);
 const HOME_OF = { robotics:"research", experiments:"research", fabrication:"fabrication", product:"fabrication", teaching:"academic", visualization:"media", media:"media" };
 const GROUPS = [
   ["research","robotics","Robotics"],["research","experiments","Experiments"],
-  ["research","built","Research in built work","wrights-office-roof parametric-concrete-wall printed-concrete-landscape memorial-transit-shelter immuring manifold-tectonics"],
+  ["research","built","Research in built work","wrights-office-roof parametric-concrete-wall printed-concrete-landscape memorial-transit-shelter"],
   ["fabrication","fabrication","Architecture and installations"],
-  ["fabrication","made","Tools, panels and light","robox beetle kaledoscope rose-window asteriskos-light-diffusion-panel expressive-morphologies manufactured-materiality-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04 taliesin"],
+  ["fabrication","made","Tools, panels and light","robox kaledoscope asteriskos-light-diffusion-panel expressive-morphologies manufactured-materiality-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04 taliesin"],
   ["fabrication","product","Furniture and product"],
   ["academic","teaching","Lab and teaching","asu-robot-lab asu-421 taliesin asu-rhino-spring-2022"],
   ["academic","studio","Studio work","fin0 fuzzy-robots swarmal-morphology"],
@@ -50,24 +50,22 @@ for (const p of projects) p.in = [...new Set([HOME_OF[p.cat], ...SECTIONS.map(s 
    Pop is about one accent per screen: two tiles on the home page, the current
    name in the opening, the ruler edge, the footer address, controls and hover. */
 const TINT = { robotics:"field", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
-const TINTS = { "workshop-02":"white", "incongruous-figures":"white", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "asu-robot-lab":"white", "robox":"white", "beetle":"ledger", "the-weave":"ledger", "workshop-01":"white" };
+const TINTS = { "workshop-02":"white", "incongruous-figures":"white", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "asu-robot-lab":"white", "robox":"white", "the-weave":"ledger", "workshop-01":"white" };
 const tint = p => TINTS[p.id] || TINT[p.cat];
 /* Covers that print as ink on colour (light-ground or greyscale pictures). */
-const INKED = new Set("fuzzy-robots beetle workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01 beetle".split(" "));
-const COVER = { "swarmal-morphology":"swarmal-morphology-01", "incongruous-figures":"incongruous-figures-01", "mute-form":"mute-form-01", "whole-dichotomy":"whole-dichotomy-00", "the-promiscuous-cube":"the-promiscuous-cube-00", "workshop-02":"workshop-02-00", "workshop-01":"workshop-01-00", "kaledoscope":"kaledoscope-05", "asteriskos-light-diffusion-panel":"asteriskos-light-diffusion-panel-03", "fuzzy-robots":"fuzzy-robots-00", "fin0":"fin0-05", "robox":"robox-05", "beetle":"beetle-05" };
+const INKED = new Set("fuzzy-robots workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
+const COVER = { "swarmal-morphology":"swarmal-morphology-01", "incongruous-figures":"incongruous-figures-01", "mute-form":"mute-form-01", "whole-dichotomy":"whole-dichotomy-00", "the-promiscuous-cube":"the-promiscuous-cube-00", "workshop-02":"workshop-02-00", "workshop-01":"workshop-01-00", "kaledoscope":"kaledoscope-05", "asteriskos-light-diffusion-panel":"asteriskos-light-diffusion-panel-03", "fuzzy-robots":"fuzzy-robots-00", "fin0":"fin0-05", "robox":"robox-05",  };
 for (const [k,v] of Object.entries(COVER)) by[k].cover = v;
 INKED.add("swarmal-morphology");
 
 /* Credits and facts, lifted out of the old site's running text. */
 const FACTS = {
-  "robox": [["Role","Developed while at Robox Metal Fabrication"]],
+  "robox": [["Role","Offline robotic programming development and end-of-arm tool design"],["Made at","Robox Metal Fabrication"]],
   "yeasayer-crystalline-stage": [["Design","Aranda/Lasch + Asteriskos"],["Prototyping and fabrication","Asteriskos"],["Sponsor","The Creators Project (Intel + VICE)"],["Debut","Jimmy Fallon Show, August 21, 2012"],["Tour","Nationally and internationally"],["Fabricated","July to August 2012"]],
   "erosion-table": [["Table","12 × 12 × 23 in"],["Base","30 × 30 in"]],
-  "immuring": [["Credit","David Clovers, SCI-Arc Gallery, 2010"]],
   "memorial-transit-shelter": [["Place","City of Tempe, Arizona"],["Design","Asteriskos with Architekton"],["Material","Heat-formed HDPE"],["Donors","Family and friends of Mary O’Connor, Asteriskos, Architekton, NCounter, Alan Wulkan, Eric Iwersen, Tempe Tarts, Tempe Firefighters, City of Tempe, Urban Solar Corp., 180 Degrees"]],
   "sarajevo-table": [["Design and steel work","Benjamin Hall Design"]],
-  "fin0": [["Students","Nicholas Barger, Evan Emery, Rangel Karaivanov, Andrew Kragness"],["Instructors","Peter Testa with Brandon Kruysman and Jonathan Proto"]],
-  "beetle": [["Written in","IronPython, for Rhino 6"],["Interface","Eto"],["Commands","20"]],
+  "fin0": [["Team","Nicholas Barger, Evan Emery, Rangel Karaivanov, Andrew Kragness"],["Instructors","Peter Testa with Brandon Kruysman and Jonathan Proto"]],
   "swarmal-morphology": [["Course","SCI-Arc 3GBX Code Form"],["Professor","Satoru Sugihara"]],
   "the-promiscuous-cube": [["Team","Varouzhan Torosdamy and Evan Emery"],["Site","West Hollywood, California"]],
   "asu-rhino-spring-2022": [["Course","DSC 494/598, Intro to Rhino & Grasshopper"],["Brief","Form[al] Dictation"],["Featured project","Cheng Nam Ho"]],
@@ -75,8 +73,8 @@ const FACTS = {
   "taliesin": [["Course","Introduction to Digital Design and Fabrication"]],
   "mute-form": [["Quoted","Rodolfo Machado and Rodolphe el-Khoury, Monolithic Architecture"]],
 };
-const LISTS = { "beetle": "Key features", "asteriskos-branding": "Scope", "vintage-branding": "Scope" };
-const NOHEADS = new Set(Object.keys(FACTS).filter(k => !["robox","beetle"].includes(k)).concat("formlabs","vine-stool","dadash-chair"));
+const LISTS = { "asteriskos-branding": "Scope", "vintage-branding": "Scope" };
+const NOHEADS = new Set(Object.keys(FACTS).filter(k => !["robox"].includes(k)).concat("formlabs","vine-stool","dadash-chair"));
 
 const CLIENTS = [["best-western","Best Western"],["intel","Intel"],["vice","VICE"],["creators-project","The Creators Project"],["moca","MOCA"],["tempe","City of Tempe"],["aeg","AEG"],["architekton","Architekton"],["180","180 Degrees"],["red-bull","Red Bull"]];
 
@@ -111,7 +109,12 @@ const PHOTOS = [["built","Built in color"],["scroll","Color on scroll"],["toned"
 const FONTS = [...new Set((PROD ? [TYPES[0], TITLES[0]] : [...TYPES, ...TITLES]).flatMap(t => t[2]))].map(f => "family=" + f).join("&amp;");
 const opt = (k, [id, n, a, c], i) => `<button type="button" data-k="${k}" data-v="${id}" aria-pressed="${i === 0}" aria-label="${id.toUpperCase()}, ${n}" title="${n}">${a ? `<i style="--a:${a};--b:${c}"></i>` : ""}${id.toUpperCase()}</button>`;
 const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div>${[["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${k === "photos" ? "Photo color" : name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
-function page(root, title, desc, body, cls = "") {
+/* Link previews: what messages, Slack and LinkedIn show when a page is pasted. They need full
+   addresses. Pictures come from tools/share.py (projects) and tools/share-home.html. */
+const SHARE_V = 1;   // raise when the pictures change, so apps fetch them again
+const SITE = PROD ? "https://evanemery.design/" : "https://evanemerydesign.github.io/evanemery-design-preview/";
+const trim = t => t.length <= 155 ? t : t.slice(0, 155).replace(/[\s,;:.]+\S*$/, "") + "…";
+function page(root, title, desc, body, cls = "", path = "", card = "home", alt = "Evan Emery, robotics and experimental fabrication") {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -119,6 +122,17 @@ function page(root, title, desc, body, cls = "") {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">${PROD ? "" : '\n<meta name="robots" content="noindex">'}
+<link rel="canonical" href="${SITE}${path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Evan Emery">
+<meta property="og:title" content="${esc(title.replace(/, Evan Emery$/, ""))}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE}${path}">
+<meta property="og:image" content="${SITE}assets/share/${card}.jpg${PROD ? "" : "?v=" + SHARE_V}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(alt)}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 ${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/],["photos",/^(${PHOTOS.map(t => t[0]).join("|")})$/],["title",/^(${TITLES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||localStorage.getItem(k)}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&amp;display=swap">
@@ -183,11 +197,11 @@ ${ledger("Exhibitions", shows)}
 ${ledger("Publications", press)}
 ${ledger("Education", schools)}
 <section class="band"><div class="band-head"><h2>Tools</h2></div><dl class="tools">${Object.entries(tools).map(([k, v]) => `<div><dt>${k}</dt>${v.map(t => `<dd>${esc(t)}</dd>`).join("")}</div>`).join("")}</dl></section>
-${art("../")}`, "home"));
+${art("../")}`, "home", "about/"));
 
 /* ---- home ---- */
 /* Opening: the work itself. Lead pictures change over with a hatch, like a toolpath
-   filling in; beside them run two robot clips and the Workshop 02 forms. */
+   filling in; beside them run two robot clips and the Folded Beasts forms. */
 const LEAD = [
   ["fin0","fin0-05","Live motion interface for two robots and one surface"],
   ["fuzzy-robots","fuzzy-robots-00","Swarm-generated toolpaths, extruded onto a mandrel"],
@@ -201,7 +215,7 @@ const clip = (cls, id, p, alt) => `<a class="${cls}" href="work/${p}/index.html"
 const home = `<section class="hero">
   <div class="stage">${LEAD.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${spec}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}<span class="spec">${spec}</span></a>`).join("")}<button type="button" class="hold" aria-pressed="false">Pause</button></div>
   ${clip("h-draw", "fuzzy-robots-10", "fuzzy-robots", "Robot arm drawing a hatched toolpath on paper")}
-  <a class="h-forms" href="work/workshop-02/index.html" aria-label="Workshop 02, folded forms printed as halftones">${FORMS.map((id, i) => ht("", id, i ? "" : " on")).join("")}</a>
+  <a class="h-forms" href="work/workshop-02/index.html" aria-label="Folded Beasts, folded forms printed as halftones">${FORMS.map((id, i) => ht("", id, i ? "" : " on")).join("")}</a>
   ${clip("h-punch", "fuzzy-robots-12", "fuzzy-robots", "Robot tool punching a field of marks")}
   <div class="picks" role="group" aria-label="Featured projects">${LEAD.map(([p], i) => `<button type="button" aria-pressed="${!i}">${esc(by[p].title)}</button>`).join("")}</div>
   <h1>Robotics, code and experimental fabrication</h1>
@@ -230,11 +244,10 @@ const home = `<section class="hero">
   ${pic("fin0-03", "t-ink r-f", "FIN.0 motion interface with several robots")}
   </div>
   ${tile("", by["robox"], "(max-width:700px) 100vw, 50vw", { img:"robox-08", cls:"r-g", text:"A robotic saw for architectural containers, with a custom tool and cut control that operators run without programming." })}
-  ${tile("", by["beetle"], "(max-width:700px) 100vw, 50vw", { cls:"r-h", text:"A 20-command Rhino plugin that halved shop-drawing labor." })}
 </div></div>
 <div class="band dark"><h3 class="sub">Experiments</h3>
 <div class="bento exp">
-  ${[["workshop-02","x-big","A set of folded form studies."],["swarmal-morphology","x-tall"],["mute-form","x-tall"],["kaledoscope","x-wide"],["incongruous-figures",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["workshop-01",""],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["rose-window",""],["fabric-form",""],["manufactured-materiality-01","x-wide"],["manufactured-materiality-02","x-wide"]].map(([id,c,text]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text })).join("\n  ")}
+  ${[["workshop-02","x-big","A set of folded form studies."],["swarmal-morphology","x-tall"],["mute-form","x-tall"],["kaledoscope","x-wide"],["incongruous-figures",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["workshop-01",""],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["fabric-form","x-wide"],["manufactured-materiality-01","x-wide"],["manufactured-materiality-02","x-wide"]].map(([id,c,text]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text })).join("\n  ")}
 </div></div></section>
 
 <section class="band putty" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>
@@ -248,7 +261,7 @@ const home = `<section class="hero">
 </div></section>
 
 <section class="band" id="index"><div class="band-head"><h2>Index</h2><a href="work/index.html">All ${projects.length} projects</a></div>
-${shapes("", "robox the-burrow incongruous-figures z-table yeasayer-crystalline-stage voronoi-stool the-promiscuous-cube manifold-tectonics taliesin tetra fabric-form wrights-office-roof".split(" ").map(id => by[id]))}</section>
+${shapes("", "robox the-burrow incongruous-figures digital-hure yeasayer-crystalline-stage voronoi-stool the-promiscuous-cube workshop-02 taliesin tetra fabric-form wrights-office-roof".split(" ").map(id => by[id]))}</section>
 
 <section class="band" id="about"><div class="band-head"><h2>About</h2><a href="about/index.html">Full resume</a></div>
 ${me("")}</section>
@@ -267,7 +280,7 @@ writeFileSync("work/index.html", page("../", "Work, Evan Emery", "Research and r
   ${GROUPS.map(g => { const c = { robotics:2, product:5, media:4, visualization:3, studio:3, teaching:2 }[g.k] || 3, wide = (c - g.list.length % c) % c;   // the first few span two, so every row is full
     return `<section class="group g-${g.k}${{ experiments:" dark", fabrication:" putty", built:" putty", made:" putty" }[g.k] || ""}" data-cat="${g.s}" style="--c:${c}"><h2>${g.n}</h2><div class="bento list">
   ${g.list.map((p, i) => tile("../", p, "(max-width:700px) 50vw, 33vw", { cls: (i < wide ? "w2" : "") + (!i && g.list.length % 2 ? " p2" : "") })).join("\n  ")}</div></section>`; }).join("\n  ")}
-</section>`));
+</section>`, "", "work/"));
 
 /* ---- projects ---- */
 function rows(ids) {                         // justified rows, nothing cropped
@@ -292,14 +305,15 @@ projects.forEach((p, i) => {
   const vids = p.videos.map((v,n) => `<div class="video" data-src="${v.type === "vimeo" ? `https://player.vimeo.com/video/${v.id}?autoplay=1${v.h ? `&amp;h=${v.h}` : ""}` : `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1`}">${img(R, p.cover, "", "(max-width:700px) 100vw, 50vw")}<button type="button">Play video${p.videos.length > 1 ? ` ${n+1}` : ""}</button></div>`).join("");
   mkdirSync(`work/${p.id}`);
   const tall = dims[lead][1] > dims[lead][0];
-  writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, (body.find(b => b.p)?.p || `${p.title}, ${CAT[p.cat].toLowerCase()} project by Evan Emery.`).slice(0,155), `<article class="project">
+  writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, trim(body.find(b => b.p)?.p || `${p.title}, ${p.in.map(k => SECTION[k].toLowerCase()).join(" and ")} work by Evan Emery.`), `<article class="project">
   <div class="open t-${tint(p)}"><div class="name"><h1>${esc(p.title)}</h1>${mark(R, p.id)}</div><figure class="lead${tall ? " tall" : ""}">${img(R, lead, p.alts?.[lead] || p.title, "100vw", { eager: true })}</figure></div>
   <div class="about"><dl>${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
   <div class="prose">${body.map(b => b.steps ? `<ol class="steps">${b.steps.map(([t, s]) => `<li><b>${esc(t)}</b><span>${esc(s)}</span></li>`).join("")}</ol>` : b.h ? `<h2>${esc(b.h)}</h2>` : `<p>${esc(b.p)}</p>`).join("")}${list}${(p.links || []).map(([t, u]) => `<p><a href="${u}">${esc(t)}</a></p>`).join("")}</div></div>
   ${vids ? `<div class="videos">${vids}</div>` : ""}
   <div class="gallery">${rows(rest).map(r => { const s = r.reduce((t,x) => t+x[1],0); return `<div class="row" data-n="${r.length}" style="--fill:${Math.min(1, s/2.2).toFixed(3)}">${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, p.alts?.[id] || `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}${p.captions?.[id] ? `<figcaption>${esc(p.captions[id])}</figcaption>` : ""}</figure>`).join("")}</div>`; }).join("\n  ")}</div>
   <nav class="next t-${tint(next)}" aria-label="More projects"><a href="${R}work/index.html#${p.in[0]}">All ${SECTION[p.in[0]].toLowerCase()}</a><a class="on" href="../${next.id}/index.html"><span>Next: ${esc(next.title)}</span>${mark(R, next.id)}</a></nav>
-</article>`));
+</article>`, "", `work/${p.id}/`, p.id, p.title));
 });
 writeFileSync("robots.txt", PROD ? "User-agent: *\nAllow: /\n" : "User-agent: *\nDisallow: /\n");
+if (process.env.SHARE) writeFileSync(process.env.SHARE, JSON.stringify(Object.fromEntries(projects.map(p => [p.id, p.cover]))));
 console.log(`built ${projects.length} projects`);

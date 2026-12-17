@@ -31,9 +31,10 @@ for (const [c] of CATS) {
 }
 const by = Object.fromEntries(projects.map(p => [p.id, p]));
 /* One pop colour per palette. Tones are named in css/palettes.css: field, pop, ink, white.
-   Pop stays small: one study tile on the home page, controls and hover. */
+   Pop is about one accent per screen: two tiles on the home page, the current
+   name in the opening, the ruler edge, the footer address, controls and hover. */
 const TINT = { robotics:"field", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
-const TINTS = { "workshop-02":"white", "incongruous-figures":"field", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "robox":"white", "beetle":"white", "workshop-01":"white" };
+const TINTS = { "workshop-02":"white", "incongruous-figures":"pop", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "robox":"white", "beetle":"white", "workshop-01":"white" };
 const tint = p => TINTS[p.id] || TINT[p.cat];
 /* Covers that print as ink on colour (light-ground or greyscale pictures). */
 const INKED = new Set("fuzzy-robots beetle workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
@@ -72,8 +73,8 @@ function img(root, id, alt, sizes, o = {}) {
 /* Review bar: the first of each list is the default and is what production ships. */
 const PALETTES = [["a6","Milled aluminium","#b9c0c4","#f2602a"],["m1","Vermilion and tangerine","#e2d9c9","#f0532d"],["c2","Rodchenko kiosk","#d3c8b3","#d8301f"]];
 const TYPES = [
-  ["inter","Inter",["Inter:wght@400..700","JetBrains+Mono:wght@400;700"]],
   ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@400;500;600;700","IBM+Plex+Mono:wght@400;700"]],
+  ["inter","Inter",["Inter:wght@400..700","JetBrains+Mono:wght@400;700"]],
   ["geist","Geist",["Geist:wght@400..700","Geist+Mono:wght@400;700"]],
   ["barlow","Barlow",["Barlow:wght@400;500;600;700","Roboto+Mono:wght@400;700"]],
   ["mono","Space Mono",["Space+Mono:wght@400;700"]],
@@ -152,11 +153,18 @@ ${art("../")}`, "home"));
 /* ---- home ---- */
 /* Opening: the work itself. Lead pictures change over with a hatch, like a toolpath
    filling in; beside them run two robot clips and the Workshop 02 forms. */
-const LEAD = [["fin0","fin0-05"],["fuzzy-robots","fuzzy-robots-00"],["robox","robox-05"],["kaledoscope","kaledoscope-06"],["yeasayer-crystalline-stage","yeasayer-crystalline-stage-05"],["swarmal-morphology","swarmal-morphology-04"]];
+const LEAD = [
+  ["fin0","fin0-05","Live motion interface for two robots and one surface"],
+  ["fuzzy-robots","fuzzy-robots-00","Swarm-generated toolpaths, extruded onto a mandrel"],
+  ["robox","robox-05","Custom robot saw: 5 hp motor, cuts 3 mm corrugated steel"],
+  ["kaledoscope","kaledoscope-06","LEDs, mirrors and a camera, projection mapped"],
+  ["yeasayer-crystalline-stage","yeasayer-crystalline-stage-05","Mirrored touring stage set with engineered living hinges"],
+  ["swarmal-morphology","swarmal-morphology-04","Processing swarm streamed live to Grasshopper over UDP"],
+];
 const FORMS = ["00","02","05","01","03","07"].map(n => "workshop-02-" + n);
 const clip = (cls, id, p, alt) => `<a class="${cls}" href="work/${p}/index.html" aria-label="${esc(by[p].title)}"><img data-clip="assets/img/${id}" src="assets/img/${id}-sm.webp" width="${dims[id][0]}" height="${dims[id][1]}" alt="${alt}"></a>`;
 const home = `<section class="hero">
-  <div class="stage">${LEAD.map(([p, id], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}</a>`).join("")}<button type="button" class="hold" aria-pressed="false">Pause</button></div>
+  <div class="stage">${LEAD.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${spec}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}<span class="spec">${spec}</span></a>`).join("")}<button type="button" class="hold" aria-pressed="false">Pause</button></div>
   ${clip("h-draw", "fuzzy-robots-10", "fuzzy-robots", "Robot arm drawing a hatched toolpath on paper")}
   <a class="h-forms" href="work/workshop-02/index.html" aria-label="Workshop 02">${FORMS.map((id, i) => `<img src="assets/img/${id}-sm.webp" width="750" height="750" alt="${i ? "" : "Marbled folded forms from Workshop 02"}"${i ? "" : ' class="on"'}>`).join("")}</a>
   ${clip("h-punch", "fuzzy-robots-12", "fuzzy-robots", "Robot tool punching a field of marks")}

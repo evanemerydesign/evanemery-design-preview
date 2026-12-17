@@ -1,5 +1,5 @@
 (() => {
-  const root = document.documentElement, opts = [...document.querySelectorAll(".review button")], first = { palette: "a6", type: "inter" }, pick = document.querySelector(".review select");
+  const root = document.documentElement, opts = [...document.querySelectorAll(".review button")], first = { palette: "a6", type: "plex" }, pick = document.querySelector(".review select");
   const mark = () => { opts.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (root.dataset.palette || first.palette))); if (pick) pick.value = root.dataset.type || first.type; };
   const set = (k, v) => {
     root.dataset[k] = v; try { localStorage.setItem(k, v); } catch (e) {}

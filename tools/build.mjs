@@ -3,7 +3,7 @@
  *   PROD=1 node tools/build.mjs     production build
  * Reads content/projects.json (from tools/extract.py) and the edits below;
  * writes index.html, work/index.html and work/<id>/index.html. */
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, statSync } from "node:fs";
 const { projects: base, dims } = JSON.parse(readFileSync("content/projects.json", "utf8"));
 /* New work (Guild and later) goes in content/added.json, same shape as a project
    in projects.json; `dims` there holds [width, height, animated] per image. */
@@ -56,6 +56,13 @@ const tint = p => TINTS[p.id] || TINT[p.cat];
 const INKED = new Set("workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
 const COVER = { "swarmal-morphology":"swarmal-morphology-01", "incongruous-figures":"incongruous-figures-01", "mute-form":"mute-form-01", "whole-dichotomy":"whole-dichotomy-00", "the-promiscuous-cube":"the-promiscuous-cube-00", "workshop-02":"workshop-02-00", "workshop-01":"workshop-01-00", "kaledoscope":"kaledoscope-05", "asteriskos-light-diffusion-panel":"asteriskos-light-diffusion-panel-03", "fuzzy-robots":"fuzzy-robots-00", "fin0":"fin0-05", "robox":"robox-05",  };
 for (const [k,v] of Object.entries(COVER)) by[k].cover = v;
+/* Picture changes made in the photo manager (tools/photos.mjs) sit on top of everything above. */
+const PHOTO = existsSync("content/photos.json") ? JSON.parse(readFileSync("content/photos.json", "utf8")) : { projects: {}, dims: {} };
+Object.assign(dims, PHOTO.dims);
+for (const [k, o] of Object.entries(PHOTO.projects)) { const p = by[k]; if (!p) continue;
+  if (o.images) p.images = o.images; if (o.cover) { p.cover = o.cover; delete p.share; }
+  p.captions = { ...p.captions, ...o.captions }; p.alts = { ...p.alts, ...o.alts }; }
+if (process.env.LIST) { process.stdout.write(JSON.stringify(Object.fromEntries(projects.map(p => [p.id, { id: p.id, title: p.title, images: p.images, cover: p.cover, captions: p.captions || {}, dims: Object.fromEntries(p.images.map(i => [i, dims[i]])) }])))); process.exit(0); }
 INKED.add("swarmal-morphology");
 
 /* Credits and facts, lifted out of the old site's running text. */
@@ -111,7 +118,6 @@ const opt = (k, [id, n, a, c], i) => `<button type="button" data-k="${k}" data-v
 const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div>${[["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${k === "photos" ? "Photo color" : name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
 /* Link previews: what messages, Slack and LinkedIn show when a page is pasted. They need full
    addresses. Pictures come from tools/share.py (projects) and tools/share-home.html. */
-const SHARE_V = 7;   // raise when the pictures change, so apps fetch them again
 const SITE = PROD ? "https://evanemery.design/" : "https://evanemerydesign.github.io/evanemery-design-preview/";
 const trim = t => t.length <= 155 ? t : t.slice(0, 155).replace(/[\s,;:.]+\S*$/, "") + "…";
 function page(root, title, desc, body, cls = "", path = "", card = "home", alt = "Evan Emery, robotics and experimental fabrication") {
@@ -128,7 +134,7 @@ function page(root, title, desc, body, cls = "", path = "", card = "home", alt =
 <meta property="og:title" content="${esc(title.replace(/, Evan Emery$/, ""))}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}assets/share/${card}.jpg${PROD ? "" : "?v=" + SHARE_V}">
+<meta property="og:image" content="${SITE}assets/share/${card}.jpg?v=${statSync(`assets/share/${card}.jpg`, { throwIfNoEntry: false })?.size || 0}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(alt)}">
@@ -163,8 +169,7 @@ ${REVIEW}
 /* Screen prints: halftone masks from tools/halftone.py, pop colour over white. */
 /* Pictures first: no text sits on a picture, a tile says only its icon and title, and a
    project page shows pictures before words.
-   Halftone rule: halftone is the icon. Every project has one silhouette (tools/shapes.py),
-   shown in orange beside its title everywhere; it turns to ink when you point at it. Only Folded Beasts shows it full size, because those prints are the work. Photographs stay photographs. */
+   Icon rule: every project has one solid icon (tools/icons.py), shown in orange beside its title everywhere; it turns to ink when you point at it. Halftone stays with the Folded Beasts prints at the top of the home page. Photographs stay photographs. */
 const mark = (root, id, cls = "") => `<i class="mark${cls}" style="-webkit-mask-image:url(${root}assets/shape/${id}.svg);mask-image:url(${root}assets/shape/${id}.svg)"></i>`;
 const shapes = (root, list) => `<ul class="shapes">${list.map(p => `<li><a href="${root}work/${p.id}/index.html">${mark(root, p.id)}<b>${esc(p.title)}</b></a></li>`).join("")}</ul>`;
 const HALFTONE = { };
@@ -314,9 +319,9 @@ projects.forEach((p, i) => {
   mkdirSync(`work/${p.id}`);
   const tall = dims[lead][1] > dims[lead][0];
   const all = rows(rest), cut = all.length > 4 ? 3 : all.length;   // long sets pause for the words after three rows
-  const gallery = rs => rs.length ? `<div class="gallery">${rs.map(r => { const s = r.reduce((t,x) => t+x[1],0); return `<div class="row" data-n="${r.length}" style="--fill:${Math.min(1, s/2.2).toFixed(3)}">${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, p.alts?.[id] || `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}${p.captions?.[id] ? `<figcaption>${esc(p.captions[id])}</figcaption>` : ""}</figure>`).join("")}</div>`; }).join("\n  ")}</div>` : "";
+  const gallery = rs => rs.length ? `<div class="gallery">${rs.map(r => { const s = r.reduce((t,x) => t+x[1],0); return `<div class="row" data-n="${r.length}" style="--fill:${Math.min(1, s/2.2).toFixed(3)}">${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, p.alts?.[id] || p.captions?.[id] || `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}${p.captions?.[id] ? `<figcaption>${esc(p.captions[id])}</figcaption>` : ""}</figure>`).join("")}</div>`; }).join("\n  ")}</div>` : "";
   writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, trim(body.find(b => b.p)?.p || `${p.title}, ${p.in.map(k => SECTION[k].toLowerCase()).join(" and ")} work by Evan Emery.`), `<article class="project">
-  <figure class="lead${tall ? " tall" : ""}">${img(R, lead, p.alts?.[lead] || p.title, "100vw", { eager: true })}</figure>
+  <figure class="lead${tall ? " tall" : ""}">${img(R, lead, p.alts?.[lead] || p.captions?.[lead] || p.title, "100vw", { eager: true })}</figure>
   <div class="name">${mark(R, p.id)}<h1>${esc(p.title)}</h1></div>
   ${vids ? `<div class="videos">${vids}</div>` : ""}
   ${gallery(all.slice(0, cut))}

@@ -1,0 +1,1871 @@
+{
+ "projects": [
+  {
+   "id": "the-weave",
+   "title": "The Weave",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "the-weave-00",
+   "body": [
+    {
+     "p": "A woven canopy of colored cable in a white steel box, over the garage entrance at Portland on the Park in Phoenix. It is the winning design in the building’s artwork competition."
+    },
+    {
+     "p": "The building’s mark is a bird on a branch. We looked to the weaverbird, which weaves a hanging nest, and turned that into a woven form over the door. The box is hard and still. Inside it, thousands of taut threads cross an angular frame, loose and full of light."
+    },
+    {
+     "h": "Two colors"
+    },
+    {
+     "p": "There are only two colors of cable, yellow from the bird and green from the branch. Every shade between them comes from the layers overlapping. Gloss-white paint picks up the color, so it spills onto the shell and shifts through the day."
+    },
+    {
+     "h": "A system that grows the weave"
+    },
+    {
+     "p": "We wrote a tool that places anchor points on the frame, connects them into triangular cells, assigns a color to each cell and strings the cable. We tested triangular and Voronoi layouts from 20 to 60 cells in five palettes, then guided the final by hand to a count we can build."
+    }
+   ],
+   "images": [
+    "the-weave-00",
+    "the-weave-01",
+    "the-weave-02",
+    "the-weave-03",
+    "the-weave-04",
+    "the-weave-05",
+    "the-weave-06",
+    "the-weave-07",
+    "the-weave-08",
+    "the-weave-09",
+    "the-weave-10",
+    "the-weave-11",
+    "the-weave-12",
+    "the-weave-13",
+    "the-weave-14",
+    "the-weave-15",
+    "the-weave-16",
+    "the-weave-17",
+    "the-weave-18",
+    "the-weave-19",
+    "the-weave-20",
+    "the-weave-21",
+    "the-weave-22",
+    "the-weave-23",
+    "the-weave-24"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Result",
+     "Winning competition design"
+    ],
+    [
+     "With",
+     "Artlink"
+    ],
+    [
+     "Date",
+     "July 2026"
+    ],
+    [
+     "Size",
+     "30 × 8 × 4 ft"
+    ],
+    [
+     "Cells",
+     "19"
+    ],
+    [
+     "Cable",
+     "About 5,797 ft"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": [
+    [
+     "Open the weaving tool",
+     "https://evanemerydesign.github.io/portland-on-the-park/"
+    ]
+   ]
+  },
+  {
+   "id": "wrights-office-roof",
+   "title": "Wright’s Office Roof, Taliesin West",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "wrights-office-roof-01",
+   "body": [
+    {
+     "p": "Scanning, modeling and 3D printing to test how a new roof goes together over Frank Lloyd Wright’s office at Taliesin West."
+    },
+    {
+     "p": "We scanned the office to bring the existing conditions into the digital model, then modeled the beams, gutters and aluminum panel frames in Rhino."
+    },
+    {
+     "h": "Printed at half scale"
+    },
+    {
+     "p": "The assembly is printed in PLA at 1:2, with the main beams spliced on hidden tabs. Printing let us change the design quickly and test the assembly by hand. We built three mockups, and the second has a working pulley system for the operable panels. Corner sections of the frame were printed at full scale for fabric trials."
+    },
+    {
+     "h": "Display stand"
+    },
+    {
+     "p": "A modular stand carries the mockup, so the roof can be shown and handled as one piece and broken down for transport."
+    }
+   ],
+   "images": [
+    "wrights-office-roof-01",
+    "wrights-office-roof-00",
+    "wrights-office-roof-02",
+    "wrights-office-roof-03",
+    "wrights-office-roof-04",
+    "wrights-office-roof-05",
+    "wrights-office-roof-06",
+    "wrights-office-roof-07",
+    "wrights-office-roof-08",
+    "wrights-office-roof-09",
+    "wrights-office-roof-10",
+    "wrights-office-roof-11",
+    "wrights-office-roof-12",
+    "wrights-office-roof-13"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Place",
+     "Taliesin West, Arizona"
+    ],
+    [
+     "Phase",
+     "Phase 1, 2026"
+    ],
+    [
+     "Scale",
+     "1:2, with full-scale corners"
+    ],
+    [
+     "Process",
+     "3D scan, Rhino model, FDM printing"
+    ],
+    [
+     "Size on stand",
+     "82 × 28 × 39½ in"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "parametric-concrete-wall",
+   "title": "Parametric Concrete Wall",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "parametric-concrete-wall-00",
+   "body": [
+    {
+     "p": "A cast-in-place concrete wall at the entry to the 180 Degrees office. The pattern of domes comes from a parametric model, and the form was milled from it."
+    },
+    {
+     "p": "We made a series of mockups to work out the formwork and the finish before scaling up to the final pour."
+    }
+   ],
+   "images": [
+    "parametric-concrete-wall-00",
+    "parametric-concrete-wall-01",
+    "parametric-concrete-wall-02",
+    "parametric-concrete-wall-03",
+    "parametric-concrete-wall-04",
+    "parametric-concrete-wall-05",
+    "parametric-concrete-wall-07",
+    "parametric-concrete-wall-08",
+    "parametric-concrete-wall-09",
+    "parametric-concrete-wall-10",
+    "parametric-concrete-wall-11",
+    "parametric-concrete-wall-12"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Place",
+     "180 Degrees office"
+    ],
+    [
+     "Process",
+     "Grasshopper model, CNC-milled form, cast in place"
+    ],
+    [
+     "Award",
+     "ACI Exposing the Best in Concrete, adaptive reuse"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "the-burrow",
+   "title": "The Burrow",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "the-burrow-00",
+   "body": [
+    {
+     "p": "One of nine public artworks commissioned for ¡Sombra! Experiments in Shade, which looks at urban heat through climate-responsive design."
+    },
+    {
+     "p": "Artists Josie Davis and Jenny Boehme drew on natural cooling systems to make a shaded, sculptural retreat. We detailed and built its steel skeleton, its shell of cut panels and its faceted plywood head."
+    }
+   ],
+   "images": [
+    "the-burrow-00",
+    "the-burrow-01",
+    "the-burrow-02",
+    "the-burrow-03",
+    "the-burrow-04",
+    "the-burrow-05"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Artists",
+     "Josie Davis and Jenny Boehme"
+    ],
+    [
+     "Program",
+     "¡Sombra! Experiments in Shade"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "printed-concrete-landscape",
+   "title": "3D Printed Concrete Landscape",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "printed-concrete-landscape-00",
+   "body": [
+    {
+     "p": "Seating and water features for a residence in Paradise Valley, made from modular 3D printed concrete."
+    },
+    {
+     "p": "The pieces were printed by Pikus 3D. Our crew worked from our own shop drawings and digital details to form, place and join them on site."
+    }
+   ],
+   "images": [
+    "printed-concrete-landscape-00",
+    "printed-concrete-landscape-01",
+    "printed-concrete-landscape-02",
+    "printed-concrete-landscape-03",
+    "printed-concrete-landscape-04",
+    "printed-concrete-landscape-06",
+    "printed-concrete-landscape-07",
+    "printed-concrete-landscape-08",
+    "printed-concrete-landscape-09",
+    "printed-concrete-landscape-10",
+    "printed-concrete-landscape-11",
+    "printed-concrete-landscape-12",
+    "printed-concrete-landscape-13",
+    "printed-concrete-landscape-14"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Place",
+     "Paradise Valley, Arizona"
+    ],
+    [
+     "Design",
+     "The Green Room Landscape Architecture"
+    ],
+    [
+     "Printing",
+     "Pikus 3D"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "parametric-steel-sink",
+   "title": "Parametric Steel Sink",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "parametric-steel-sink-00",
+   "body": [
+    {
+     "p": "A stainless steel vanity sliced into plates with parametric software. Some plates are scalloped to suggest a sink at each faucet."
+    },
+    {
+     "p": "The model went straight to the waterjet cutter. We polished the edges and assembled the plates into panels, and each panel lifts out for cleaning and access to the trough below."
+    }
+   ],
+   "images": [
+    "parametric-steel-sink-00",
+    "parametric-steel-sink-01",
+    "parametric-steel-sink-02",
+    "parametric-steel-sink-03",
+    "parametric-steel-sink-04",
+    "parametric-steel-sink-05"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Material",
+     "Stainless steel"
+    ],
+    [
+     "Process",
+     "Parametric model, waterjet cutting"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "twisted-screen-wall",
+   "title": "Twisted Screen Wall",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "twisted-screen-wall-00",
+   "body": [
+    {
+     "p": "A screen of vertical steel strips along the face of a house. Each strip twists by a different amount, so the wall opens and closes as you move past it."
+    }
+   ],
+   "images": [
+    "twisted-screen-wall-00",
+    "twisted-screen-wall-01",
+    "twisted-screen-wall-02",
+    "twisted-screen-wall-03",
+    "twisted-screen-wall-04",
+    "twisted-screen-wall-05",
+    "twisted-screen-wall-06"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Material",
+     "Steel"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "folded-steel-breeze-blocks",
+   "title": "Folded Steel Breeze Blocks",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "folded-steel-breeze-blocks-00",
+   "body": [
+    {
+     "p": "A variation on the breeze block wall. Each panel is a single sheet of 16 gauge raw steel, cut with dashes and through cuts so it folds like paper."
+    },
+    {
+     "p": "The steel is left raw so it settles into the landscape."
+    }
+   ],
+   "images": [
+    "folded-steel-breeze-blocks-00",
+    "folded-steel-breeze-blocks-01",
+    "folded-steel-breeze-blocks-02",
+    "folded-steel-breeze-blocks-03",
+    "folded-steel-breeze-blocks-04"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Material",
+     "16 gauge raw steel"
+    ],
+    [
+     "Process",
+     "Laser cut, folded from single sheets"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "topo-line-pipe-wall",
+   "title": "Topo Line Pipe Wall",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "topo-line-pipe-wall-00",
+   "body": [
+    {
+     "p": "A pipe wall that follows a contour line of the property. GPS points set the location of the footings."
+    },
+    {
+     "p": "Every panel is different, so we cut wood fixtures on the CNC router to hold the pipes and built all of the panels in the shop."
+    }
+   ],
+   "images": [
+    "topo-line-pipe-wall-00",
+    "topo-line-pipe-wall-01",
+    "topo-line-pipe-wall-02",
+    "topo-line-pipe-wall-03",
+    "topo-line-pipe-wall-04",
+    "topo-line-pipe-wall-05",
+    "topo-line-pipe-wall-06",
+    "topo-line-pipe-wall-07",
+    "topo-line-pipe-wall-08",
+    "topo-line-pipe-wall-09"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Material",
+     "Steel pipe"
+    ],
+    [
+     "Process",
+     "GPS layout, CNC-cut fixtures, built in the shop"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "ceiling-dome",
+   "title": "Ceiling Dome",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "ceiling-dome-00",
+   "body": [
+    {
+     "p": "A sculptural ceiling for a private residence. Tapered fins, CNC-cut and assembled in our shop, carry the light skin of the dome."
+    },
+    {
+     "p": "We handled it from modeling and detailing to layout and installation on site."
+    }
+   ],
+   "images": [
+    "ceiling-dome-00",
+    "ceiling-dome-01",
+    "ceiling-dome-02",
+    "ceiling-dome-03",
+    "ceiling-dome-04",
+    "ceiling-dome-05",
+    "ceiling-dome-06",
+    "ceiling-dome-07",
+    "ceiling-dome-08",
+    "ceiling-dome-09",
+    "ceiling-dome-10",
+    "ceiling-dome-11"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Size",
+     "103 in across, 31 in deep"
+    ],
+    [
+     "Process",
+     "CNC-cut radial frame"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "folded-aluminum-trellis",
+   "title": "Folded Aluminum Trellis",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "folded-aluminum-trellis-00",
+   "body": [
+    {
+     "p": "A shade structure with a ceiling of folded panels, along with planters and a floating walkway that sets the main axis of the yard. We designed, made and installed it."
+    }
+   ],
+   "images": [
+    "folded-aluminum-trellis-00",
+    "folded-aluminum-trellis-01",
+    "folded-aluminum-trellis-02",
+    "folded-aluminum-trellis-03",
+    "folded-aluminum-trellis-04",
+    "folded-aluminum-trellis-05",
+    "folded-aluminum-trellis-06",
+    "folded-aluminum-trellis-07"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Process",
+     "24 unique folded panels on a steel frame"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "salvaged-precast-facade",
+   "title": "Salvaged Precast Facade",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "salvaged-precast-facade-00",
+   "body": [
+    {
+     "p": "A floating facade for an empty retail center in Chandler, turned into offices for a family services group."
+    },
+    {
+     "p": "We used 18 salvaged precast concrete panels to refresh a plain tilt-up building and shade its east side, on a tight budget and with less sent to landfill."
+    }
+   ],
+   "images": [
+    "salvaged-precast-facade-00",
+    "salvaged-precast-facade-01",
+    "salvaged-precast-facade-02"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Place",
+     "Chandler, Arizona"
+    ],
+    [
+     "Material",
+     "18 salvaged precast panels"
+    ],
+    [
+     "Award",
+     "Component Design Award, AIA Arizona, 2023"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "elliptical-concrete-spa",
+   "title": "Elliptical Concrete Spa",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "elliptical-concrete-spa-00",
+   "body": [
+    {
+     "p": "An elliptical spa cast in place at a residence in Paradise Valley. The formwork was designed and detailed in our shop drawings, with the piping built into it."
+    },
+    {
+     "p": "The curve needed very smooth concrete, so placement and mix were worked out with care."
+    }
+   ],
+   "images": [
+    "elliptical-concrete-spa-00",
+    "elliptical-concrete-spa-01",
+    "elliptical-concrete-spa-02",
+    "elliptical-concrete-spa-03",
+    "elliptical-concrete-spa-04"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Place",
+     "Paradise Valley, Arizona"
+    ],
+    [
+     "Process",
+     "CNC-cut ribbed form, cast in place"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "lister-ranch-pool",
+   "title": "Lister Ranch Pool",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "lister-ranch-pool-00",
+   "body": [
+    {
+     "p": "A cast-in-place concrete pool that follows the geometry of the house, with a strong line toward the peak of Black Mountain."
+    },
+    {
+     "p": "Small details cast into the walls make it a simple object in the landscape."
+    }
+   ],
+   "images": [
+    "lister-ranch-pool-00",
+    "lister-ranch-pool-01",
+    "lister-ranch-pool-02",
+    "lister-ranch-pool-03",
+    "lister-ranch-pool-04",
+    "lister-ranch-pool-05",
+    "lister-ranch-pool-06",
+    "lister-ranch-pool-07",
+    "lister-ranch-pool-08",
+    "lister-ranch-pool-09",
+    "lister-ranch-pool-10",
+    "lister-ranch-pool-11"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Place",
+     "North Scottsdale, Arizona"
+    ],
+    [
+     "Architect",
+     "Will Bruder Architects"
+    ],
+    [
+     "Award",
+     "Component Design Award, AIA Arizona, 2023"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "lister-ranch-trellis",
+   "title": "Lister Ranch Trellis",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "lister-ranch-trellis-00",
+   "body": [
+    {
+     "p": "A steel trellis tilted in two directions to match the pitch of the existing roof. It slides 24 inches under the roof so light comes in around it."
+    },
+    {
+     "p": "Several scans, a detailed model and fabrication on site made the fit possible. The connection to the battered masonry wall echoes the roof, and the trellis cantilevers west toward the sunset."
+    }
+   ],
+   "images": [
+    "lister-ranch-trellis-00",
+    "lister-ranch-trellis-01",
+    "lister-ranch-trellis-02",
+    "lister-ranch-trellis-03",
+    "lister-ranch-trellis-04",
+    "lister-ranch-trellis-05",
+    "lister-ranch-trellis-06",
+    "lister-ranch-trellis-07"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Process",
+     "3D scans, modeling, site fabrication"
+    ],
+    [
+     "Award",
+     "Component Design Award, AIA Arizona, 2023"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "oregon-street-trellis",
+   "title": "Oregon Street Trellis",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "oregon-street-trellis-00",
+   "body": [
+    {
+     "p": "A steel trellis with clean lines and a geometric pattern. Shop drawings and a detailed model guided the cutting, welding and assembly."
+    }
+   ],
+   "images": [
+    "oregon-street-trellis-00",
+    "oregon-street-trellis-01",
+    "oregon-street-trellis-02",
+    "oregon-street-trellis-03",
+    "oregon-street-trellis-04",
+    "oregon-street-trellis-05",
+    "oregon-street-trellis-06"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Architect",
+     "Pattern Design Studio"
+    ],
+    [
+     "Material",
+     "Steel"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "perforated-steel-trellis",
+   "title": "Perforated Steel Trellis",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "perforated-steel-trellis-00",
+   "body": [
+    {
+     "p": "Perforated metal panels added to a custom steel trellis. They let air through and throw a moving pattern of light and shadow."
+    }
+   ],
+   "images": [
+    "perforated-steel-trellis-00",
+    "perforated-steel-trellis-01",
+    "perforated-steel-trellis-02",
+    "perforated-steel-trellis-03"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Architect",
+     "Garth Brandaw, AIA"
+    ],
+    [
+     "Material",
+     "Steel and perforated metal"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "ravenscroft",
+   "title": "Ravenscroft Breeze Block Wall",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "ravenscroft-00",
+   "body": [
+    {
+     "p": "A breeze block wall and an AV enclosure for Ravenscroft, a music venue. The blocks hang on a notched steel frame, and the enclosure is made of perforated steel panels."
+    }
+   ],
+   "images": [
+    "ravenscroft-00",
+    "ravenscroft-01",
+    "ravenscroft-02",
+    "ravenscroft-03",
+    "ravenscroft-04",
+    "ravenscroft-05",
+    "ravenscroft-06",
+    "ravenscroft-07",
+    "ravenscroft-08",
+    "ravenscroft-09",
+    "ravenscroft-10",
+    "ravenscroft-11"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Place",
+     "Ravenscroft"
+    ],
+    [
+     "Work",
+     "Breeze block wall, AV enclosure"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "modern-manor",
+   "title": "Modern Manor Precast Panels",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "modern-manor-00",
+   "body": [
+    {
+     "p": "Precast concrete panels, craned into place along the storefront of Modern Manor."
+    }
+   ],
+   "images": [
+    "modern-manor-00",
+    "modern-manor-01",
+    "modern-manor-02",
+    "modern-manor-03"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Place",
+     "Modern Manor, Phoenix"
+    ],
+    [
+     "Material",
+     "Precast concrete"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "kiva-craft-center",
+   "title": "Kiva Craft Center",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "kiva-craft-center-00",
+   "body": [
+    {
+     "p": "Concrete and steel for the restoration of the historic Kiva Craft Center, now on the National Register of Historic Places."
+    },
+    {
+     "p": "The work includes a water feature, benches with lighting underneath, and steelwork made to fit the center’s mid-century design."
+    }
+   ],
+   "images": [
+    "kiva-craft-center-00",
+    "kiva-craft-center-01",
+    "kiva-craft-center-02",
+    "kiva-craft-center-03"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Work",
+     "Water feature, benches, steelwork"
+    ],
+    [
+     "Award",
+     "Arizona Governor’s Heritage Preservation Honor Award, 2023"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "steel-plaster-fireplace",
+   "title": "Steel and Plaster Fireplace",
+   "cat": "fabrication",
+   "client": null,
+   "cover": "steel-plaster-fireplace-00",
+   "body": [
+    {
+     "p": "A curved steel and black plaster fireplace for a private residence, with storage and media equipment hidden inside. We made the shop drawings and the steel."
+    }
+   ],
+   "images": [
+    "steel-plaster-fireplace-00",
+    "steel-plaster-fireplace-01",
+    "steel-plaster-fireplace-02",
+    "steel-plaster-fireplace-03",
+    "steel-plaster-fireplace-04",
+    "steel-plaster-fireplace-05",
+    "steel-plaster-fireplace-06",
+    "steel-plaster-fireplace-07",
+    "steel-plaster-fireplace-08",
+    "steel-plaster-fireplace-09"
+   ],
+   "videos": [],
+   "facts": [
+    [
+     "Material",
+     "Steel, black plaster"
+    ],
+    [
+     "Work",
+     "Shop drawings, steel fabrication"
+    ],
+    [
+     "Studio",
+     "The Guild, 180 Degrees Design + Build"
+    ]
+   ],
+   "links": []
+  }
+ ],
+ "dims": {
+  "folded-aluminum-trellis-00": [
+   1800,
+   1186,
+   0
+  ],
+  "folded-aluminum-trellis-01": [
+   1800,
+   1201,
+   0
+  ],
+  "folded-aluminum-trellis-02": [
+   1800,
+   1034,
+   0
+  ],
+  "folded-aluminum-trellis-03": [
+   1586,
+   912,
+   0
+  ],
+  "folded-aluminum-trellis-04": [
+   1586,
+   912,
+   0
+  ],
+  "folded-aluminum-trellis-05": [
+   1800,
+   1615,
+   0
+  ],
+  "folded-aluminum-trellis-06": [
+   1262,
+   1800,
+   0
+  ],
+  "folded-aluminum-trellis-07": [
+   1800,
+   909,
+   0
+  ],
+  "topo-line-pipe-wall-00": [
+   1632,
+   1229,
+   0
+  ],
+  "topo-line-pipe-wall-01": [
+   1800,
+   1355,
+   0
+  ],
+  "topo-line-pipe-wall-02": [
+   1800,
+   1350,
+   0
+  ],
+  "topo-line-pipe-wall-04": [
+   1586,
+   912,
+   0
+  ],
+  "topo-line-pipe-wall-05": [
+   1586,
+   912,
+   0
+  ],
+  "topo-line-pipe-wall-06": [
+   1613,
+   908,
+   0
+  ],
+  "topo-line-pipe-wall-07": [
+   1229,
+   1632,
+   0
+  ],
+  "topo-line-pipe-wall-08": [
+   1800,
+   1356,
+   0
+  ],
+  "topo-line-pipe-wall-09": [
+   1800,
+   1350,
+   0
+  ],
+  "folded-steel-breeze-blocks-00": [
+   1800,
+   1200,
+   0
+  ],
+  "folded-steel-breeze-blocks-01": [
+   1220,
+   916,
+   0
+  ],
+  "folded-steel-breeze-blocks-02": [
+   1800,
+   1350,
+   0
+  ],
+  "folded-steel-breeze-blocks-03": [
+   1517,
+   1056,
+   0
+  ],
+  "folded-steel-breeze-blocks-04": [
+   1517,
+   1056,
+   0
+  ],
+  "steel-plaster-fireplace-00": [
+   1800,
+   1350,
+   0
+  ],
+  "steel-plaster-fireplace-01": [
+   1215,
+   916,
+   0
+  ],
+  "steel-plaster-fireplace-03": [
+   1800,
+   1356,
+   0
+  ],
+  "steel-plaster-fireplace-04": [
+   1800,
+   1356,
+   0
+  ],
+  "steel-plaster-fireplace-05": [
+   1800,
+   1331,
+   0
+  ],
+  "steel-plaster-fireplace-06": [
+   1800,
+   1350,
+   0
+  ],
+  "steel-plaster-fireplace-07": [
+   1800,
+   1350,
+   0
+  ],
+  "steel-plaster-fireplace-08": [
+   1200,
+   1600,
+   0
+  ],
+  "steel-plaster-fireplace-09": [
+   1800,
+   1350,
+   0
+  ],
+  "twisted-screen-wall-00": [
+   1800,
+   1013,
+   0
+  ],
+  "twisted-screen-wall-01": [
+   1632,
+   1229,
+   0
+  ],
+  "twisted-screen-wall-02": [
+   600,
+   800,
+   0
+  ],
+  "twisted-screen-wall-04": [
+   1210,
+   1613,
+   0
+  ],
+  "twisted-screen-wall-05": [
+   1800,
+   1013,
+   0
+  ],
+  "twisted-screen-wall-06": [
+   1800,
+   1356,
+   0
+  ],
+  "parametric-steel-sink-00": [
+   1800,
+   1281,
+   0
+  ],
+  "parametric-steel-sink-01": [
+   1800,
+   1165,
+   0
+  ],
+  "parametric-steel-sink-02": [
+   1280,
+   720,
+   0
+  ],
+  "parametric-steel-sink-04": [
+   1800,
+   1200,
+   0
+  ],
+  "parametric-steel-sink-05": [
+   1800,
+   1200,
+   0
+  ],
+  "oregon-street-trellis-00": [
+   1800,
+   1200,
+   0
+  ],
+  "oregon-street-trellis-01": [
+   1800,
+   1198,
+   0
+  ],
+  "oregon-street-trellis-02": [
+   1800,
+   1200,
+   0
+  ],
+  "oregon-street-trellis-03": [
+   1800,
+   1200,
+   0
+  ],
+  "oregon-street-trellis-05": [
+   1200,
+   1800,
+   0
+  ],
+  "oregon-street-trellis-06": [
+   1200,
+   1800,
+   0
+  ],
+  "lister-ranch-trellis-00": [
+   1800,
+   1348,
+   0
+  ],
+  "lister-ranch-trellis-01": [
+   1800,
+   1013,
+   0
+  ],
+  "lister-ranch-trellis-02": [
+   1800,
+   1013,
+   0
+  ],
+  "lister-ranch-trellis-03": [
+   1229,
+   1639,
+   0
+  ],
+  "lister-ranch-trellis-04": [
+   1800,
+   1350,
+   0
+  ],
+  "lister-ranch-trellis-05": [
+   1800,
+   1348,
+   0
+  ],
+  "lister-ranch-trellis-06": [
+   1197,
+   1676,
+   0
+  ],
+  "lister-ranch-trellis-07": [
+   1483,
+   983,
+   0
+  ],
+  "perforated-steel-trellis-00": [
+   1800,
+   1350,
+   0
+  ],
+  "perforated-steel-trellis-01": [
+   1613,
+   1210,
+   0
+  ],
+  "perforated-steel-trellis-02": [
+   1800,
+   1350,
+   0
+  ],
+  "perforated-steel-trellis-03": [
+   1363,
+   934,
+   0
+  ],
+  "ravenscroft-00": [
+   1800,
+   1200,
+   0
+  ],
+  "ravenscroft-01": [
+   1800,
+   1200,
+   0
+  ],
+  "ravenscroft-02": [
+   1800,
+   743,
+   0
+  ],
+  "ravenscroft-03": [
+   1800,
+   743,
+   0
+  ],
+  "ravenscroft-04": [
+   1800,
+   743,
+   0
+  ],
+  "ravenscroft-05": [
+   1800,
+   993,
+   0
+  ],
+  "ravenscroft-06": [
+   1800,
+   1200,
+   0
+  ],
+  "ravenscroft-07": [
+   1800,
+   1200,
+   0
+  ],
+  "ravenscroft-08": [
+   1800,
+   1198,
+   0
+  ],
+  "ravenscroft-09": [
+   1800,
+   994,
+   0
+  ],
+  "ravenscroft-10": [
+   1428,
+   924,
+   0
+  ],
+  "ravenscroft-11": [
+   958,
+   660,
+   0
+  ],
+  "salvaged-precast-facade-00": [
+   1800,
+   1200,
+   0
+  ],
+  "salvaged-precast-facade-01": [
+   1800,
+   1200,
+   0
+  ],
+  "modern-manor-00": [
+   1800,
+   1200,
+   0
+  ],
+  "modern-manor-02": [
+   1600,
+   1245,
+   0
+  ],
+  "modern-manor-03": [
+   1000,
+   1500,
+   0
+  ],
+  "parametric-concrete-wall-00": [
+   1800,
+   1200,
+   0
+  ],
+  "parametric-concrete-wall-01": [
+   1800,
+   1200,
+   0
+  ],
+  "parametric-concrete-wall-03": [
+   1800,
+   1013,
+   0
+  ],
+  "parametric-concrete-wall-04": [
+   1739,
+   1060,
+   0
+  ],
+  "parametric-concrete-wall-07": [
+   1800,
+   1013,
+   0
+  ],
+  "parametric-concrete-wall-09": [
+   1520,
+   1800,
+   0
+  ],
+  "parametric-concrete-wall-10": [
+   1800,
+   1185,
+   0
+  ],
+  "parametric-concrete-wall-11": [
+   840,
+   1120,
+   0
+  ],
+  "parametric-concrete-wall-12": [
+   891,
+   1584,
+   0
+  ],
+  "printed-concrete-landscape-00": [
+   1344,
+   896,
+   0
+  ],
+  "printed-concrete-landscape-01": [
+   1266,
+   953,
+   0
+  ],
+  "printed-concrete-landscape-02": [
+   1199,
+   1800,
+   0
+  ],
+  "printed-concrete-landscape-04": [
+   1398,
+   798,
+   0
+  ],
+  "printed-concrete-landscape-06": [
+   1280,
+   720,
+   0
+  ],
+  "printed-concrete-landscape-07": [
+   718,
+   953,
+   0
+  ],
+  "printed-concrete-landscape-08": [
+   718,
+   953,
+   0
+  ],
+  "printed-concrete-landscape-11": [
+   1122,
+   1496,
+   0
+  ],
+  "printed-concrete-landscape-12": [
+   975,
+   807,
+   0
+  ],
+  "printed-concrete-landscape-13": [
+   661,
+   380,
+   0
+  ],
+  "printed-concrete-landscape-14": [
+   1378,
+   1491,
+   0
+  ],
+  "elliptical-concrete-spa-00": [
+   1266,
+   953,
+   0
+  ],
+  "elliptical-concrete-spa-01": [
+   718,
+   553,
+   0
+  ],
+  "elliptical-concrete-spa-02": [
+   1266,
+   953,
+   0
+  ],
+  "elliptical-concrete-spa-03": [
+   1266,
+   953,
+   0
+  ],
+  "elliptical-concrete-spa-04": [
+   1800,
+   1350,
+   0
+  ],
+  "lister-ranch-pool-00": [
+   1800,
+   1200,
+   0
+  ],
+  "lister-ranch-pool-01": [
+   1242,
+   757,
+   0
+  ],
+  "lister-ranch-pool-02": [
+   1613,
+   908,
+   0
+  ],
+  "lister-ranch-pool-03": [
+   1210,
+   681,
+   0
+  ],
+  "lister-ranch-pool-04": [
+   1760,
+   1241,
+   0
+  ],
+  "lister-ranch-pool-05": [
+   1716,
+   1188,
+   0
+  ],
+  "lister-ranch-pool-06": [
+   1525,
+   1056,
+   0
+  ],
+  "lister-ranch-pool-08": [
+   1800,
+   1200,
+   0
+  ],
+  "lister-ranch-pool-09": [
+   1286,
+   1800,
+   0
+  ],
+  "lister-ranch-pool-10": [
+   1286,
+   1800,
+   0
+  ],
+  "lister-ranch-pool-11": [
+   1800,
+   1198,
+   0
+  ],
+  "kiva-craft-center-00": [
+   1800,
+   1193,
+   0
+  ],
+  "kiva-craft-center-01": [
+   1754,
+   1800,
+   0
+  ],
+  "kiva-craft-center-02": [
+   1800,
+   1201,
+   0
+  ],
+  "kiva-craft-center-03": [
+   1525,
+   972,
+   0
+  ],
+  "the-burrow-00": [
+   1280,
+   1090,
+   0
+  ],
+  "the-burrow-01": [
+   1800,
+   1202,
+   0
+  ],
+  "the-burrow-02": [
+   1800,
+   1246,
+   0
+  ],
+  "the-burrow-03": [
+   1800,
+   1112,
+   0
+  ],
+  "the-burrow-04": [
+   1694,
+   1047,
+   0
+  ],
+  "the-burrow-05": [
+   1129,
+   698,
+   0
+  ],
+  "ceiling-dome-00": [
+   1042,
+   1042,
+   0
+  ],
+  "ceiling-dome-01": [
+   1800,
+   975,
+   0
+  ],
+  "ceiling-dome-02": [
+   810,
+   890,
+   0
+  ],
+  "ceiling-dome-03": [
+   645,
+   861,
+   0
+  ],
+  "ceiling-dome-04": [
+   645,
+   861,
+   0
+  ],
+  "ceiling-dome-06": [
+   808,
+   1073,
+   0
+  ],
+  "ceiling-dome-07": [
+   1632,
+   1229,
+   0
+  ],
+  "ceiling-dome-08": [
+   1229,
+   1632,
+   0
+  ],
+  "ceiling-dome-09": [
+   1800,
+   1285,
+   0
+  ],
+  "ceiling-dome-10": [
+   1229,
+   1632,
+   0
+  ],
+  "ceiling-dome-11": [
+   1229,
+   1632,
+   0
+  ],
+  "the-weave-00": [
+   1800,
+   1013,
+   0
+  ],
+  "the-weave-01": [
+   1800,
+   1013,
+   0
+  ],
+  "the-weave-02": [
+   1800,
+   1013,
+   0
+  ],
+  "the-weave-03": [
+   1800,
+   1013,
+   0
+  ],
+  "the-weave-04": [
+   1800,
+   1013,
+   0
+  ],
+  "the-weave-05": [
+   1800,
+   1026,
+   0
+  ],
+  "the-weave-06": [
+   1800,
+   1013,
+   0
+  ],
+  "the-weave-07": [
+   1800,
+   1013,
+   0
+  ],
+  "the-weave-08": [
+   1800,
+   1026,
+   0
+  ],
+  "the-weave-09": [
+   1800,
+   1026,
+   0
+  ],
+  "the-weave-10": [
+   1800,
+   1026,
+   0
+  ],
+  "the-weave-11": [
+   1800,
+   1026,
+   0
+  ],
+  "the-weave-12": [
+   1800,
+   606,
+   0
+  ],
+  "the-weave-13": [
+   1800,
+   1040,
+   0
+  ],
+  "the-weave-14": [
+   1800,
+   1040,
+   0
+  ],
+  "the-weave-15": [
+   1800,
+   1040,
+   0
+  ],
+  "the-weave-16": [
+   1800,
+   1040,
+   0
+  ],
+  "the-weave-17": [
+   1800,
+   1040,
+   0
+  ],
+  "the-weave-18": [
+   1155,
+   744,
+   0
+  ],
+  "the-weave-19": [
+   1214,
+   736,
+   0
+  ],
+  "the-weave-20": [
+   1158,
+   717,
+   0
+  ],
+  "the-weave-21": [
+   1800,
+   1013,
+   0
+  ],
+  "the-weave-22": [
+   1800,
+   1013,
+   0
+  ],
+  "the-weave-23": [
+   1200,
+   670,
+   0
+  ],
+  "the-weave-24": [
+   1800,
+   1013,
+   0
+  ],
+  "wrights-office-roof-00": [
+   1800,
+   1339,
+   0
+  ],
+  "wrights-office-roof-01": [
+   1523,
+   1147,
+   0
+  ],
+  "wrights-office-roof-02": [
+   1800,
+   1339,
+   0
+  ],
+  "wrights-office-roof-03": [
+   1800,
+   1339,
+   0
+  ],
+  "wrights-office-roof-04": [
+   1800,
+   1339,
+   0
+  ],
+  "wrights-office-roof-05": [
+   1800,
+   1339,
+   0
+  ],
+  "wrights-office-roof-06": [
+   1800,
+   1145,
+   0
+  ],
+  "wrights-office-roof-07": [
+   1393,
+   886,
+   0
+  ],
+  "wrights-office-roof-08": [
+   1393,
+   886,
+   0
+  ],
+  "wrights-office-roof-09": [
+   697,
+   443,
+   0
+  ],
+  "wrights-office-roof-10": [
+   1800,
+   1256,
+   0
+  ],
+  "wrights-office-roof-11": [
+   1800,
+   1339,
+   0
+  ],
+  "wrights-office-roof-12": [
+   1800,
+   1339,
+   0
+  ],
+  "wrights-office-roof-13": [
+   960,
+   540,
+   0
+  ],
+  "topo-line-pipe-wall-03": [
+   1280,
+   577,
+   0
+  ],
+  "steel-plaster-fireplace-02": [
+   1280,
+   800,
+   0
+  ],
+  "twisted-screen-wall-03": [
+   1280,
+   720,
+   0
+  ],
+  "parametric-steel-sink-03": [
+   1280,
+   720,
+   0
+  ],
+  "oregon-street-trellis-04": [
+   1280,
+   720,
+   0
+  ],
+  "salvaged-precast-facade-02": [
+   1280,
+   720,
+   0
+  ],
+  "modern-manor-01": [
+   1280,
+   720,
+   0
+  ],
+  "parametric-concrete-wall-02": [
+   1280,
+   720,
+   0
+  ],
+  "parametric-concrete-wall-05": [
+   1280,
+   720,
+   0
+  ],
+  "parametric-concrete-wall-08": [
+   1280,
+   720,
+   0
+  ],
+  "printed-concrete-landscape-03": [
+   1280,
+   720,
+   0
+  ],
+  "printed-concrete-landscape-09": [
+   1280,
+   720,
+   0
+  ],
+  "printed-concrete-landscape-10": [
+   1280,
+   720,
+   0
+  ],
+  "lister-ranch-pool-07": [
+   1280,
+   720,
+   0
+  ],
+  "ceiling-dome-05": [
+   720,
+   1280,
+   0
+  ]
+ }
+}

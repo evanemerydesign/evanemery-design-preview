@@ -21,7 +21,7 @@ const CAT = Object.fromEntries(CATS);
 const ORDER = {
   robotics: "fuzzy-robots fin0 robox beetle",
   experiments: "swarmal-morphology workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy kaledoscope asteriskos-light-diffusion-panel rose-window expressive-morphologies manufactured-materiality-01 fabric-form workshop-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04 fashion-museum dynamic-spatial-configuration house-xi design-documentation",
-  fabrication: "yeasayer-crystalline-stage moca-pavilion memorial-transit-shelter immuring manifold-tectonics",
+  fabrication: "the-weave wrights-office-roof parametric-concrete-wall the-burrow printed-concrete-landscape parametric-steel-sink twisted-screen-wall folded-steel-breeze-blocks yeasayer-crystalline-stage topo-line-pipe-wall ceiling-dome moca-pavilion folded-aluminum-trellis memorial-transit-shelter salvaged-precast-facade elliptical-concrete-spa lister-ranch-pool lister-ranch-trellis oregon-street-trellis perforated-steel-trellis ravenscroft modern-manor kiva-craft-center steel-plaster-fireplace immuring manifold-tectonics",
 };
 const pool = new Map([...base, ...added.projects].map(p => [p.id, p])), projects = [];
 pool.get("erosion-table").cat = "product";
@@ -34,7 +34,7 @@ const by = Object.fromEntries(projects.map(p => [p.id, p]));
    Pop is about one accent per screen: two tiles on the home page, the current
    name in the opening, the ruler edge, the footer address, controls and hover. */
 const TINT = { robotics:"field", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
-const TINTS = { "workshop-02":"white", "incongruous-figures":"pop", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "robox":"white", "beetle":"ledger", "workshop-01":"white" };
+const TINTS = { "workshop-02":"white", "incongruous-figures":"pop", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "robox":"white", "beetle":"ledger", "the-weave":"ledger", "workshop-01":"white" };
 const tint = p => TINTS[p.id] || TINT[p.cat];
 /* Covers that print as ink on colour (light-ground or greyscale pictures). */
 const INKED = new Set("fuzzy-robots beetle workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01 beetle".split(" "));
@@ -168,8 +168,8 @@ const LEAD = [
   ["fin0","fin0-05","Live motion interface for two robots and one surface"],
   ["fuzzy-robots","fuzzy-robots-00","Swarm-generated toolpaths, extruded onto a mandrel"],
   ["robox","robox-05","Custom robot saw: 5 hp motor, cuts 3 mm corrugated steel"],
+  ["the-weave","the-weave-01","Competition winner: 5,797 ft of colored cable in a steel box"],
   ["kaledoscope","kaledoscope-06","LEDs, mirrors and a camera, projection mapped"],
-  ["yeasayer-crystalline-stage","yeasayer-crystalline-stage-05","Mirrored touring stage set with engineered living hinges"],
   ["swarmal-morphology","swarmal-morphology-04","Processing swarm streamed live to Grasshopper over UDP"],
 ];
 const FORMS = ["00","02","05","01","03","07"].map(n => "workshop-02-" + n);
@@ -203,9 +203,9 @@ const home = `<section class="hero">
   ${[["swarmal-morphology","x-tall"],["incongruous-figures",""],["kaledoscope","x-wide"],["workshop-02",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["mute-form","x-tall"],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["rose-window",""],["workshop-01",""],["manufactured-materiality-01","x-wide"],["fabric-form",""],["manufactured-materiality-02",""]].map(([id,c]) => tile("", by[id], "(max-width:700px) 50vw, 50vw", { cls: c })).join("\n  ")}
 </div></section>
 
-<section class="band"><div class="band-head"><h2>Built</h2><a href="work/index.html#fabrication">All fabrication</a></div>
-<div class="bento built">
-  ${["yeasayer-crystalline-stage","moca-pavilion","memorial-transit-shelter"].map(id => tile("", by[id], "(max-width:700px) 100vw, 50vw")).join("\n  ")}
+<section class="band" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>
+<div class="bento exp">
+  ${[["the-weave","x-big","Winning design for Portland on the Park: two colors of cable, woven in a steel box."],["wrights-office-roof","x-big","A half-scale printed roof for Taliesin West, made to test how it goes together."],["parametric-concrete-wall","x-wide"],["the-burrow",""],["parametric-steel-sink",""],["twisted-screen-wall",""],["folded-steel-breeze-blocks",""],["printed-concrete-landscape","x-wide"],["yeasayer-crystalline-stage","x-wide"],["moca-pavilion",""],["memorial-transit-shelter",""]].map(([id, c, text]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text })).join("\n  ")}
 </div></section>
 
 <section class="band"><div class="band-head"><h2>Also</h2></div>
@@ -239,7 +239,7 @@ function rows(ids) {                         // justified rows, nothing cropped
 }
 projects.forEach((p, i) => {
   const R = "../../", next = projects[(i+1) % projects.length];
-  const facts = [["Field", CAT[p.cat]], ...(p.client ? [["Client", p.client]] : []), ...(FACTS[p.id] || [])];
+  const facts = [["Field", CAT[p.cat]], ...(p.client ? [["Client", p.client]] : []), ...(FACTS[p.id] || p.facts || [])];
   let body = p.body.filter(b => !(b.h && NOHEADS.has(p.id) && !b.h.startsWith("Francisco Diaz")));
   let list = "";
   if (LISTS[p.id]) { const hs = body.filter(b => b.h && !/^(Key Features|Beetle -|Asteriskos Brand Id|Vintage Industrial B)/.test(b.h)).map(b => b.h.replace(" : "," : "));
@@ -254,7 +254,7 @@ projects.forEach((p, i) => {
   writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, (body.find(b => b.p)?.p || `${p.title}, ${CAT[p.cat].toLowerCase()} project by Evan Emery.`).slice(0,155), `<article class="project">
   <div class="open t-${tint(p)}"><h1>${esc(p.title)}</h1><figure class="lead${tall ? " tall" : ""}">${img(R, lead, p.title, "100vw", { eager: true })}</figure></div>
   <div class="about"><dl>${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-  <div class="prose">${body.map(b => b.h ? `<h2>${esc(b.h)}</h2>` : `<p>${esc(b.p)}</p>`).join("")}${list}</div></div>
+  <div class="prose">${body.map(b => b.h ? `<h2>${esc(b.h)}</h2>` : `<p>${esc(b.p)}</p>`).join("")}${list}${(p.links || []).map(([t, u]) => `<p><a href="${u}">${esc(t)}</a></p>`).join("")}</div></div>
   ${vids ? `<div class="videos">${vids}</div>` : ""}
   <div class="gallery">${rows(rest).map(r => { const s = r.reduce((t,x) => t+x[1],0); return `<div class="row" data-n="${r.length}" style="--fill:${Math.min(1, s/2.2).toFixed(3)}">${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}</figure>`).join("")}</div>`; }).join("\n  ")}</div>
   <nav class="next t-${tint(next)}" aria-label="More projects"><a href="${R}work/index.html#${p.cat}">All ${CAT[p.cat].toLowerCase()}</a><a href="../${next.id}/index.html">Next: ${esc(next.title)}</a></nav>

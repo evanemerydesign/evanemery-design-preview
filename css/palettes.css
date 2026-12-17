@@ -38,10 +38,10 @@
 /* title faces. --cw is the widest average letter, in em: it keeps names on one line */
 @font-face { font-family:"Saira XC"; src:url(../assets/fonts/SairaExtraCondensed-900.woff2) format("woff2"); font-weight:400 900; font-display:swap; }
 @font-face { font-family:"Sofia XC"; src:url(../assets/fonts/SofiaSansExtraCondensed-900.woff2) format("woff2"); font-weight:400 900; font-display:swap; }
-:root, :root[data-title="saira"] { --font-title:"Saira XC","Arial Narrow",Impact,sans-serif; --title-s:1.15; --title-track:0; --cw:.395; }
-:root[data-title="sofia"] { --font-title:"Sofia XC","Arial Narrow",Impact,sans-serif; --title-s:1.12; --title-track:0; --cw:.44; }
+:root, :root[data-title="saira"] { --font-title:"Saira XC","Arial Narrow",Impact,sans-serif; --title-s:.95; --title-track:0; --cw:.395; }
+:root[data-title="sofia"] { --font-title:"Sofia XC","Arial Narrow",Impact,sans-serif; --title-s:.92; --title-track:0; --cw:.44; }
 :root[data-title="spacemono"] { --cw:.6; --font-title:"Space Mono",Menlo,monospace; --title-s:.97; --title-track:-.025em; }
 :root[data-title="plexmono"] { --cw:.6; --font-title:"IBM Plex Mono",Menlo,monospace; --title-s:.97; --title-track:-.035em; }
-:root[data-title="plexcond"] { --cw:.62; --font-title:"IBM Plex Sans Condensed","Arial Narrow",sans-serif; --title-s:1.12; --title-track:-.02em; }
+:root[data-title="plexcond"] { --cw:.62; --font-title:"IBM Plex Sans Condensed","Arial Narrow",sans-serif; --title-s:.92; --title-track:-.02em; }
 :root[data-title="same"] { --cw:.72; --font-title:var(--font-display); --title-s:var(--head-s); --title-track:var(--track); }
-@media (max-width:700px) { :root:is([data-title="spacemono"],[data-title="plexmono"]) { --title-s:.79; } :root:is(:not([data-title]),[data-title="saira"],[data-title="sofia"]) { --title-s:1.05; } }
+@media (max-width:700px) { :root:is([data-title="spacemono"],[data-title="plexmono"]) { --title-s:.79; } :root:is(:not([data-title]),[data-title="saira"],[data-title="sofia"]) { --title-s:.95; } }

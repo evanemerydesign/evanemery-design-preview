@@ -211,10 +211,9 @@ ${REVIEW.replace("@BEFORE", `${root}before/${path}`)}
 </html>
 `;
 }
-/* Pictures first: no text sits on a picture, a tile says only its icon and title, and a
+/* Pictures first: no text sits on a picture, a tile says only its title, and a
    project page shows pictures before words.
    Icon rule: every project has one solid icon (tools/icons.py), shown only while you point at that project; the name leads. Photographs stay photographs: no halftone. */
-const mark = (root, id, cls = "") => `<i class="mark${cls}" style="-webkit-mask-image:url(${root}assets/shape/${id}.svg);mask-image:url(${root}assets/shape/${id}.svg)"></i>`;
 /* Small picture thumbnails. Stills only, so a page of them stays light. */
 const thumbs = (root, list) => `<ul class="thumbs">${list.map(p => { const [w, h] = dims[p.cover], sm = `assets/img/${p.cover}-sm.webp`; return `<li${p.in[0] === "fabrication" ? ' class="built-c"' : ""}><a href="${root}work/${p.id}/index.html"><span class="pic"><img src="${root}${existsSync(sm) ? sm : `assets/img/${p.cover}.webp`}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></span>${fit("b", short(p))}</a></li>`; }).join("")}</ul>`;
 /* A name is always one line: --n is its length, and css/site.css sizes it to the width it has. Tiles use the part before a comma. */
@@ -224,17 +223,10 @@ const short = p => p.title.split(/\s+/).length < 3 ? p.title : SHORT[p.title] ||
 /* letter widths of the title face, in em, so a name with wide letters (M, W) is measured and not guessed */
 const EM = {" ":.14,A:.427,B:.408,C:.321,D:.415,E:.338,F:.312,G:.41,H:.432,I:.222,J:.27,K:.416,L:.311,M:.634,N:.437,O:.416,P:.407,Q:.416,R:.42,S:.369,T:.352,U:.422,V:.418,W:.679,X:.431,Y:.404,Z:.37,".":.243,",":.243,"’":.238,"&":.471,"-":.262,1:.287};
 const ems = s => [...s.toUpperCase()].reduce((a, c) => a + (EM[c] ?? .4), 0)/.39;
-/* drafting graphics that go with a name. The line is drawn like a dimension, and js/site.js bends it with the scroll spring.
-   The bubble is a sheet mark: project number over the total. The note is one fact from the project's own list. */
-const DIM = '<svg class="dim" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q50 20 100 20"/></svg>';
-const bubble = (a, b) => `<i class="bub" aria-hidden="true"><i>${a}</i><i>${b}</i></i>`;
-const sheet = p => bubble(String(projects.indexOf(p) + 1).padStart(2, "0"), projects.length);
-const note = p => { const r = ["Robot","Material","Process","Size","Place","Program","Course","Work","Design","Architect"].map(k => (p.rows || []).find(r => r[0] === k)).find(r => r && r[1].length < 42); return r ? `<span class="note"><i>${esc(r[0])}</i>${esc(r[1])}</span>` : ""; };
-const head = (letter, name) => `${bubble(letter, "EE")}<h2>${name}</h2>${DIM}`;
 const fit = (tag, s, n = ems(s)) => `<${tag} style="--n:${Math.max(6, n).toFixed(2)}">${esc(s)}</${tag}>`;
 const tile = (root, p, sizes, o = {}) => { const id = o.img || p.cover;
   return `<a class="tile t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
-  <span class="pic">${img(root, id, "", sizes)}</span><span class="cap">${mark(root, p.id)}${fit("b", short(p))}${DIM}${note(p)}${sheet(p)}</span></a>`; };
+  <span class="pic">${img(root, id, "", sizes)}</span><span class="cap">${fit("b", short(p))}</span></a>`; };
 const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
 
 /* ---- about: from the October 2022 CV and the 2026 artist bio ---- */
@@ -246,20 +238,20 @@ const me = root => `<div class="me">
   ${ABOUT.text.map(s => `<p>${on("fin0") ? esc(s).replace("FIN.0", `<a href="${root}work/fin0/index.html">FIN.0</a>`) : esc(s)}</p>`).join("\n  ")}</div>
 </div>`;
 const ART = [["art-fracture-head","Fracture Head"],["art-dazzle-dim","Dazzle Dim"],["art-self-portrait","Self Portrait"]];
-const art = root => `<section class="band last" id="artwork"><div class="band-head">${head("A", "Artwork")}<a href="${ART_URL}">See the artwork</a></div>
+const art = root => `<section class="band last" id="artwork"><div class="band-head"><h2>Artwork</h2><a href="${ART_URL}">See the artwork</a></div>
 <div class="art">${ART.map(([id, t]) => `<a class="art-tile" href="${ART_URL}"><span class="pic">${img(root, id, `${t}, artwork by Evan Emery`, "(max-width:700px) 33vw, 25vw")}</span><span class="cap"><b>${t}</b></span></a>`).join("")}<div class="art-text"><p>Evan is also a practicing artist. He makes generative portraits and figures, plotted and printed on paper, about how pattern and framing change the way a form is read.</p></div></div></section>`;
 const entry = (R, e) => `<li><span class="when">${esc(e.when)}</span><div class="what"><h3>${e.link && on(e.link) ? `<a href="${R}work/${e.link}/index.html">${esc(e.title)}</a>` : esc(e.title)}</h3><p>${esc(e.org)}</p></div><div class="how">${e.text ? `<p>${esc(e.text)}</p>` : ""}${e.points ? `<ul>${e.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></li>`;
-const ledger = (name, list) => `<section class="band"><div class="band-head">${head(name[0], name)}</div><ol class="ledger">${list.map(e => entry("../", e)).join("")}</ol></section>`;
+const ledger = (name, list) => `<section class="band"><div class="band-head"><h2>${name}</h2></div><ol class="ledger">${list.map(e => entry("../", e)).join("")}</ol></section>`;
 mkdirSync("about", { recursive: true });
 writeFileSync("about/index.html", page("../", "About, Evan Emery", "Evan Emery directs The Guild at 180 Degrees Design + Build and leads the Robotics Lab at ASU’s Design School. Experience, teaching, exhibitions and education.", `<div class="index-head about-head"><h1>About</h1></div>
 ${me("../")}
-<section class="band"><div class="band-head">${head("N", "Now")}</div><div class="now">${roles.filter(r => r.now).map((r, i) => `<article class="${["t-field","t-ink"][i]}"><p class="when">${esc(r.when)}</p><h3>${esc(r.org)}</h3><p class="role">${esc(r.title)}</p><p>${esc(r.text)}</p><ul>${r.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}</div></section>
+<section class="band"><div class="band-head"><h2>Now</h2></div><div class="now">${roles.filter(r => r.now).map((r, i) => `<article class="${["t-field","t-ink"][i]}"><p class="when">${esc(r.when)}</p><h3>${esc(r.org)}</h3><p class="role">${esc(r.title)}</p><p>${esc(r.text)}</p><ul>${r.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}</div></section>
 ${ledger("Experience", roles.filter(r => !r.now))}
 ${ledger("Teaching", teaching)}
 ${ledger("Exhibitions", shows)}
 ${ledger("Publications", press)}
 ${ledger("Education", schools)}
-<section class="band"><div class="band-head">${head("T", "Tools")}</div><dl class="tools">${Object.entries(tools).map(([k, v]) => `<div><dt>${esc(k)}</dt>${v.map(t => `<dd>${esc(t)}</dd>`).join("")}</div>`).join("")}</dl></section>
+<section class="band"><div class="band-head"><h2>Tools</h2></div><dl class="tools">${Object.entries(tools).map(([k, v]) => `<div><dt>${esc(k)}</dt>${v.map(t => `<dd>${esc(t)}</dd>`).join("")}</div>`).join("")}</dl></section>
 ${art("../")}`, "home", "about/"));
 
 /* ---- home ---- */
@@ -320,11 +312,6 @@ const clip = (cls, id, p, alt) => !on(p) ? side(cls) : `<a class="${cls}" href="
 const frame = html => { const cap = html.match(/<span class="cap">[\s\S]*?<\/span>(?=<\/a>)/)?.[0], href = html.match(/href="([^"]+)"/)?.[1]; if (!cap || !html.includes('<div class="proj">')) return html;
   const name = cap.match(/<b[^>]*>(.*?)<\/b>/)[1];
   return html.replace(cap, "").replace('<a class="tile', `<a aria-label="${name}" tabindex="-1" class="tile`).replace('<div class="proj">', '<div class="proj"><div class="mosaic">').replace(/<\/div>\s*$/, `</div><a class="cap" href="${href}">${cap.slice(18, -7)}</a></div>`); };
-/* the lab's KUKA KR 10 R1100-2 drawn as a reach diagram: one arm in eight positions, its envelope, and its 1,101 mm reach */
-const REACH = (() => { const X = 122, Y = 128, A = 66, B = 52, r = d => d*Math.PI/180, f = n => n.toFixed(1), P = (x, y, l, d) => [x + l*Math.cos(r(d)), y - l*Math.sin(r(d))];
-  const arms = [...Array(8)].map((_, i) => { const a = 158 - i*18, e = P(X, Y, A, a), w = P(...e, B, a - 34 - i*2.5), h = P(...w, 12, a - 70 - i*4), on = i === 5; return `<g${on ? ' class="on"' : ""}><path d="M${X} ${Y}L${e.map(f)}L${w.map(f)}L${h.map(f)}"/><circle cx="${f(e[0])}" cy="${f(e[1])}" r="${on ? 5 : 3}"/><circle cx="${f(w[0])}" cy="${f(w[1])}" r="${on ? 4 : 2}"/></g>`; }).join("");
-  const R = A + B, t = P(X, Y, R, 22);
-  return `<svg class="reach" viewBox="0 0 320 150" aria-hidden="true"><path class="dash" d="M${X-R} ${Y}A${R} ${R} 0 0 1 ${X+R} ${Y}M${X-A} ${Y}A${A} ${A} 0 0 1 ${X+A} ${Y}"/>${arms}<path d="M0 ${Y+14}H320M${X-16} ${Y+14}V${Y}H${X+16}V${Y+14}M${X} ${Y}L${t.map(f)}H318"/><circle cx="${X}" cy="${Y}" r="7"/><text x="318" y="${f(t[1]-5)}" text-anchor="end">R 1,101 mm</text></svg>`; })();
 const home = `<section class="hero">
   <div class="stage">${leads.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${esc(spec)}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}</a>`).join("")}<button type="button" class="hold" aria-pressed="false">Pause</button></div>
   ${clip("h-draw", "fuzzy-robots-10", "fuzzy-robots", "Robot arm drawing a hatched toolpath on paper")}
@@ -332,12 +319,11 @@ const home = `<section class="hero">
   ${clip("h-punch", "fuzzy-robots-12", "fuzzy-robots", "Robot tool punching a field of marks")}
   <div class="picks" data-n="${leads.length}" role="group" aria-label="Featured projects">${leads.map(([p], i) => `<button type="button" aria-pressed="${!i}">${fit("span", short(by[p]))}</button>`).join("")}</div>
   ${fit("h1", WORDS.title)}
-  ${REACH}
   <p class="h-text">${esc(WORDS.text)}</p>
 </section>
 <div class="strip" aria-hidden="true"></div>
 
-<section id="research"><div class="band"><div class="band-head">${head("R", "Research")}<a href="work/index.html#research">All research</a></div>
+<section id="research"><div class="band"><div class="band-head"><h2>Research</h2><a href="work/index.html#research">All research</a></div>
 <h3 class="sub">Robotics and software</h3>
 <div class="bento robo">
 ${HOMES.robotics.filter(on).map(id => frame((ROBO[id] || roboAny)(id))).join("\n")}
@@ -347,23 +333,23 @@ ${HOMES.robotics.filter(on).map(id => frame((ROBO[id] || roboAny)(id))).join("\n
   ${homeGrid("experiments")}
 </div></div></section>
 
-<section class="band concrete" id="fabrication"><div class="band-head">${head("F", "Fabrication")}<a href="work/index.html#fabrication">All fabrication</a></div>
+<section class="band concrete" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>
 <div class="bento exp">
   ${homeGrid("fabrication")}
 </div></section>
 
-<section class="band" id="academic"><div class="band-head">${head("A", "Academic")}<a href="work/index.html#academic">All academic</a></div>
+<section class="band" id="academic"><div class="band-head"><h2>Academic</h2><a href="work/index.html#academic">All academic</a></div>
 <div class="bento exp">
   ${homeGrid("academic")}
 </div></section>
 
-<section class="band" id="index"><div class="band-head">${head("I", "Index")}<a href="work/index.html">All ${projects.length} projects</a></div>
+<section class="band" id="index"><div class="band-head"><h2>Index</h2><a href="work/index.html">All ${projects.length} projects</a></div>
 ${thumbs("", [...projects.filter(p => p.id !== "kaledoscope" && !Object.values(HOMES).some(l => l.includes(p.id))), ...projects.filter(p => p.id !== "kaledoscope")].slice(0, 12))}</section>
 
-<section class="band" id="about"><div class="band-head">${head("A", "About")}<a href="about/index.html">Full resume</a></div>
+<section class="band" id="about"><div class="band-head"><h2>About</h2><a href="about/index.html">Full resume</a></div>
 ${me("")}</section>
 
-<section class="band"><div class="band-head">${head("W", "Worked with")}</div>
+<section class="band"><div class="band-head"><h2>Worked with</h2></div>
   <ul class="logos">${CLIENTS.map(([k,n]) => `<li>${img("", "client-"+k, n, "140px")}</li>`).join("")}</ul>
 </section>`;
 writeFileSync("index.html", page("", "Evan Emery, robotics and digital fabrication", "Evan Emery is an educator and fabrication studio director in Phoenix, Arizona, focused on robotics, digital fabrication, and analog to digital workflows.", home, "home"));
@@ -372,9 +358,9 @@ writeFileSync("index.html", page("", "Evan Emery, robotics and digital fabricati
 rmSync("work", { recursive: true, force: true }); mkdirSync("work");
 writeFileSync("work/index.html", page("../", "Work, Evan Emery", "Research and robotics, fabrication, and academic work by Evan Emery.", `<section class="index">
   <h1 class="vh">Work</h1>
-  <section class="group all" data-cat="all"><div class="band-head">${head("A", `${projects.length} projects`)}</div>${thumbs("../", projects)}</section>
+  <section class="group all" data-cat="all"><div class="band-head"><h2>${projects.length} projects</h2></div>${thumbs("../", projects)}</section>
   ${GROUPS.map(g => { const c = { robotics:2, product:5, media:4, visualization:3, studio:3, teaching:2 }[g.k] || 3, wide = (c - g.list.length % c) % c;   // the first few span two, so every row is full
-    return `<section class="group g-${g.k}${{ experiments:" dark", fabrication:" concrete", built:" concrete", made:" concrete" }[g.k] || ""}" data-cat="${g.s}" style="--c:${c}"><div class="band-head">${head(g.n[0], g.n)}</div><div class="bento list">
+    return `<section class="group g-${g.k}${{ experiments:" dark", fabrication:" concrete", built:" concrete", made:" concrete" }[g.k] || ""}" data-cat="${g.s}" style="--c:${c}"><div class="band-head"><h2>${g.n}</h2></div><div class="bento list">
   ${g.list.map((p, i) => tile("../", p, "(max-width:700px) 50vw, 33vw", { cls: (i < wide ? "w2" : "") + (!i && g.list.length % 2 ? " p2" : "") })).join("\n  ")}</div></section>`; }).join("\n  ")}
 </section>`, "", "work/"));
 
@@ -412,13 +398,13 @@ projects.forEach((p, i) => {
   const gallery = rs => rs.length ? `<div class="gallery">${rs.map(r => { const fill = tallest(r)*sum(r)/SCREEN; return `<div class="row${fill < .95 ? " part" : ""}" data-n="${r.length}"${fill < .95 ? ` style="--part:${(fill*100).toFixed(1)}%"` : ""}>${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, p.alts?.[id] || p.captions?.[id] || `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}${p.captions?.[id] ? `<figcaption>${esc(p.captions[id])}</figcaption>` : ""}</figure>`).join("")}</div>`; }).join("\n  ")}</div>` : "";
   writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, trim(body.find(b => b.p)?.p || `${p.title}, ${p.in.map(k => SECTION[k].toLowerCase()).join(" and ")} work by Evan Emery.`), `<article class="project">
   <figure class="lead${tall ? " tall" : dims[lead][0] < 1300 ? " small" : ""}" style="--w:${Math.round(dims[lead][0]*1.1)}px">${img(R, lead, p.alts?.[lead] || p.captions?.[lead] || p.title, "100vw", { eager: true })}</figure>
-  <div class="name"${p.line ? ` style="--side:${p.line.length + 3}ch"` : ""}>${mark(R, p.id)}${fit("h1", short(p))}${DIM}${sheet(p)}${p.line ? `<p>${esc(p.line)}</p>` : ""}</div>
+  <div class="name"${p.line ? ` style="--side:${p.line.length + 3}ch"` : ""}>${fit("h1", short(p))}${p.line ? `<p>${esc(p.line)}</p>` : ""}</div>
   ${vids ? `<div class="videos">${vids}</div>` : ""}
   ${gallery(all.slice(0, cut))}
   <div class="about"><dl>${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
   ${prose(body, p.links || [])}</div>
   ${gallery(all.slice(cut))}
-  <nav class="next t-${tint(next)}" aria-label="More projects"><a href="${R}work/index.html#${p.in[0]}">All ${SECTION[p.in[0]].toLowerCase()}</a><a class="on" href="../${next.id}/index.html"><small>Next</small>${fit("span", short(next))}${mark(R, next.id)}</a></nav>
+  <nav class="next t-${tint(next)}" aria-label="More projects"><a href="${R}work/index.html#${p.in[0]}">All ${SECTION[p.in[0]].toLowerCase()}</a><a class="on" href="../${next.id}/index.html"><small>Next</small>${fit("span", short(next))}</a></nav>
 </article>`, "", `work/${p.id}/`, p.id, p.title));
 });
 writeFileSync("robots.txt", PROD ? "User-agent: *\nAllow: /\n" : "User-agent: *\nDisallow: /\n");

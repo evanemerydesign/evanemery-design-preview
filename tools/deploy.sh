@@ -3,4 +3,4 @@
 set -e
 PROD=1 node tools/build.mjs
 rm -rf dist && mkdir dist
-cp -R index.html about work assets css js favicon.svg robots.txt dist/
+cp -R index.html about work assets css js favicon.svg favicon.ico apple-touch-icon.png robots.txt dist/

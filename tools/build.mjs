@@ -112,7 +112,7 @@ const LEAD = [
 const GRID = {
   experiments: [["workshop-02","x-big"],["swarmal-morphology","x-tall"],["mute-form","x-tall"],["incongruous-figures",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["workshop-01",""],["whole-dichotomy","x-wide"],["expressive-morphologies",""],["fabric-form",""],["manufactured-materiality-01","x-wide"],["manufactured-materiality-02","x-wide"]],
   fabrication: [["the-weave","x-big"],["wrights-office-roof","x-big"],["parametric-concrete-wall","x-wide"],["the-burrow",""],["parametric-steel-sink",""],["twisted-screen-wall",""],["folded-steel-breeze-blocks",""],["printed-concrete-landscape","x-wide"],["yeasayer-crystalline-stage","x-wide"],["moca-pavilion",""],["memorial-transit-shelter",""]],
-  academic: [["asu-robot-lab","x-big","asu-robot-lab-30"],["taliesin","x-wide"],["asu-421","x-wide"],["asu-rhino-spring-2022","x-wide"],["fin0",""],["swarmal-morphology",""]],
+  academic: [["asu-robot-lab","x-big","asu-robot-lab-35"],["taliesin","x-wide"],["asu-421","x-wide"],["asu-rhino-spring-2022","x-wide"],["fin0",""],["swarmal-morphology",""]],
 };
 const HOMES = { lead: LEAD.map(l => l[0]), robotics: ["asu-robot-lab","fuzzy-robots","fin0","robox","pika"], ...Object.fromEntries(Object.entries(GRID).map(([k, v]) => [k, v.map(x => x[0])])) };
 for (const k in HOMES) if (PAGES.home[k]) HOMES[k] = PAGES.home[k].filter(id => by[id]);
@@ -182,9 +182,9 @@ function page(root, title, desc, body, cls = "", path = "", card = "home", alt =
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(alt)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}favicon.ico?v=4" sizes="32x32">
-<link rel="icon" href="${root}favicon.svg?v=4" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${root}apple-touch-icon.png?v=4">
+<link rel="icon" href="${root}favicon.ico?v=5" sizes="32x32">
+<link rel="icon" href="${root}favicon.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${root}apple-touch-icon.png?v=5">
 ${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/],["photos",/^(${PHOTOS.map(t => t[0]).join("|")})$/],["title",/^(${TITLES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||localStorage.getItem(k)}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&amp;display=swap">
 ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css">`).join("\n")}
@@ -250,12 +250,16 @@ ${art("../")}`, "home", "about/"));
 /* ---- home ---- */
 /* Opening: the work itself. Lead pictures change over with a hatch, like a toolpath
    filling in; beside them run two robot clips and the Folded Beasts forms. */
+/* the lab renders, side by side at their own shape: never cropped */
+const whole = list => `<a class="whole" href="work/asu-robot-lab/index.html">${list.map(([n, a]) => `<span class="pic" style="--ar:${(dims["asu-robot-lab-" + n][0] / dims["asu-robot-lab-" + n][1]).toFixed(4)}">${img("", "asu-robot-lab-" + n, a, "(max-width:700px) 100vw, 60vw")}</span>`).join("")}</a>`;
 const ROBO = {
   "asu-robot-lab": () => `  <div class="proj">
   ${tile("", by["asu-robot-lab"], "(max-width:700px) 100vw, 66vw", { img:"asu-robot-lab-20", cls:"r-d" })}
   ${pic("asu-robot-lab-08", "t-ink r-e", "Pen held at an angle on the robot, over an orange touch-off post")}
   ${pic("asu-robot-lab-22", "t-white r-f", "Drawing toolpath up close")}
-  ${[["24","Robot hotwire cutting a folded surface, simulated"],["28","Webcam mount on the robot flange"],["29","Design of the lab enclosure"]].map(([n, a]) => pic(`asu-robot-lab-${n}`, "t-white r-t", a)).join("\n  ")}
+  ${[["24","Robot hotwire cutting a folded surface, simulated"],["28","Webcam mount on the robot flange"],["03","Robot and drawing sheet, simulated"]].map(([n, a]) => pic(`asu-robot-lab-${n}`, "t-white r-t", a)).join("\n  ")}
+  ${whole([["29","Lab design, outside"],["30","Lab design, front wall removed"]])}
+  ${whole([["32","Lab design, inside"],["31","Lab design, front elevation"]])}
   </div>`,
   "fuzzy-robots": () => `  <div class="proj">
   ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", cls:"r-a" })}

@@ -925,7 +925,8 @@
     "asu-robot-lab-29": "Lab design, outside",
     "asu-robot-lab-30": "Lab design, front wall removed",
     "asu-robot-lab-32": "Lab design, inside",
-    "asu-robot-lab-33": "Plan, with the arm’s reach dashed"
+    "asu-robot-lab-33": "Plan, with the arm’s reach dashed",
+    "asu-robot-lab-31": "Lab design, front elevation"
    },
    "alts": {
     "asu-robot-lab-00": "Multiple-exposure motion study of the KUKA KR 10 arm sweeping through a move",
@@ -2203,6 +2204,11 @@
   "pika-07": [
    1394,
    883,
+   0
+  ],
+  "asu-robot-lab-31": [
+   1800,
+   671,
    0
   ]
  }

@@ -20,7 +20,7 @@ const CATS = [["robotics","Robotics and tools"],["experiments","Experiments"],["
 const CAT = Object.fromEntries(CATS);
 const ORDER = {
   robotics: "fuzzy-robots fin0 robox beetle",
-  experiments: "swarmal-morphology workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy kaledoscope asteriskos-light-diffusion-panel rose-window expressive-morphologies manufactured-materiality-01 fabric-form workshop-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04 fashion-museum dynamic-spatial-configuration house-xi design-documentation",
+  experiments: "workshop-02 swarmal-morphology incongruous-figures the-promiscuous-cube mute-form whole-dichotomy kaledoscope asteriskos-light-diffusion-panel rose-window expressive-morphologies manufactured-materiality-01 fabric-form workshop-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04 fashion-museum dynamic-spatial-configuration house-xi design-documentation",
   fabrication: "the-weave wrights-office-roof parametric-concrete-wall the-burrow printed-concrete-landscape parametric-steel-sink twisted-screen-wall folded-steel-breeze-blocks yeasayer-crystalline-stage topo-line-pipe-wall ceiling-dome moca-pavilion folded-aluminum-trellis memorial-transit-shelter salvaged-precast-facade elliptical-concrete-spa lister-ranch-pool lister-ranch-trellis oregon-street-trellis perforated-steel-trellis ravenscroft modern-manor kiva-craft-center steel-plaster-fireplace immuring manifold-tectonics",
 };
 const pool = new Map([...base, ...added.projects].map(p => [p.id, p])), projects = [];
@@ -34,7 +34,7 @@ const by = Object.fromEntries(projects.map(p => [p.id, p]));
    Pop is about one accent per screen: two tiles on the home page, the current
    name in the opening, the ruler edge, the footer address, controls and hover. */
 const TINT = { robotics:"field", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
-const TINTS = { "workshop-02":"white", "incongruous-figures":"pop", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "robox":"white", "beetle":"ledger", "the-weave":"ledger", "workshop-01":"white" };
+const TINTS = { "workshop-02":"white", "incongruous-figures":"white", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "robox":"white", "beetle":"ledger", "the-weave":"ledger", "workshop-01":"white" };
 const tint = p => TINTS[p.id] || TINT[p.cat];
 /* Covers that print as ink on colour (light-ground or greyscale pictures). */
 const INKED = new Set("fuzzy-robots beetle workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01 beetle".split(" "));
@@ -129,10 +129,14 @@ ${REVIEW}
 `;
 }
 /* Screen prints: halftone masks from tools/halftone.py, pop colour over white. */
-const PRINTS = new Set("fuzzy-robots-02 incongruous-figures-01 moca-pavilion-cover".split(" "));
+/* Halftone rule: it means research, and it marks the lead project of a research
+   section, on every page. One in Robotics, one in Experiments (which also cycles in
+   the opening). Built and client work is always a photograph. */
+const HALFTONE = { "fuzzy-robots":"fuzzy-robots-02", "workshop-02":"workshop-02-00" };
 const ht = (root, id, cls = "") => `<i class="ht${cls}" style="-webkit-mask-image:url(${root}assets/print/${id}.webp);mask-image:url(${root}assets/print/${id}.webp)"></i>`;
-const tile = (root, p, sizes, o = {}) => `<a class="tile ${PRINTS.has(o.img || p.cover) ? "t-white screen" : `t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}`}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
-  <span class="pic">${img(root, o.img || p.cover, "", sizes)}${PRINTS.has(o.img || p.cover) ? ht(root, o.img || p.cover) : ""}</span><span class="cap"><b>${esc(p.title)}</b>${o.text ? `<span>${esc(o.text)}</span>` : ""}</span></a>`;
+const tile = (root, p, sizes, o = {}) => { const id = HALFTONE[p.id] || o.img || p.cover, half = !!HALFTONE[p.id];
+  return `<a class="tile ${half ? "t-white screen" : `t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}`}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
+  <span class="pic">${img(root, id, "", sizes)}${half ? ht(root, id) : ""}</span><span class="cap"><b>${esc(p.title)}</b>${o.text ? `<span>${esc(o.text)}</span>` : ""}</span></a>`; };
 const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
 
 /* ---- about: from the October 2022 CV and the 2026 artist bio ---- */
@@ -198,9 +202,9 @@ const home = `<section class="hero">
   ${tile("", by["beetle"], "(max-width:700px) 100vw, 50vw", { cls:"r-h", text:"A 20-command Rhino plugin that halved shop-drawing labor." })}
 </div></section>
 
-<section class="band" id="experiments"><div class="band-head"><h2>Experiments</h2><a href="work/index.html#experiments">All experiments</a></div>
+<section class="band dark" id="experiments"><div class="band-head"><h2>Experiments</h2><a href="work/index.html#experiments">All experiments</a></div>
 <div class="bento exp">
-  ${[["swarmal-morphology","x-tall"],["incongruous-figures",""],["kaledoscope","x-wide"],["workshop-02",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["mute-form","x-tall"],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["rose-window",""],["workshop-01",""],["manufactured-materiality-01","x-wide"],["fabric-form",""],["manufactured-materiality-02",""]].map(([id,c]) => tile("", by[id], "(max-width:700px) 50vw, 50vw", { cls: c })).join("\n  ")}
+  ${[["workshop-02","x-big","A set of folded form studies."],["swarmal-morphology","x-tall"],["mute-form","x-tall"],["kaledoscope","x-wide"],["incongruous-figures",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["workshop-01",""],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["rose-window",""],["fabric-form",""],["manufactured-materiality-01","x-wide"],["manufactured-materiality-02","x-wide"]].map(([id,c,text]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text })).join("\n  ")}
 </div></section>
 
 <section class="band" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>

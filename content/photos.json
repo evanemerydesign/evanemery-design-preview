@@ -23,9 +23,9 @@
   },
   "robox": {
    "images": [
+    "robox-00",
     "robox-02",
     "robox-03",
-    "robox-00",
     "robox-01",
     "robox-04",
     "robox-05",
@@ -39,7 +39,7 @@
     "robox-13",
     "robox-14"
    ],
-   "cover": "robox-02"
+   "cover": "robox-00"
   }
  },
  "dims": {
@@ -61,7 +61,7 @@
  },
  "shared": {
   "asu-robot-lab": "asu-robot-lab-34",
-  "robox": "robox-02"
+  "robox": "robox-00"
  },
  "cards": {
   "home": true

@@ -90,9 +90,11 @@ const TITLES = [
   ["plexcond","Plex Condensed",["IBM+Plex+Sans+Condensed:wght@700"]],
   ["same","Same as text",[]],
 ];
+/* how photographs take colour. Phones have no hover, so each needs a rule of its own */
+const PHOTOS = [["built","Built in color"],["scroll","Color on scroll"],["toned","Soft color"],["full","Full color"],["bw","Black and white"]];
 const FONTS = [...new Set((PROD ? [TYPES[0], TITLES[0]] : [...TYPES, ...TITLES]).flatMap(t => t[2]))].map(f => "family=" + f).join("&amp;");
 const opt = (k, [id, n, a, c], i) => `<button type="button" data-k="${k}" data-v="${id}" aria-pressed="${i === 0}" aria-label="${id.toUpperCase()}, ${n}" title="${n}">${a ? `<i style="--a:${a};--b:${c}"></i>` : ""}${id.toUpperCase()}</button>`;
-const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div>${[["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${name} font">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
+const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div>${[["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${k === "photos" ? "Photo color" : name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
 function page(root, title, desc, body, cls = "") {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -102,7 +104,7 @@ function page(root, title, desc, body, cls = "") {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">${PROD ? "" : '\n<meta name="robots" content="noindex">'}
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
-${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/],["title",/^(${TITLES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||localStorage.getItem(k)}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/],["photos",/^(${PHOTOS.map(t => t[0]).join("|")})$/],["title",/^(${TITLES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||localStorage.getItem(k)}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&amp;display=swap">
 ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css">`).join("\n")}
 <link rel="stylesheet" href="${root}css/palettes.css?v=${V}">

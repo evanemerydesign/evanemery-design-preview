@@ -1,5 +1,5 @@
 (() => {
-  const root = document.documentElement, opts = [...document.querySelectorAll(".review button")], first = { palette: "m1", type: "plex", title: "spacemono" }, picks = [...document.querySelectorAll(".review select")];
+  const root = document.documentElement, opts = [...document.querySelectorAll(".review button")], first = { palette: "m1", type: "plex", title: "spacemono", photos: "built" }, picks = [...document.querySelectorAll(".review select")];
   const mark = () => { opts.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (root.dataset.palette || first.palette))); picks.forEach(p => { p.value = root.dataset[p.dataset.k] || first[p.dataset.k]; }); };
   const set = (k, v) => {
     root.dataset[k] = v; try { localStorage.setItem(k, v); } catch (e) {}
@@ -9,6 +9,12 @@
   opts.forEach(b => b.addEventListener("click", () => set("palette", b.dataset.v)));
   picks.forEach(p => p.addEventListener("change", () => set(p.dataset.k, p.value)));
   mark();
+  /* no hover on a phone: the project crossing the middle of the screen takes its colour.
+     A framed group of pictures lights as one, because it is one project. */
+  if (matchMedia("(hover:none), (max-width:700px)").matches) {
+    const eye = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-38% 0px -38% 0px" });
+    document.querySelectorAll(".bento>*").forEach(t => eye.observe(t));
+  }
   const filters = [...document.querySelectorAll(".filters button")];
   if (filters.length) {
     const cards = document.querySelectorAll(".group");

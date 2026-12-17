@@ -116,9 +116,9 @@ const GRID = {
 };
 const HOMES = { lead: LEAD.map(l => l[0]), robotics: ["asu-robot-lab","fuzzy-robots","fin0","robox","pika"], ...Object.fromEntries(Object.entries(GRID).map(([k, v]) => [k, v.map(x => x[0])])) };
 for (const k in HOMES) if (PAGES.home[k]) HOMES[k] = PAGES.home[k].filter(id => by[id]);
-const WORDS = { title: PAGES.home.title || "Robotics, digital fabrication, and analog to digital workflows", text: PAGES.home.text || "Evan Emery is an educator and the director of a fabrication studio." };
+const WORDS = { title: PAGES.home.title || "Robotics, digital fabrication, and analog to digital workflows", text: PAGES.home.text || "Evan Emery directs a fabrication studio in Phoenix and founded the robot lab at ASU’s Design School." };
 const RESUME = JSON.parse(readFileSync("content/resume.json", "utf8"));
-const ABOUT = { lead: PAGES.about.lead || "Evan Emery is an educator and fabrication studio director. His work focuses on robotics, digital fabrication, and analog to digital workflows.", text: PAGES.about.text || ["He directs The Guild, the fabrication division of 180 Degrees Design + Build, and is adjunct faculty at ASU’s Design School, where he is developing the school’s robotics lab.", "He came to robotics through the Robot House at SCI-Arc in Los Angeles, where he earned his Master of Architecture and worked on FIN.0 under Peter Testa. Since then he has built robot tools and operator software for a metal shop, run production, and led digital fabrication for architecture.", "He has taught Rhino and Grasshopper, architectural studio, and digital design and fabrication at Arizona State University and the School of Architecture at Taliesin."] };
+const ABOUT = { lead: PAGES.about.lead || "Evan Emery works in robotics, digital fabrication, and analog to digital workflows.", text: PAGES.about.text || ["He directs The Guild, the fabrication division of 180 Degrees Design + Build, and is adjunct faculty at ASU’s Design School, where he is developing the school’s robotics lab.", "He came to robotics through the Robot House at SCI-Arc in Los Angeles, where he earned his Master of Architecture and worked on FIN.0 under Peter Testa. Since then he has built robot tools and operator software for a metal shop, run production, and led digital fabrication for architecture.", "He has taught Rhino and Grasshopper, architectural studio, and digital design and fabrication at Arizona State University and the School of Architecture at Taliesin."] };
 if (process.env.LIST) {                                  // everything the editor needs, as JSON
   writeFileSync(process.env.LIST, JSON.stringify({ projects: Object.fromEntries(projects.map(p => [p.id, { id: p.id, title: p.title, line: p.line || "", body: p.text, facts: p.rows, links: p.links, hidden: HIDDEN.has(p.id), edited: !!PAGES.projects[p.id], images: p.images, cover: p.cover, captions: p.captions || {}, dims: Object.fromEntries(p.images.map(i => [i, dims[i]])) }])),
     groups: GROUPS.map(g => ({ k: g.k, section: SECTION[g.s], name: g.n, ids: g.list.map(p => p.id) })), home: { ...HOMES, ...WORDS }, about: { lead: ABOUT.lead, text: ABOUT.text, resume: RESUME } })); process.exit(0);
@@ -155,10 +155,10 @@ const TITLES = [
   ["same","Same as text",[]],
 ];
 /* how photographs take colour. Phones have no hover, so each needs a rule of its own */
-const PHOTOS = [["built","Built in color"],["scroll","Color on scroll"],["toned","Soft color"],["full","Full color"],["bw","Black and white"]];
+const PHOTOS = [["scroll","Color on scroll"],["toned","Soft color"],["full","Full color"],["bw","Black and white"]];
 const FONTS = [...new Set((PROD ? [TYPES[0], TITLES[0]] : [...TYPES, ...TITLES]).flatMap(t => t[2]))].map(f => "family=" + f).join("&amp;");
 const opt = (k, [id, n, a, c], i) => `<button type="button" data-k="${k}" data-v="${id}" aria-pressed="${i === 0}" aria-label="${id.toUpperCase()}, ${n}" title="${n}">${a ? `<i style="--a:${a};--b:${c}"></i>` : ""}${id.toUpperCase()}</button>`;
-const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div class="vs"><a href="@BEFORE">Before</a><b>Now</b></div><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div>${[["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${k === "photos" ? "Photo color" : name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
+const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div>${[["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${k === "photos" ? "Photo color" : name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
 /* Link previews: what messages, Slack and LinkedIn show when a page is pasted. They need full
    addresses. Pictures come from tools/share.py (projects) and tools/share-home.html. */
 const SITE = PROD ? "https://evanemery.design/" : "https://evanemerydesign.github.io/evanemery-design-preview/";
@@ -195,7 +195,7 @@ ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="${root}index.html">Evan Emery</a>
-  <nav aria-label="Main">${SECTIONS.slice(0, 3).map(([k, n]) => `<a data-f="${k}" href="${root}work/index.html#${k}">${n}</a>`).join("")}<a data-f="all" href="${root}work/index.html">All work</a><a${path === "about/" ? ' aria-current="page"' : ""} href="${root}about/index.html">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main">${SECTIONS.slice(0, 3).map(([k, n]) => `<a data-f="${k}" href="${root}work/index.html#${k}">${n}</a>`).join("")}<a data-f="all" href="${root}work/index.html">All work</a><a${path === "about/" ? ' aria-current="page"' : ""} href="${root}about/index.html">About</a><a class="to-contact" href="#contact">Contact</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -205,7 +205,7 @@ ${body}
   <p class="foot-mail">${EMAIL_LIVE ? `<a href="mailto:${EMAIL}">${EMAIL}</a>` : EMAIL}</p>
   <p>Phoenix, Arizona</p><p><a href="${ART_URL}">Artwork: evanemery.art</a></p>
 </footer>
-${REVIEW.replace("@BEFORE", `${root}before/${path}`)}
+${REVIEW}
 <script src="${root}js/site.js?v=${V}" defer></script>
 </body>
 </html>
@@ -214,6 +214,8 @@ ${REVIEW.replace("@BEFORE", `${root}before/${path}`)}
 /* Pictures first: no text sits on a picture, a tile says only its title, and a
    project page shows pictures before words.
    Icon rule: every project has one solid icon (tools/icons.py), shown only while you point at that project; the name leads. Photographs stay photographs: no halftone. */
+/* A project's icon. It sits at the right end of the title bar and shows only while the bar is lit. */
+const mark = (root, id) => `<i class="mark" style="-webkit-mask-image:url(${root}assets/shape/${id}.svg);mask-image:url(${root}assets/shape/${id}.svg)"></i>`;
 /* Small picture thumbnails. Stills only, so a page of them stays light. */
 const thumbs = (root, list) => `<ul class="thumbs">${list.map(p => { const [w, h] = dims[p.cover], sm = `assets/img/${p.cover}-sm.webp`; return `<li${p.in[0] === "fabrication" ? ' class="built-c"' : ""}><a href="${root}work/${p.id}/index.html"><span class="pic"><img src="${root}${existsSync(sm) ? sm : `assets/img/${p.cover}.webp`}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></span>${fit("b", short(p))}</a></li>`; }).join("")}</ul>`;
 /* A name is always one line: --n is its length, and css/site.css sizes it to the width it has. Tiles use the part before a comma. */
@@ -226,7 +228,7 @@ const ems = s => [...s.toUpperCase()].reduce((a, c) => a + (EM[c] ?? .4), 0)/.39
 const fit = (tag, s, n = ems(s)) => `<${tag} style="--n:${Math.max(6, n).toFixed(2)}">${esc(s)}</${tag}>`;
 const tile = (root, p, sizes, o = {}) => { const id = o.img || p.cover;
   return `<a class="tile t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
-  <span class="pic">${img(root, id, "", sizes)}</span><span class="cap">${fit("b", short(p))}</span></a>`; };
+  <span class="pic">${img(root, id, "", sizes)}</span><span class="cap">${fit("b", short(p))}${mark(root, p.id)}</span></a>`; };
 const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
 
 /* ---- about: from the October 2022 CV and the 2026 artist bio ---- */
@@ -313,7 +315,7 @@ const frame = html => { const cap = html.match(/<span class="cap">[\s\S]*?<\/spa
   const name = cap.match(/<b[^>]*>(.*?)<\/b>/)[1];
   return html.replace(cap, "").replace('<a class="tile', `<a aria-label="${name}" tabindex="-1" class="tile`).replace('<div class="proj">', '<div class="proj"><div class="mosaic">').replace(/<\/div>\s*$/, `</div><a class="cap" href="${href}">${cap.slice(18, -7)}</a></div>`); };
 const home = `<section class="hero">
-  <div class="stage">${leads.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${esc(spec)}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}</a>`).join("")}<button type="button" class="hold" aria-pressed="false">Pause</button></div>
+  <div class="stage">${leads.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${esc(spec)}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}</a>`).join("")}</div>
   ${clip("h-draw", "fuzzy-robots-10", "fuzzy-robots", "Robot arm drawing a hatched toolpath on paper")}
   ${!on("workshop-02") ? side("h-forms") : `<a class="h-forms" href="work/workshop-02/index.html" aria-label="Folded Beasts, folded paper forms">${FORMS.map((id, i) => `<img src="assets/img/${id}-sm.webp" width="${dims[id][0]}" height="${dims[id][1]}" alt=""${i ? "" : ' class="on"'}>`).join("")}</a>`}
   ${clip("h-punch", "fuzzy-robots-12", "fuzzy-robots", "Robot tool punching a field of marks")}
@@ -352,7 +354,7 @@ ${me("")}</section>
 <section class="band"><div class="band-head"><h2>Worked with</h2></div>
   <ul class="logos">${CLIENTS.map(([k,n]) => `<li>${img("", "client-"+k, n, "140px")}</li>`).join("")}</ul>
 </section>`;
-writeFileSync("index.html", page("", "Evan Emery, robotics and digital fabrication", "Evan Emery is an educator and fabrication studio director in Phoenix, Arizona, focused on robotics, digital fabrication, and analog to digital workflows.", home, "home"));
+writeFileSync("index.html", page("", "Evan Emery, robotics and digital fabrication", "Evan Emery directs a fabrication studio in Phoenix, Arizona, focused on robotics, digital fabrication, and analog to digital workflows.", home, "home"));
 
 /* ---- work index ---- */
 rmSync("work", { recursive: true, force: true }); mkdirSync("work");
@@ -398,13 +400,13 @@ projects.forEach((p, i) => {
   const gallery = rs => rs.length ? `<div class="gallery">${rs.map(r => { const fill = tallest(r)*sum(r)/SCREEN; return `<div class="row${fill < .95 ? " part" : ""}" data-n="${r.length}"${fill < .95 ? ` style="--part:${(fill*100).toFixed(1)}%"` : ""}>${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, p.alts?.[id] || p.captions?.[id] || `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}${p.captions?.[id] ? `<figcaption>${esc(p.captions[id])}</figcaption>` : ""}</figure>`).join("")}</div>`; }).join("\n  ")}</div>` : "";
   writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, trim(body.find(b => b.p)?.p || `${p.title}, ${p.in.map(k => SECTION[k].toLowerCase()).join(" and ")} work by Evan Emery.`), `<article class="project">
   <figure class="lead${tall ? " tall" : dims[lead][0] < 1300 ? " small" : ""}" style="--w:${Math.round(dims[lead][0]*1.1)}px">${img(R, lead, p.alts?.[lead] || p.captions?.[lead] || p.title, "100vw", { eager: true })}</figure>
-  <div class="name"${p.line ? ` style="--side:${p.line.length + 3}ch"` : ""}>${fit("h1", short(p))}${p.line ? `<p>${esc(p.line)}</p>` : ""}</div>
+  <div class="name"${p.line ? ` style="--side:${p.line.length + 3}ch"` : ""}>${fit("h1", short(p))}${mark(R, p.id)}${p.line ? `<p>${esc(p.line)}</p>` : ""}</div>
   ${vids ? `<div class="videos">${vids}</div>` : ""}
   ${gallery(all.slice(0, cut))}
   <div class="about"><dl>${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
   ${prose(body, p.links || [])}</div>
   ${gallery(all.slice(cut))}
-  <nav class="next t-${tint(next)}" aria-label="More projects"><a href="${R}work/index.html#${p.in[0]}">All ${SECTION[p.in[0]].toLowerCase()}</a><a class="on" href="../${next.id}/index.html"><small>Next</small>${fit("span", short(next))}</a></nav>
+  <nav class="next t-${tint(next)}" aria-label="More projects"><a href="${R}work/index.html#${p.in[0]}">All ${SECTION[p.in[0]].toLowerCase()}</a><a class="on" href="../${next.id}/index.html"><small>Next</small>${fit("span", short(next))}${mark(R, next.id)}</a></nav>
 </article>`, "", `work/${p.id}/`, p.id, p.title));
 });
 writeFileSync("robots.txt", PROD ? "User-agent: *\nAllow: /\n" : "User-agent: *\nDisallow: /\n");

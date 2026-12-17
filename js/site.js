@@ -1,5 +1,5 @@
 (() => {
-  const root = document.documentElement, opts = [...document.querySelectorAll(".review button")], first = { palette: "m1", type: "plex", title: "saira", photos: "built" }, picks = [...document.querySelectorAll(".review select")];
+  const root = document.documentElement, opts = [...document.querySelectorAll(".review button")], first = { palette: "m1", type: "plex", title: "saira", photos: "scroll" }, picks = [...document.querySelectorAll(".review select")];
   const mark = () => { opts.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (root.dataset.palette || first.palette))); picks.forEach(p => { p.value = root.dataset[p.dataset.k] || first[p.dataset.k]; }); };
   const set = (k, v) => {
     root.dataset[k] = v; try { localStorage.setItem(k, v); } catch (e) {}
@@ -9,11 +9,11 @@
   opts.forEach(b => b.addEventListener("click", () => set("palette", b.dataset.v)));
   picks.forEach(p => p.addEventListener("change", () => set(p.dataset.k, p.value)));
   mark();
-  /* no hover on a phone: the project crossing the middle of the screen takes its colour.
+  /* Every thumbnail is black and white until it crosses the middle of the screen, then it takes its color.
      A framed group of pictures lights as one, because it is one project. */
-  if (matchMedia("(hover:none), (max-width:700px)").matches) {
-    const eye = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-38% 0px -38% 0px" });
-    document.querySelectorAll(".bento>*").forEach(t => eye.observe(t));
+  {
+    const eye = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-36% 0px -36% 0px" });
+    document.querySelectorAll(".bento>*,.thumbs li,.art-tile").forEach(t => eye.observe(t));
   }
   /* the work page: the main menu picks the section, and marks the one you are in */
   if (document.querySelector(".index .group")) {
@@ -66,7 +66,7 @@
   /* opening: the progress bar under the current name drives the change-over */
   const hero = document.querySelector(".hero");
   if (hero) {
-    const all = q => [...hero.querySelectorAll(q)], slides = all(".stage a"), picks = all(".picks button"), forms = all(".h-forms img"), clips = all("[data-clip]"), hold = hero.querySelector(".hold");
+    const all = q => [...hero.querySelectorAll(q)], slides = all(".stage a"), picks = all(".picks button"), forms = all(".h-forms img"), clips = all("[data-clip]");
     let at = 0, form = 0, seen = true, held = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const show = n => {
       if (n === at) return;
@@ -74,12 +74,11 @@
       picks.forEach((b, i) => b.setAttribute("aria-pressed", i === n)); at = n;
     };
     const sync = () => {
-      hero.classList.toggle("paused", held || !seen); hold.textContent = held ? "Play" : "Pause"; hold.setAttribute("aria-pressed", held);
+      hero.classList.toggle("paused", held || !seen);
       clips.forEach(c => { c.dataset.held = held ? 1 : ""; if (held) c.src = c.dataset.clip + "-sm.webp"; else if (c.dataset.ready) c.src = c.dataset.clip + ".webp"; });
     };
     slides[0].classList.add("still");
     picks.forEach((b, i) => { b.addEventListener("click", () => show(i)); b.addEventListener("animationend", () => show((i + 1) % slides.length)); });
-    hold.addEventListener("click", () => { held = !held; sync(); });
     forms.length && setInterval(() => { if (held || !seen || document.hidden) return; forms[form].classList.remove("on"); form = (form + 1) % forms.length; forms[form].classList.add("on"); }, 900);
     new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(hero); sync();
   }

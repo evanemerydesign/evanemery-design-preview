@@ -32,6 +32,7 @@
     };
     addEventListener("hashchange", () => { apply(); scrollTo(0, 0); }); apply();
   }
+  let bump = null;
   /* Rubber-band names. Scrolling pulls on every name in view; a spring brings it back with a little overshoot.
      The project on the middle line of the screen is marked, unless several share that line. */
   {
@@ -64,6 +65,48 @@
     };
     const wake = () => { if (!busy) { busy = true; t0 = performance.now(); requestAnimationFrame(step); } };
     addEventListener("scroll", wake, { passive: true }); addEventListener("load", wake); wake();
+    bump = el => { const i = !calm && el && items.find(x => x.el === el); if (i) { i.v -= 130; seen.add(i); wake(); } };
+  }
+  /* Springy pictures, for a mouse or trackpad. The picture swells past its size and settles, leans after the pointer,
+     tips with the speed of the hand, and wobbles home when you leave. It never uncovers the edge of its frame. */
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const FRAME = ".pic,.row figure,.lead,.stage a,.h-forms,.h-draw,.h-punch,.me figure", live = new Map(), SWELL = .05;
+    let over = null, px = 0, py = 0, t0 = 0, busy = false, host = null;
+    const frameOf = t => { const f = t.closest?.(FRAME); if (f) return f; const c = t.closest?.(".tile,.thumbs a,.art-tile"); return c ? c.querySelector(".pic") : null; };
+    const get = f => { let o = live.get(f); if (!o) { const m = f.querySelector("img,video"); if (!m) return null; o = { f, m, s: 0, vs: 0, x: 0, vx: 0, y: 0, vy: 0, a: 0, va: 0 }; live.set(f, o); m.style.willChange = "transform"; } return o; };
+    const pull = (o, key, vel, to, k, c, dt) => { o[vel] += (k * (to - o[key]) - c * o[vel]) * dt; o[key] += o[vel] * dt; };
+    const step = t => {
+      const dt = Math.min(.032, (t - t0) / 1000 || .016) / 2; t0 = t;
+      for (const [f, o] of live) {
+        const on = f === over, w = o.m.offsetWidth, h = o.m.offsetHeight, b = f.getBoundingClientRect(), big = Math.min(1, 620 / Math.max(w, 1));
+        const nx = on ? Math.max(-1, Math.min(1, (px - b.left) / b.width * 2 - 1)) : 0, ny = on ? Math.max(-1, Math.min(1, (py - b.top) / b.height * 2 - 1)) : 0, grow = SWELL * (.55 + .45 * big);
+        for (let n = 0; n < 2; n++) {                                      // two short steps keep the spring steady on slow screens
+          pull(o, "s", "vs", on ? grow : 0, 120, 15, dt);
+          pull(o, "x", "vx", -nx * grow * .36, 80, 12, dt); pull(o, "y", "vy", -ny * grow * .36, 80, 12, dt);
+          pull(o, "a", "va", 0, 110, 11, dt);
+          if (o.s < 0) { o.s = 0; o.vs *= -.45; }                          // lands on its frame and bounces
+        }
+        const tip = Math.max(-.5, Math.min(.5, o.a)) * Math.min(1, o.s / grow), rad = Math.abs(tip) * Math.PI / 180;
+        const rx = Math.max(0, o.s / 2 - rad * h / w / 2 - 1 / w), ry = Math.max(0, o.s / 2 - rad * w / h / 2 - 1 / h), keep = Math.min(1, o.s / 2 / Math.max(1e-6, rad * Math.max(w / h, h / w) / 2));
+        const x = Math.max(-rx, Math.min(rx, o.x)) * w, y = Math.max(-ry, Math.min(ry, o.y)) * h;
+        o.m.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${(tip * keep).toFixed(3)}deg) scale(${(1 + o.s).toFixed(4)})`;
+        if (!on && o.s < .0006 && Math.abs(o.vs) < .01) { o.m.style.transform = o.m.style.willChange = ""; live.delete(f); }
+        else if (on && Math.abs(o.vs) + Math.abs(o.vx) + Math.abs(o.vy) < .0008 && Math.abs(o.va) + Math.abs(o.a) < .02) o.rest = true; else o.rest = false;
+      }
+      busy = [...live.values()].some(o => !o.rest); if (busy) requestAnimationFrame(step);
+    };
+    const wake = () => { if (!busy && live.size) { busy = true; t0 = performance.now(); requestAnimationFrame(step); } };
+    addEventListener("pointermove", e => {
+      if (e.pointerType === "touch") return;
+      const dx = e.clientX - px, dy = e.clientY - py, f = frameOf(e.target); px = e.clientX; py = e.clientY;
+      const block = e.target.closest?.(".bento>*") || null; if (block !== host) { host = block; bump?.(block); }
+      if (f !== over) { over = f; const o = f && get(f); if (o) o.vs += .12; }
+      const o = f && live.get(f); if (o) { const c = v => Math.max(-40, Math.min(40, v)); o.va += c(dx) * .16 + c(dy) * .05; o.vx += c(dx) * .0006; o.vy += c(dy) * .0006; o.rest = false; }
+      wake();
+    }, { passive: true });
+    const off = () => { over = host = null; live.forEach(o => o.rest = false); wake(); };
+    document.documentElement.addEventListener("pointerleave", off); addEventListener("blur", off);
+    addEventListener("scroll", () => { const f = over && frameOf(document.elementFromPoint(px, py) || document.body); if (f !== over) { over = f; f && get(f); live.forEach(o => o.rest = false); } wake(); }, { passive: true });
   }
   document.querySelectorAll(".video button").forEach(b => b.addEventListener("click", () => {
     const v = b.parentElement, f = document.createElement("iframe");

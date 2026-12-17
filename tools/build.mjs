@@ -90,7 +90,7 @@ const FACTS = {
 const LISTS = { "asteriskos-branding": "Scope", "vintage-branding": "Scope" };
 const NOHEADS = new Set(Object.keys(FACTS).filter(k => !["robox"].includes(k)).concat("formlabs","vine-stool","dadash-chair"));
 
-/* The category beside each name, one or two words: content/subtitles.json, or the subtitle typed in Edit Site. */
+/* The phrase beside each name, three or four words that repeat nothing in the title, under 30 letters: content/subtitles.json, or the subtitle typed in Edit Site. */
 const SUBS = JSON.parse(readFileSync("content/subtitles.json", "utf8"));
 /* Final words for each project: the old site's text tidied up, unless it was rewritten in the editor. */
 for (const p of projects) {
@@ -142,7 +142,7 @@ function img(root, id, alt, sizes, o = {}) {
 /* Review bar: the first of each list is the default and is what production ships. */
 const PALETTES = [["m1","Red-orange, concrete and ledger","#ff4a1f","#dce0e2"],["a6","Milled aluminium","#b9c0c4","#f2602a"],["c2","Rodchenko kiosk","#d8301f","#1f6f78"]];
 const TYPES = [
-  ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@300;400;500;600;700","IBM+Plex+Mono:wght@400;700"]],
+  ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@400;500;600;700","IBM+Plex+Sans+Condensed:wght@300;700","IBM+Plex+Mono:wght@400;700"]],
   ["inter","Inter",["Inter:wght@400..700","JetBrains+Mono:wght@400;700"]],
   ["geist","Geist",["Geist:wght@400..700","Geist+Mono:wght@400;700"]],
   ["barlow","Barlow",["Barlow:wght@400;500;600;700","Roboto+Mono:wght@400;700"]],
@@ -155,7 +155,7 @@ const TYPES = [
 const TITLES = [
   ["saira","Saira Black",[]],["sofia","Sofia Black",[]],["spacemono","Space Mono",["Space+Mono:wght@400;700"]],
   ["plexmono","IBM Plex Mono",["IBM+Plex+Mono:wght@400;700"]],
-  ["plexcond","Plex Condensed",["IBM+Plex+Sans+Condensed:wght@700"]],
+  ["plexcond","Plex Condensed",["IBM+Plex+Sans+Condensed:wght@300;700"]],
   ["same","Same as text",[]],
 ];
 /* how photographs take colour. Phones have no hover, so each needs a rule of its own */

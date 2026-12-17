@@ -53,7 +53,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .mosaic:has(.whole) { grid-auto-rows:auto; grid-template-rows:repeat(5,clamp(150px,17vw,330px)); } .whole { grid-column:1/-1; display:flex; gap:1.5px; } .whole .pic { flex:var(--ar) 1 0; aspect-ratio:var(--ar); } .whole .pic img { filter:none; }
 .tile { position:relative; display:flex; flex-direction:column; min-width:0; min-height:0; overflow:clip; text-decoration:none; }
 .pic { flex:1; min-height:0; position:relative; overflow:hidden; } .pic img,.pic video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(var(--photo,1.08)); transition:scale var(--dur-gallery) var(--ease-out), filter var(--dur-slow) var(--ease-standard); }
-.print .pic img,.print .pic video { mix-blend-mode:multiply; filter:grayscale(1) contrast(1.15); } .t-ink.print :is(.pic img,.pic video) { mix-blend-mode:screen; filter:grayscale(1) invert(1) contrast(1.3); } a.tile:hover .pic img { scale:1.03; } a.tile:not(.print):hover .pic img { filter:none; }
+.print .pic img,.print .pic video { mix-blend-mode:multiply; filter:grayscale(1) contrast(1.15); } .t-ink.print :is(.pic img,.pic video) { mix-blend-mode:screen; filter:grayscale(1) invert(1) contrast(1.3); } a.tile:not(.print):hover .pic img { filter:none; }
 /* Photo colour. Default: built work is always in colour; research is ink on paper and takes its colour on
    hover, or on a phone when it crosses the middle of the screen (.lit). The other values are review options. */
 :root:is(:not([data-photos]),[data-photos="scroll"]) .lit:is(.tile,.proj,.thumbs li,.art-tile) .pic :is(img,video),:root .thumbs a:hover .pic img { filter:none; }
@@ -105,7 +105,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
    The letters never stretch: the color fills the bar from the side you scroll from and bounces as it lands, and the name drifts a few pixels (--y, js/site.js) and marks the project you are on (.here). */
 .bento .cap { position:sticky; bottom:calc(var(--foot,0px) + var(--clear,0px)); z-index:2; } .proj>.cap { background:var(--white); color:var(--ink); text-decoration:none; border-top:var(--rule); }
 .bento .cap b { position:relative; transform:translateY(var(--y,0)); } /* the highlight fills the whole title bar, never just the words */ .bento .cap::before,.name::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--marker); scale:1 0; transform-origin:50% var(--from,100%); transition:scale .22s ease-out; } .bento .cap { isolation:isolate; }
-:is(.tile:hover,.here) .cap,.cap:hover { background:var(--white); color:#0b0c0d; } :is(a.tile:hover,.here) .cap::before,a.cap:hover::before,.name.stuck::before { scale:1; transition:scale .75s linear(0,.32 10%,.8 22%,1 31%,.86 41%,.82 46%,.9 55%,1 65%,.96 75%,1 86%,1); }
+:is(.tile:hover,.here) .cap,.cap:hover { background:var(--white); color:#0b0c0d; } :is(a.tile:hover,.here) .cap::before,a.cap:hover::before,.name.stuck::before { scale:1; transition:scale .6s linear(0,.3 10%,.72 22%,.94 34%,1 44%,.965 56%,.975 66%,1 84%,1); }
 :is(a.tile:hover,.here) .cap,a.cap:hover,.name.stuck { color:var(--on-hl); }
 /* on a project page the title shrinks and stays under the menu */
 .project { --bar:var(--nameh,80px); --nav:61px; } .name { position:sticky; z-index:4; top:calc(var(--nav) - var(--nameh,100px) + var(--bar)); align-items:center; } .name h1 { transform:translateY(var(--y,0)); }
@@ -207,9 +207,14 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 :is(.band,.group):has(>.bento)::after { content:""; display:block; position:sticky; z-index:3; bottom:var(--foot,0px); height:calc(var(--clear,0px) - 1.5px); pointer-events:none; background:linear-gradient(90deg,var(--grid-line-2) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/16px 16px,var(--paper); }
 :is(.band,.group).dark::after { background:linear-gradient(90deg,#ffffff1f 1px,transparent 1px) 0 0/80px 80px,var(--ink) !important; } :is(.band,.group).concrete::after { background:linear-gradient(90deg,#0000001a 1px,transparent 1px) 0 0/80px 80px,var(--field) !important; }
 @media (prefers-reduced-motion:reduce) { .picks button::before { transition:none; } }
-/* Categories beside the title: light, normal-width Plex Sans against the heavy condensed title, at full ink. Only where there is room to read them: none on narrow tiles or the index. */
-:is(.cap small,.name p) { font:300 16px/1.15 "IBM Plex Sans",Arial,sans-serif; letter-spacing:0; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+/* Phrases beside the title: light Plex Sans Condensed against the heavy condensed title, at full ink. Only where there is room to read them: none on narrow tiles or the index. */
+:is(.cap small,.name p) { font:300 17px/1.15 "IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif; letter-spacing:.005em; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .ttl { display:flex; align-items:center; gap:12px; min-width:0; flex:1 1 auto; } .ttl b { flex:none; }
-.proj>.cap small { font-size:19px; } .name { padding-right:calc(var(--pad) + 48px); } .name p { order:0; font-size:clamp(19px,1.7vw,25px); }
+.proj>.cap small { font-size:21px; } .name { padding-right:calc(var(--pad) + 48px); } .name p { order:0; font-size:clamp(21px,1.8vw,27px); }
+@container (max-width:359px) { .tile .ttl { gap:9px; } .tile .ttl small { font-size:15px; } }
 @container (max-width:319px) { .tile .ttl small { display:none; } }
-@media (max-width:700px) { .ttl { gap:10px; } .proj>.cap small,.name p { font-size:17px; } .name { gap:11px; padding-right:calc(var(--pad) + 38px); min-height:52px; } }
+@media (max-width:700px) { .ttl { gap:10px; } .proj>.cap small,.name p { font-size:16px; } .name { gap:11px; padding-right:calc(var(--pad) + 38px); min-height:52px; } }
+/* Pictures move inside their frames (js/site.js, springy pictures); the frame cuts them and captions stay on top. */
+.row figure,.lead,.me figure { overflow:clip; } .row figcaption { position:relative; z-index:1; background:var(--white); } .row figure { isolation:isolate; }
+/* In the black sections the bar stays black behind the orange; the words turn dark once the orange is under them. */
+.dark :is(a.tile:hover,.here,.tile.here,.tile:hover) .cap,.dark .tile:is(:hover,.here) .cap { background:var(--ink); } .dark .tile .cap :is(b,small) { transition:color .12s .1s; }

@@ -116,7 +116,7 @@ const GRID = {
 };
 const HOMES = { lead: LEAD.map(l => l[0]), robotics: ["asu-robot-lab","fuzzy-robots","fin0","robox","pika"], ...Object.fromEntries(Object.entries(GRID).map(([k, v]) => [k, v.map(x => x[0])])) };
 for (const k in HOMES) if (PAGES.home[k]) HOMES[k] = PAGES.home[k].filter(id => by[id]);
-const WORDS = { title: PAGES.home.title || "Robotics, digital fabrication, and analog to digital workflows", text: PAGES.home.text || "Evan Emery directs a fabrication studio in Phoenix and founded the robot lab at ASU’s Design School." };
+const WORDS = { title: PAGES.home.title || "Post-digital, neo-analog workflows", text: PAGES.home.text || "Robotics and digital fabrication by Evan Emery, who directs a fabrication studio in Phoenix and founded the robot lab at ASU’s Design School." };
 const RESUME = JSON.parse(readFileSync("content/resume.json", "utf8"));
 const ABOUT = { lead: PAGES.about.lead || "Evan Emery works in robotics, digital fabrication, and analog to digital workflows.", text: PAGES.about.text || ["He directs The Guild, the fabrication division of 180 Degrees Design + Build, and is adjunct faculty at ASU’s Design School, where he is developing the school’s robotics lab.", "He came to robotics through the Robot House at SCI-Arc in Los Angeles, where he earned his Master of Architecture and worked on FIN.0 under Peter Testa. Since then he has built robot tools and operator software for a metal shop, run production, and led digital fabrication for architecture.", "He has taught Rhino and Grasshopper, architectural studio, and digital design and fabrication at Arizona State University and the School of Architecture at Taliesin."] };
 if (process.env.LIST) {                                  // everything the editor needs, as JSON
@@ -195,7 +195,7 @@ ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="${root}index.html">Evan Emery</a>
-  <nav aria-label="Main">${SECTIONS.slice(0, 3).map(([k, n]) => `<a data-f="${k}" href="${root}work/index.html#${k}">${n}</a>`).join("")}<a data-f="all" href="${root}work/index.html">All work</a><a${path === "about/" ? ' aria-current="page"' : ""} href="${root}about/index.html">About</a><a class="to-contact" href="#contact">Contact</a></nav>
+  <nav aria-label="Main">${SECTIONS.slice(0, 3).map(([k, n]) => `<a class="sec" data-f="${k}" href="${root}work/index.html#${k}">${n}</a>`).join("")}<a data-f="all" href="${root}work/index.html">All<span class="w">&nbsp;work</span></a><a${path === "about/" ? ' aria-current="page"' : ""} href="${root}about/index.html">About</a><a class="to-contact" href="#contact">Contact</a></nav>
 </header>
 <main id="main">
 ${body}

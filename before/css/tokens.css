@@ -1,0 +1,136 @@
+/* Evan Emery Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --ee-paper: #f6f3ec;
+  --ee-paper-2: #efebe1;
+  --ee-paper-3: #e5dfd1;
+  --ee-mist: #cfc7b5;
+  --ee-graphite-0: #c2c2c2;
+  --ee-graphite-1: #8a8a8a;
+  --ee-graphite-2: #5c5c5c;
+  --ee-graphite-3: #414141;
+  --ee-ink-3: #2e2e2e;
+  --ee-ink-2: #1f1f1f;
+  --ee-ink: #161616;
+  --ee-void: #0c0c0c;
+  --ee-white: #fbf9f4;
+  --ee-yellow: #f4d90a;
+  --ee-yellow-bright: #ffe600;
+  --ee-yellow-deep: #e0c200;
+  --ee-amber: #f9a805;
+  --ee-ledger: #e7edd7;
+  --ee-ledger-2: #dce6c9;
+  --ee-ledger-line: #b9cba0;
+  --ee-cream: #f2ebd2;
+  --ee-cream-2: #eadfbe;
+  --ee-pale-yellow: #f0ecb1;
+  --ee-sky: #dce6e6;
+  --surface-page: var(--ee-paper);
+  --surface-raised: var(--ee-white);
+  --surface-sunken: var(--ee-paper-2);
+  --surface-inverse: var(--ee-ink);
+  --surface-accent: var(--ee-yellow);
+  --surface-ledger: var(--ee-ledger);
+  --surface-cream: var(--ee-cream);
+  --accent: var(--ee-yellow);
+  --accent-press: var(--ee-yellow-deep);
+  --text-onAccent: var(--ee-ink);
+  --text-primary: var(--ee-ink);
+  --text-secondary: var(--ee-graphite-3);
+  --text-muted: var(--ee-graphite-2);
+  --text-faint: var(--ee-graphite-1);
+  --text-disabled: var(--ee-graphite-1);
+  --text-onInverse: var(--ee-paper);
+  --text-onInverse-2: var(--ee-graphite-0);
+  --text-onInverse-muted: var(--ee-graphite-1);
+  --border-hairline: var(--ee-paper-3);
+  --border-default: var(--ee-mist);
+  --border-strong: var(--ee-ink);
+  --field-bg: var(--ee-white);
+  --field-border: var(--ee-mist);
+  --field-focus: var(--ee-ink);
+  --signal-ok: #4f6b5d;
+  --signal-warn: #8a7440;
+  --signal-err: #8a4a44;
+  --grid-line: rgba(26,24,19,0.045);
+  --grid-line-2: rgba(26,24,19,0.09);
+  --shadow-0: none;
+  --shadow-sm: 2px 2px 0 #161616;
+  --shadow-md: 4px 4px 0 #161616;
+  --shadow-lg: 8px 8px 0 #161616;
+  --shadow-frame: 6px 6px 0 #161616;
+  --shadow-accent: 4px 4px 0 #f4d90a;
+  --shadow-accent-lg: 8px 8px 0 #f4d90a;
+  --shadow-render: 0 24px 60px -20px rgba(6,7,8,0.35);
+}
+:root {
+  --sp-0: 0;
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+  --sp-11: 12rem;
+  --grid-cell: 16px;
+  --ledger-row: 11px;
+  --rule-offset: 6px;
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 5px;
+  --radius-pill: 999px;
+  --bw-hair: 1px;
+  --bw-1: 1.5px;
+  --bw-2: 2px;
+  --bw-frame: 3px;
+  --measure-prose: 62ch;
+  --container-sm: 640px;
+  --container-md: 960px;
+  --container-lg: 1200px;
+  --container-xl: 1440px;
+  --page-gutter: clamp(1.25rem, 5vw, 6rem);
+  --fs-100: 0.694rem;
+  --fs-200: 0.8rem;
+  --fs-300: 0.9rem;
+  --fs-400: 1rem;
+  --fs-500: 1.25rem;
+  --fs-600: 1.563rem;
+  --fs-700: 1.953rem;
+  --fs-800: 2.441rem;
+  --fs-900: 3.052rem;
+  --fs-1000: 4.768rem;
+  --fs-1100: 7.451rem;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh-tight: 1.04;
+  --lh-snug: 1.18;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.7;
+  --ls-tighter: -0.03em;
+  --ls-tight: -0.015em;
+  --ls-normal: 0;
+  --ls-wide: 0.08em;
+  --ls-wider: 0.22em;
+  --grain-opacity: 0.04;
+  --font-display: 'Chakra Petch', 'Arial Narrow', sans-serif;
+  --font-grotesk: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+.ee-hero { font-family: var(--font-display); font-size: 7.451rem; line-height: 1.04; font-weight: 700; letter-spacing: -0.03em; }
+.ee-display { font-family: var(--font-display); font-size: 4.768rem; line-height: 1.04; font-weight: 700; letter-spacing: -0.03em; }
+.ee-h1 { font-family: var(--font-display); font-size: 3.052rem; line-height: 1.04; font-weight: 700; letter-spacing: -0.015em; }
+.ee-h2 { font-family: var(--font-display); font-size: 2.441rem; line-height: 1.04; font-weight: 700; letter-spacing: -0.015em; }
+.ee-h3 { font-family: var(--font-display); font-size: 1.953rem; line-height: 1.18; font-weight: 600; letter-spacing: -0.015em; }
+.ee-h4 { font-family: var(--font-display); font-size: 1.563rem; line-height: 1.18; font-weight: 600; letter-spacing: -0.015em; }
+.ee-lead { font-family: var(--font-grotesk); font-size: 1.25rem; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.ee-body { font-family: var(--font-grotesk); font-size: 1rem; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.ee-small { font-family: var(--font-grotesk); font-size: 0.9rem; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.ee-label { font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5; font-weight: 400; letter-spacing: 0.22em; }
+.ee-micro { font-family: var(--font-mono); font-size: 0.694rem; line-height: 1.5; font-weight: 400; letter-spacing: 0.08em; }

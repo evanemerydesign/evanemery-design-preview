@@ -14,6 +14,14 @@
     const eye = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-36% 0px -36% 0px" });
     document.querySelectorAll(".bento>*,.thumbs li,.art-tile").forEach(t => eye.observe(t));
   }
+  /* phones: the menu button opens the quiet links; a pick, a tap elsewhere or Escape closes them */
+  {
+    const burger = document.querySelector(".burger"), more = document.querySelector(".more"), open = on => burger.setAttribute("aria-expanded", on);
+    burger.addEventListener("click", () => open(burger.getAttribute("aria-expanded") !== "true"));
+    more.addEventListener("click", e => { if (e.target.closest("a")) open(false); });
+    addEventListener("click", e => { if (!e.target.closest(".burger,.more")) open(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && burger.getAttribute("aria-expanded") === "true") { open(false); burger.focus(); } });
+  }
   /* the work page: the main menu picks the section, and marks the one you are in */
   if (document.querySelector(".index .group")) {
     const tabs = [...document.querySelectorAll(".top nav [data-f]")], groups = [...document.querySelectorAll(".group")];

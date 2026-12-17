@@ -194,7 +194,7 @@ ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="${root}index.html"><span>Evan</span> <span>Emery</span></a>
-  <nav aria-label="Main">${SECTIONS.slice(0, 3).map(([k, n]) => `<a class="sec" data-f="${k}" href="${root}work/index.html#${k}">${n}</a>`).join("")}<a data-f="all" href="${root}work/index.html">All<span class="w">&nbsp;work</span></a><a${path === "about/" ? ' aria-current="page"' : ""} href="${root}about/index.html">About</a><a class="to-contact" href="#contact">Contact</a></nav>
+  <nav aria-label="Main">${SECTIONS.slice(0, 3).map(([k, n]) => `<a class="sec" data-f="${k}" href="${root}work/index.html#${k}">${n}</a>`).join("")}<button class="burger" type="button" aria-expanded="false" aria-controls="more" aria-label="More pages"><i></i></button><div class="more" id="more"><a data-f="all" href="${root}work/index.html">All work</a><a class="extra" data-f="media" href="${root}work/index.html#media">Visualization</a><a${path === "about/" ? ' aria-current="page"' : ""} href="${root}about/index.html">About</a><a href="#contact">Contact</a></div></nav>
 </header>
 <main id="main">
 ${body}

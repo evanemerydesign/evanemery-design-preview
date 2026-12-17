@@ -204,12 +204,11 @@ ${art("../")}`, "home", "about/"));
 /* Opening: the work itself. Lead pictures change over with a hatch, like a toolpath
    filling in; beside them run two robot clips and the Folded Beasts forms. */
 const LEAD = [
-  ["fin0","fin0-05","Live motion interface for two robots and one surface"],
-  ["fuzzy-robots","fuzzy-robots-00","Swarm-generated toolpaths, extruded onto a mandrel"],
   ["asu-robot-lab","asu-robot-lab-17","KUKA KR 10 with a spring-guided pen tool, built in the lab (render)"],
+  ["fuzzy-robots","fuzzy-robots-00","Swarm-generated toolpaths, extruded onto a mandrel"],
+  ["fin0","fin0-05","Live motion interface for two robots and one surface"],
   ["robox","robox-05","Custom robot saw: 5 hp motor, cuts 3 mm corrugated steel"],
   ["the-weave","the-weave-01","Competition winner: 5,797 ft of colored cable in a steel box"],
-  ["kaledoscope","kaledoscope-06","LEDs, mirrors and a camera, projection mapped"],
 ];
 const FORMS = ["00","02","05","01","03","07"].map(n => "workshop-02-" + n);
 const clip = (cls, id, p, alt) => `<a class="${cls}" href="work/${p}/index.html" aria-label="${esc(by[p].title)}"><img data-clip="assets/img/${id}" src="assets/img/${id}-sm.webp" width="${dims[id][0]}" height="${dims[id][1]}" alt="${alt}"></a>`;
@@ -228,16 +227,18 @@ const home = `<section class="hero">
 <h3 class="sub">Robotics</h3>
 <div class="bento robo">
   <div class="proj">
-  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", cls:"r-a" })}
-  ${pic("fuzzy-robots-11", "t-ink r-b", "Projected toolpaths shifting over the printed form")}
-  ${pic("fuzzy-robots-03", "t-ink r-c", "Printed toolpath lines up close")}
-  ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-field","t-ledger","t-white","t-pop","t-ink"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
-  </div>
-  <div class="proj">
   ${tile("", by["asu-robot-lab"], "(max-width:700px) 100vw, 66vw", { img:"asu-robot-lab-20", cls:"r-d" })}
   ${pic("asu-robot-lab-06", "t-ink r-e", "Spring-guided pen holder touching off on an orange post")}
   ${pic("asu-robot-lab-22", "t-white r-f", "Drawing toolpath up close")}
   ${[["01","Robot in the drawing cell"],["08","Pen held at an angle on the robot"],["24","Robot hotwire cutting a folded surface, simulated"],["29","Design of the lab enclosure"]].map(([n, a]) => pic(`asu-robot-lab-${n}`, "t-white r-q", a)).join("\n  ")}
+  </div>
+  <div class="proj">
+  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", cls:"r-a" })}
+  ${pic("fuzzy-robots-11", "t-ink r-b", "Projected toolpaths shifting over the printed form")}
+  ${pic("fuzzy-robots-03", "t-ink r-c", "Printed toolpath lines up close")}
+  ${pic("fuzzy-robots-01", "t-white r-t", "Faceted form with printed toolpath lines")}
+  ${pic("fuzzy-robots-08", "t-pop print r-t", "Toolpath density study")}
+  ${pic("fuzzy-robots-14", "t-white r-t", "Field of robot pen marks up close")}
   </div>
   <div class="proj">
   ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { img:"fin0-04", cls:"r-d" })}
@@ -248,7 +249,7 @@ const home = `<section class="hero">
 </div></div>
 <div class="band dark"><h3 class="sub">Experiments</h3>
 <div class="bento exp">
-  ${[["workshop-02","x-big"],["swarmal-morphology","x-tall"],["mute-form","x-tall"],["kaledoscope","x-wide"],["incongruous-figures",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["workshop-01",""],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["fabric-form","x-wide"],["manufactured-materiality-01","x-wide"],["manufactured-materiality-02","x-wide"]].map(([id,c]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c })).join("\n  ")}
+  ${[["workshop-02","x-big"],["swarmal-morphology","x-tall"],["mute-form","x-tall"],["incongruous-figures",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["workshop-01",""],["whole-dichotomy","x-wide"],["expressive-morphologies",""],["fabric-form",""],["manufactured-materiality-01","x-wide"],["manufactured-materiality-02","x-wide"]].map(([id,c]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c })).join("\n  ")}
 </div></div></section>
 
 <section class="band concrete" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>

@@ -14,14 +14,16 @@
   if (matchMedia("(hover:none), (max-width:700px)").matches) {
     const eye = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-38% 0px -38% 0px" });
     document.querySelectorAll(".bento>*").forEach(t => eye.observe(t));
+    const row = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-49% 0px -50% 0px" });
+    document.querySelectorAll(".shapes li").forEach(t => row.observe(t));
   }
   const filters = [...document.querySelectorAll(".filters button")];
   if (filters.length) {
     const cards = document.querySelectorAll(".group");
     const apply = () => {
-      const h = location.hash.slice(1), f = filters.some(b => b.dataset.f === h) ? h : "all";
+      const was = { robotics:"research", experiments:"research", product:"fabrication", teaching:"academic", visualization:"media" }, g = location.hash.slice(1), h = was[g] || g, f = filters.some(b => b.dataset.f === h) ? h : "all";
       filters.forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
-      cards.forEach(c => { c.hidden = f !== "all" && c.dataset.cat !== f; });
+      cards.forEach(c => { c.hidden = c.dataset.cat !== f; });
     };
     filters.forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.f); apply(); }));
     addEventListener("hashchange", apply); apply();

@@ -19,7 +19,7 @@ const ART_URL = PROD ? "https://evanemery.art" : "https://evanemerydesign.github
 const CATS = [["robotics","Robotics and tools"],["experiments","Experiments"],["fabrication","Fabrication"],["teaching","Teaching"],["visualization","Visualization"],["media","Media"],["product","Furniture and product"]];
 const CAT = Object.fromEntries(CATS);
 const ORDER = {
-  robotics: "fuzzy-robots asu-robot-lab fin0 robox",
+  robotics: "asu-robot-lab fuzzy-robots fin0 robox pika",
   experiments: "workshop-02 swarmal-morphology incongruous-figures the-promiscuous-cube mute-form whole-dichotomy kaledoscope asteriskos-light-diffusion-panel expressive-morphologies manufactured-materiality-01 fabric-form workshop-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04",
   fabrication: "the-weave wrights-office-roof parametric-concrete-wall the-burrow printed-concrete-landscape parametric-steel-sink twisted-screen-wall folded-steel-breeze-blocks yeasayer-crystalline-stage topo-line-pipe-wall ceiling-dome moca-pavilion folded-aluminum-trellis memorial-transit-shelter salvaged-precast-facade elliptical-concrete-spa lister-ranch-pool lister-ranch-trellis oregon-street-trellis perforated-steel-trellis modern-manor kiva-craft-center steel-plaster-fireplace",
 };
@@ -36,10 +36,10 @@ const SECTIONS = [["research","Research"],["fabrication","Fabrication"],["academ
 const SECTION = Object.fromEntries(SECTIONS);
 const HOME_OF = { robotics:"research", experiments:"research", fabrication:"fabrication", product:"fabrication", teaching:"academic", visualization:"media", media:"media" };
 const GROUPS = [
-  ["research","robotics","Robotics"],["research","experiments","Experiments"],
+  ["research","robotics","Robotics and software"],["research","experiments","Experiments"],
   ["research","built","Research in built work","wrights-office-roof parametric-concrete-wall printed-concrete-landscape memorial-transit-shelter"],
   ["fabrication","fabrication","Architecture and installations"],
-  ["fabrication","made","Tools, panels and light","robox kaledoscope asteriskos-light-diffusion-panel expressive-morphologies manufactured-materiality-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04 taliesin"],
+  ["fabrication","made","Tools, panels and light","robox pika kaledoscope asteriskos-light-diffusion-panel expressive-morphologies manufactured-materiality-01 manufactured-materiality-02 manufactured-materiality-03 manufactured-materiality-04 taliesin"],
   ["fabrication","product","Furniture and product"],
   ["academic","teaching","Lab and teaching","asu-robot-lab asu-421 taliesin asu-rhino-spring-2022"],
   ["academic","studio","Studio work","fin0 fuzzy-robots swarmal-morphology"],
@@ -111,7 +111,7 @@ const opt = (k, [id, n, a, c], i) => `<button type="button" data-k="${k}" data-v
 const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div>${[["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${k === "photos" ? "Photo color" : name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
 /* Link previews: what messages, Slack and LinkedIn show when a page is pasted. They need full
    addresses. Pictures come from tools/share.py (projects) and tools/share-home.html. */
-const SHARE_V = 5;   // raise when the pictures change, so apps fetch them again
+const SHARE_V = 6;   // raise when the pictures change, so apps fetch them again
 const SITE = PROD ? "https://evanemery.design/" : "https://evanemerydesign.github.io/evanemery-design-preview/";
 const trim = t => t.length <= 155 ? t : t.slice(0, 155).replace(/[\s,;:.]+\S*$/, "") + "…";
 function page(root, title, desc, body, cls = "", path = "", card = "home", alt = "Evan Emery, robotics and experimental fabrication") {
@@ -224,13 +224,13 @@ const home = `<section class="hero">
 <div class="strip" aria-hidden="true"></div>
 
 <section id="research"><div class="band"><div class="band-head"><h2>Research</h2><a href="work/index.html#research">All research</a></div>
-<h3 class="sub">Robotics</h3>
+<h3 class="sub">Robotics and software</h3>
 <div class="bento robo">
   <div class="proj">
   ${tile("", by["asu-robot-lab"], "(max-width:700px) 100vw, 66vw", { img:"asu-robot-lab-20", cls:"r-d" })}
-  ${pic("asu-robot-lab-06", "t-ink r-e", "Spring-guided pen holder touching off on an orange post")}
+  ${pic("asu-robot-lab-08", "t-ink r-e", "Pen held at an angle on the robot, over an orange touch-off post")}
   ${pic("asu-robot-lab-22", "t-white r-f", "Drawing toolpath up close")}
-  ${[["01","Robot in the drawing cell"],["08","Pen held at an angle on the robot"],["24","Robot hotwire cutting a folded surface, simulated"],["29","Design of the lab enclosure"]].map(([n, a]) => pic(`asu-robot-lab-${n}`, "t-white r-q", a)).join("\n  ")}
+  ${[["24","Robot hotwire cutting a folded surface, simulated"],["28","Webcam mount on the robot flange"],["29","Design of the lab enclosure"]].map(([n, a]) => pic(`asu-robot-lab-${n}`, "t-white r-t", a)).join("\n  ")}
   </div>
   <div class="proj">
   ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", cls:"r-a" })}
@@ -245,7 +245,12 @@ const home = `<section class="hero">
   ${pic("fin0-06", "t-ink r-e", "Long exposure of robot motion in blue light")}
   ${pic("fin0-03", "t-ink r-f", "FIN.0 motion interface with several robots")}
   </div>
-  ${tile("", by["robox"], "(max-width:700px) 100vw, 50vw", { img:"robox-08", cls:"r-g" })}
+  ${tile("", by["robox"], "(max-width:700px) 100vw, 50vw", { img:"robox-03", cls:"r-g" })}
+  <div class="proj">
+  ${tile("", by["pika"], "(max-width:700px) 100vw, 66vw", { cls:"r-d" })}
+  ${pic("pika-04", "t-ink r-e", "Pika panel for laying out bolt holes")}
+  ${pic("pika-01", "t-white r-f", "Steel parts drawn flat beside the cut list")}
+  </div>
 </div></div>
 <div class="band dark"><h3 class="sub">Experiments</h3>
 <div class="bento exp">

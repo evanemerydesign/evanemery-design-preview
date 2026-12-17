@@ -16,10 +16,14 @@ Left out: the apparel shop, and a stock landscape photo on the transit shelter p
 ## Screen prints
 `python3 tools/halftone.py` (needs Pillow and numpy) cuts halftone dot screens from chosen pictures into `assets/print/`. The page fills the dots with the palette pop colour over white.
 
-## Adding and removing pictures
-Double-click `Photos.command` (or `node tools/photos.mjs`). Pick a project, then add, remove, reorder, replace or caption pictures and short clips. Changes save on this computer; Publish sends them to GitHub. The first picture is the main one. Its changes live in `content/photos.json`, which the build lays over the other content files, so edit picture lists there or in the manager, not in `projects.json`. Removed pictures go to `_removed/` on this computer and can be put back. Needs node, python3 with Pillow, and Xcode command line tools for video.
+## Editing the site
+Double-click `Edit Site.command` (or `node tools/editor.mjs`), on the Mac that holds this folder. Pictures, words, hiding projects, order, the home page and the About page are all there. Changes save on this computer; Publish commits and pushes them.
+- `content/photos.json`: picture lists, captions, main pictures, link preview choices
+- `content/pages.json`: hidden projects, rewritten words, group order, home page picks and words
+- `content/resume.json`: the About lists
+The build lays the first two over `projects.json` and `added.json`, so change those in the editor, not in the originals. Removed pictures go to `_removed/` on this computer. Needs node, python3 with Pillow, and Xcode command line tools for video.
 
-Link previews: "Main link preview" at the top of the manager sets the card for the whole site; each project follows its main picture unless one is chosen. The standard card is `tools/share-home.jpg`, drawn by `tools/share-home.html`.
+Link previews: "Main link preview" at the top under Home page sets the card for the whole site; each project follows its main picture unless one is chosen. The standard card is `tools/share-home.jpg`, drawn by `tools/share-home.html`.
 
 ## Icons
 `python3 tools/icons.py` writes one solid icon per project to `assets/shape/<id>.svg`. The drawing rules are at the top of the file. A new project needs an icon there.

@@ -86,7 +86,7 @@ function img(root, id, alt, sizes, o = {}) {
   return `<img src="${src}.webp"${anim ? "" : ` srcset="${src}-sm.webp ${sw}w, ${src}.webp ${w}w" sizes="${sizes}"`} width="${w}" height="${h}" alt="${esc(alt)}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="${o.eager ? "sync" : "async"}"${o.cls ? ` class="${o.cls}"` : ""}>`;
 }
 /* Review bar: the first of each list is the default and is what production ships. */
-const PALETTES = [["m1","Red-orange, putty and ledger","#ff4a1f","#e3ecd7"],["a6","Milled aluminium","#b9c0c4","#f2602a"],["c2","Rodchenko kiosk","#d8301f","#1f6f78"]];
+const PALETTES = [["m1","Red-orange, concrete and ledger","#ff4a1f","#dce0e2"],["a6","Milled aluminium","#b9c0c4","#f2602a"],["c2","Rodchenko kiosk","#d8301f","#1f6f78"]];
 const TYPES = [
   ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@400;500;600;700","IBM+Plex+Mono:wght@400;700"]],
   ["inter","Inter",["Inter:wght@400..700","JetBrains+Mono:wght@400;700"]],
@@ -111,7 +111,7 @@ const opt = (k, [id, n, a, c], i) => `<button type="button" data-k="${k}" data-v
 const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div>${[["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${k === "photos" ? "Photo color" : name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
 /* Link previews: what messages, Slack and LinkedIn show when a page is pasted. They need full
    addresses. Pictures come from tools/share.py (projects) and tools/share-home.html. */
-const SHARE_V = 4;   // raise when the pictures change, so apps fetch them again
+const SHARE_V = 5;   // raise when the pictures change, so apps fetch them again
 const SITE = PROD ? "https://evanemery.design/" : "https://evanemerydesign.github.io/evanemery-design-preview/";
 const trim = t => t.length <= 155 ? t : t.slice(0, 155).replace(/[\s,;:.]+\S*$/, "") + "…";
 function page(root, title, desc, body, cls = "", path = "", card = "home", alt = "Evan Emery, robotics and experimental fabrication") {
@@ -250,7 +250,7 @@ const home = `<section class="hero">
   ${[["workshop-02","x-big","A set of folded form studies."],["swarmal-morphology","x-tall"],["mute-form","x-tall"],["kaledoscope","x-wide"],["incongruous-figures",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["workshop-01",""],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["fabric-form","x-wide"],["manufactured-materiality-01","x-wide"],["manufactured-materiality-02","x-wide"]].map(([id,c,text]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text })).join("\n  ")}
 </div></div></section>
 
-<section class="band putty" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>
+<section class="band concrete" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>
 <div class="bento exp">
   ${[["the-weave","x-big","Winning design for Portland on the Park: two colors of cable, woven in a steel box."],["wrights-office-roof","x-big","A half-scale printed roof for Taliesin West, made to test how it goes together."],["parametric-concrete-wall","x-wide"],["the-burrow",""],["parametric-steel-sink",""],["twisted-screen-wall",""],["folded-steel-breeze-blocks",""],["printed-concrete-landscape","x-wide"],["yeasayer-crystalline-stage","x-wide"],["moca-pavilion",""],["memorial-transit-shelter",""]].map(([id, c, text]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text })).join("\n  ")}
 </div></section>
@@ -278,7 +278,7 @@ writeFileSync("work/index.html", page("../", "Work, Evan Emery", "Research and r
   <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button>${SECTIONS.map(([k,n]) => `<button type="button" data-f="${k}" aria-pressed="false">${n}</button>`).join("")}</div>
   <section class="group all" data-cat="all"><h2>${projects.length} projects</h2>${shapes("../", projects)}</section>
   ${GROUPS.map(g => { const c = { robotics:2, product:5, media:4, visualization:3, studio:3, teaching:2 }[g.k] || 3, wide = (c - g.list.length % c) % c;   // the first few span two, so every row is full
-    return `<section class="group g-${g.k}${{ experiments:" dark", fabrication:" putty", built:" putty", made:" putty" }[g.k] || ""}" data-cat="${g.s}" style="--c:${c}"><h2>${g.n}</h2><div class="bento list">
+    return `<section class="group g-${g.k}${{ experiments:" dark", fabrication:" concrete", built:" concrete", made:" concrete" }[g.k] || ""}" data-cat="${g.s}" style="--c:${c}"><h2>${g.n}</h2><div class="bento list">
   ${g.list.map((p, i) => tile("../", p, "(max-width:700px) 50vw, 33vw", { cls: (i < wide ? "w2" : "") + (!i && g.list.length % 2 ? " p2" : "") })).join("\n  ")}</div></section>`; }).join("\n  ")}
 </section>`, "", "work/"));
 

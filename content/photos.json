@@ -34,5 +34,8 @@
  },
  "shared": {
   "asu-robot-lab": "asu-robot-lab-34"
+ },
+ "cards": {
+  "home": true
  }
 }

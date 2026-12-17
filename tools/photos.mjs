@@ -11,7 +11,7 @@ import path from "node:path";
 const run = promisify(execFile), ROOT = path.resolve(import.meta.dirname, ".."), PORT = +process.env.PORT || 8973, FILE = "content/photos.json", BIN = "_removed";
 process.chdir(ROOT);
 const json = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : d, save = (f, o) => writeFileSync(f, JSON.stringify(o, null, 1) + "\n");
-const load = () => Object.assign({ projects: {}, dims: {}, shared: {} }, json(FILE, {}));
+const load = () => Object.assign({ projects: {}, dims: {}, shared: {}, cards: {} }, json(FILE, {}));
 const bin = () => json(`${BIN}/list.json`, []);
 const open = u => run("open", [u]).catch(() => {});
 async function state() {                                  // the build says what the site holds, so there is one source
@@ -35,12 +35,13 @@ function freshId(st, pid) {
   return `${pid}-${String(n + 1).padStart(2, "0")}`;
 }
 const fail = m => { throw Object.assign(new Error(m), { plain: true }); };
-async function convert(req, name, id) {
+async function convert(req, name, id, ...more) {
   const ext = path.extname(name).toLowerCase(); if (!/^\.(jpe?g|png|webp|gif|tiff?|heic|heif|mp4|mov|m4v)$/.test(ext)) fail(`${name} is not a picture or video this can use.`);
   const tmp = path.join(tmpdir(), `photo-${process.pid}-${Date.now()}${ext}`);
-  try { await pipeline(req, createWriteStream(tmp)); const r = JSON.parse((await run("python3", ["tools/photo.py", tmp, id])).stdout); if (r.error) fail(`${name}: ${r.error}`); return r.dims; }
+  try { await pipeline(req, createWriteStream(tmp)); const r = JSON.parse((await run("python3", ["tools/photo.py", tmp, id, ...more])).stdout); if (r.error) fail(`${name}: ${r.error}`); return r.dims; }
   finally { rmSync(tmp, { force: true }); }
 }
+async function card(d, cards) { const t = path.join(tmpdir(), `share-${process.pid}.json`); save(t, cards); await run("python3", ["tools/share.py", t]); rmSync(t); Object.assign(d.shared, cards); }
 const project = (st, id) => st[id] || fail("No such project.");
 const api = {
   async list() { return view(await state()); },
@@ -75,11 +76,17 @@ const api = {
     d.dims[id] = e.dims; const o = d.projects[e.project] ||= {}; o.images = [...p.images, id]; if (e.caption) (o.captions ||= {})[id] = e.caption;
     save(FILE, d); await build(); return view(await state());
   },
+  async card(q, req) {                                    // link preview: "home" is the site itself
+    const st = await state(), d = load(); if (q.id !== "home") project(st, q.id);
+    if (q.name) { await convert(req, q.name, "--card", q.id); d.cards[q.id] = true; }
+    else { delete d.cards[q.id]; if (q.id === "home") copyFileSync("tools/share-home.jpg", "assets/share/home.jpg"); else await card(d, { [q.id]: st[q.id].cover }); }
+    save(FILE, d); await build(); return view(await state());
+  },
   async publish() {
     await build(); const st = await state(), d = load();
     for (const p of Object.values(st)) for (const i of p.images) if (!existsSync(`assets/img/${i}.webp`)) fail(`${p.title} is missing a picture file (${i}). Nothing was published.`);
-    const cards = Object.fromEntries(Object.keys(d.projects).filter(k => st[k] && d.shared[k] !== st[k].cover).map(k => [k, st[k].cover]));   // link previews follow the main picture
-    if (Object.keys(cards).length) { const t = path.join(tmpdir(), `share-${process.pid}.json`); save(t, cards); await run("python3", ["tools/share.py", t]); rmSync(t); Object.assign(d.shared, cards); save(FILE, d); await build(); }
+    const cards = Object.fromEntries(Object.keys(d.projects).filter(k => st[k] && !d.cards[k] && d.shared[k] !== st[k].cover).map(k => [k, st[k].cover]));   // link previews follow the main picture
+    if (Object.keys(cards).length) { await card(d, cards); save(FILE, d); await build(); }
     const changed = await pending(); if (!changed) return { ...(await view(st)), note: "Nothing new to publish." };
     await run("git", ["add", "-A", "--", FILE, "assets", "work", "about", "index.html", "robots.txt"]);
     if ((await run("git", ["diff", "--cached", "--name-only"])).stdout.trim()) await run("git", ["commit", "-m", "Update pictures"]);
@@ -93,7 +100,7 @@ async function pending() {
 }
 async function view(st) {
   for (const p of Object.values(st)) { p.info = Object.fromEntries(p.images.map(i => [i, { dims: p.dims[i], v: Math.round(statSync(`assets/img/${i}.webp`, { throwIfNoEntry: false })?.mtimeMs || 0), clip: existsSync(`assets/video/${i}.mp4`) || !!p.dims[i]?.[2], elsewhere: onPages(i).filter(f => f !== `work/${p.id}/index.html`).map(f => ({ "index.html": "home page", "work/index.html": "All work", "about/index.html": "About" })[f] || "another project") }])); delete p.dims; }
-  return { projects: Object.values(st), removed: bin(), pending: await pending() };
+  return { projects: Object.values(st), cards: load().cards, cardv: Date.now(), removed: bin(), pending: await pending() };
 }
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".pdf": "application/pdf" };
 let line = Promise.resolve();                             // one change at a time

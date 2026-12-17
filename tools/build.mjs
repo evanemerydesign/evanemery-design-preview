@@ -209,7 +209,7 @@ ${art("../")}`, "home", "about/"));
 /* Opening: the work itself. Lead pictures change over with a hatch, like a toolpath
    filling in; beside them run two robot clips and the Folded Beasts forms. */
 const LEAD = [
-  ["asu-robot-lab","asu-robot-lab-17","KUKA KR 10 with a spring-guided pen tool, built in the lab (render)"],
+  ["asu-robot-lab","asu-robot-lab-34","KUKA robot arm layered in several positions as it scans an object"],
   ["fuzzy-robots","fuzzy-robots-00","Swarm-generated toolpaths, extruded onto a mandrel"],
   ["fin0","fin0-05","Live motion interface for two robots and one surface"],
   ["robox","robox-05","Custom robot saw: 5 hp motor, cuts 3 mm corrugated steel"],
@@ -322,7 +322,7 @@ projects.forEach((p, i) => {
   const gallery = rs => rs.length ? `<div class="gallery">${rs.map(r => { const s = r.reduce((t,x) => t+x[1],0); return `<div class="row" data-n="${r.length}" style="--fill:${Math.min(1, s/2.2).toFixed(3)}">${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, p.alts?.[id] || p.captions?.[id] || `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}${p.captions?.[id] ? `<figcaption>${esc(p.captions[id])}</figcaption>` : ""}</figure>`).join("")}</div>`; }).join("\n  ")}</div>` : "";
   writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, trim(body.find(b => b.p)?.p || `${p.title}, ${p.in.map(k => SECTION[k].toLowerCase()).join(" and ")} work by Evan Emery.`), `<article class="project">
   <figure class="lead${tall ? " tall" : ""}">${img(R, lead, p.alts?.[lead] || p.captions?.[lead] || p.title, "100vw", { eager: true })}</figure>
-  <div class="name">${mark(R, p.id)}<h1>${esc(p.title)}</h1></div>
+  <div class="name">${mark(R, p.id)}<h1>${esc(p.title)}</h1>${p.line ? `<p>${esc(p.line)}</p>` : ""}</div>
   ${vids ? `<div class="videos">${vids}</div>` : ""}
   ${gallery(all.slice(0, cut))}
   <div class="about"><dl>${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>

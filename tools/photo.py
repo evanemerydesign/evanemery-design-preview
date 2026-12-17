@@ -17,6 +17,7 @@ def still(im, whole=True):
     return w, h
 try:
     clip = f"assets/video/{id}.mp4"
+    if id == "--card" and ext in (".mp4", ".mov", ".m4v"): out({"error": "A link preview has to be a picture, not a video."})
     if ext in (".mp4", ".mov", ".m4v"):
         exe = "tools/.bin/video"
         if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime("tools/video.swift"):
@@ -26,6 +27,10 @@ try:
         if os.path.getsize(f"{tmp}/c.mp4") > 45e6: out({"error": "That clip is too long. Keep it under about two minutes."})
         still(Image.open(f"{tmp}/p.png")); subprocess.run(["mv", f"{tmp}/c.mp4", clip], check=True)
         w, h = Image.open(f"assets/img/{id}.webp").size; out({"dims": [w, h, 0]})
+    if id == "--card":                                                       # link preview: fills 1200x630
+        if ext in (".heic", ".heif"): subprocess.run(["sips", "-s", "format", "jpeg", src, "--out", f"{tmp}/h.jpg"], check=True, capture_output=True); src = f"{tmp}/h.jpg"
+        im = ImageOps.exif_transpose(Image.open(src)).convert("RGBA"); im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im).convert("RGB")
+        ImageOps.fit(im, (1200, 630), Image.LANCZOS).save(f"assets/share/{sys.argv[3]}.jpg", quality=86, optimize=True, progressive=True); out({"dims": [1200, 630, 0]})
     if ext in (".heic", ".heif"):
         subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "95", src, "--out", f"{tmp}/h.jpg"], check=True, capture_output=True); src = f"{tmp}/h.jpg"
     im = Image.open(src); moving = getattr(im, "n_frames", 1) > 1 and im.format in ("GIF", "WEBP")

@@ -19,6 +19,8 @@ Left out: the apparel shop, and a stock landscape photo on the transit shelter p
 ## Adding and removing pictures
 Double-click `Photos.command` (or `node tools/photos.mjs`). Pick a project, then add, remove, reorder, replace or caption pictures and short clips. Changes save on this computer; Publish sends them to GitHub. The first picture is the main one. Its changes live in `content/photos.json`, which the build lays over the other content files, so edit picture lists there or in the manager, not in `projects.json`. Removed pictures go to `_removed/` on this computer and can be put back. Needs node, python3 with Pillow, and Xcode command line tools for video.
 
+Link previews: "Main link preview" at the top of the manager sets the card for the whole site; each project follows its main picture unless one is chosen. The standard card is `tools/share-home.jpg`, drawn by `tools/share-home.html`.
+
 ## Icons
 `python3 tools/icons.py` writes one solid icon per project to `assets/shape/<id>.svg`. The drawing rules are at the top of the file. A new project needs an icon there.
 

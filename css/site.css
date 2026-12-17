@@ -33,7 +33,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .stage a.on img { animation:drift 9s linear both; } @keyframes hatch { from { --fill:0; } } @keyframes drift { to { scale:1.05; } }
 .h-draw { grid-area:1/9/2/13; } .h-forms { grid-area:2/9/3/11; background:var(--white); } .h-punch { grid-area:2/11/3/13; } .h-forms img { visibility:hidden; filter:grayscale(1) contrast(1.08); } .h-forms img.on { visibility:visible; }
 .picks { grid-column:1/-1; display:grid; grid-template-columns:repeat(5,1fr); gap:1.5px; } .picks button { position:relative; min-height:40px; padding:6px 12px; display:flex; align-items:center; gap:10px; text-align:left; background:var(--white); color:var(--ink); font-size:clamp(15px,1.35vw,22px); line-height:1.12; } .picks button:hover { background:var(--ee-paper-3); } .picks [aria-pressed=true],.picks [aria-pressed=true]:hover { font-weight:700; background:var(--marker); color:var(--on-hl); }
-.picks [aria-pressed=true]::after { content:""; position:absolute; left:0; right:0; top:0; height:5px; background:var(--third); transform-origin:0 0; animation:run 6s linear both; } @keyframes run { from { scale:0 1; } } .hero.paused .picks ::after,.hero.paused .picks [aria-pressed=true]::after,.hero.paused .stage img { animation-play-state:paused; }
+.picks [aria-pressed=true]::after { content:""; position:absolute; left:0; right:0; top:0; height:5px; background:#fff; transform-origin:0 0; animation:run 6s linear both; } @keyframes run { from { scale:0 1; } } .hero.paused .picks ::after,.hero.paused .picks [aria-pressed=true]::after,.hero.paused .stage img { animation-play-state:paused; }
 .h-head { grid-column:1/9; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:14px var(--pad) 16px; background:var(--ink); color:var(--white); } .h-tag { font-size:18px; line-height:1.25; color:#c9cdd0; } .hero h1 { white-space:nowrap; line-height:1; font-size:min(40px,(66.6vw - 2*var(--pad))/(var(--n)*var(--cw))); } .h-text { grid-column:9/-1; border-left:1.5px solid var(--ee-graphite-2); background:var(--ink); color:var(--white); padding:12px var(--pad); font-size:16px; line-height:1.35; }
 
 /* ruled modules */
@@ -176,11 +176,11 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 @media (max-width:700px) { .group h2,.group .sub,.sub { font-size:min(26px,5.3vw); } }
 /* Desktop browsers show the link address over the bottom left corner: keep titles and the footer clear of it. */
 @media (hover:hover) and (min-width:701px) { :root { --clear:34px; } footer { padding-bottom:var(--clear); } }
-/* Scan Hero words: pinned to the corners of the picture */
-.stage { container-type:inline-size; } .scan { position:absolute; right:4cqw; top:max(14px,5cqw); text-align:right; color:#fff; }
-.scan i { display:flex; justify-content:flex-end; gap:.6em; font:700 max(11px,1.05cqw)/1.5 "Name",monospace; letter-spacing:.24em; text-transform:uppercase; color:#ffc627; } .scan i b { font:inherit; letter-spacing:inherit; background:#16140f; }
-.scan strong { display:block; margin-top:.2em; font:900 max(27px,5.1cqw)/.9 "Scan",Arial,sans-serif; letter-spacing:-.022em; text-transform:uppercase; } .scan em { font-style:normal; color:#ffc627; }
-.hero a .scan-logo { inset:auto auto max(14px,3.4cqw) 4cqw; width:max(104px,18.75cqw); height:auto; } .stage a.on .scan-logo { animation:none; }
-@media (max-width:700px) { .scan i { display:none; } .scan { top:8px; right:12px; } .scan strong { margin:0; font-size:min(24px,6.4cqw); }
-  /* wider buttons for longer names, so all five can be larger */
+/* Scan Hero words: lab name top right, clear of the orange button; "Physical to Digital" on the left where the picture has room for it */
+.stage { container-type:size; } .scan { position:absolute; left:4cqw; bottom:max(12px,3cqw); color:#fff; }
+.scan i { display:none; gap:.6em; font:700 max(10px,1.05cqw)/1.5 "Name",monospace; letter-spacing:.2em; text-transform:uppercase; color:#ffc627; white-space:nowrap; } .scan i b { font:inherit; letter-spacing:inherit; background:#16140f; }
+.scan strong { display:block; font:900 max(24px,4.6cqw)/.9 "Scan",Arial,sans-serif; letter-spacing:-.022em; text-transform:uppercase; } .scan em { font-style:normal; color:#ffc627; } .scan .w { display:none; }
+.hero a .scan-logo { inset:max(12px,4cqw) max(12px,4cqw) auto auto; width:max(96px,17cqw); height:auto; } .stage a.on .scan-logo { animation:none; }
+@container (min-aspect-ratio:143/100) { .scan { top:4cqw; bottom:auto; } .scan i { display:flex; } .scan strong { margin-top:.25em; font-size:4.2cqw; } .scan .w { display:inline; } }
+@media (max-width:700px) { /* wider buttons for longer names, so all five can be larger */
   .picks,.picks[data-n] { grid-auto-columns:auto; } .picks button { container-type:normal; } .picks span { font-size:min(15px,(100vw - 58px)/(var(--sum)*var(--cw))); } }

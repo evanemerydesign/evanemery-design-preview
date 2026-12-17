@@ -11,7 +11,7 @@ img,video { display:block; max-width:100%; height:auto; } a { color:inherit; }
 h1,h2,h3,p,figure,ul,dl,dd { margin:0; padding:0; } ul { list-style:none; }
 h1,h2,h3,b { font-family:var(--font-display); font-weight:600; line-height:1.04; letter-spacing:-.015em; text-wrap:balance; }
 /* two voices: the bold title face (--font-title) is only for project titles that stick; every other heading uses the menu face */
-:root { --font-head:"Menu","Arial Narrow",Arial,sans-serif; } h1,.band-head h2,.group h2 { --head-s:.86; font-family:var(--font-head); font-weight:600; letter-spacing:-.01em; }
+:root { --font-head:"IBM Plex Sans",Arial,sans-serif; } h1,.band-head h2,.group h2 { --head-s:.86; font-family:var(--font-head); font-weight:600; letter-spacing:-.01em; }
 button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
 :focus-visible { outline:3px solid var(--ink); outline-offset:-5px; box-shadow:inset 0 0 0 2px #fff; }
 [hidden] { display:none !important; }
@@ -21,8 +21,8 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .top { display:flex; align-items:stretch; position:sticky; top:0; z-index:5; background:var(--ink); color:var(--white); border-bottom:var(--rule); }
 .top a { display:flex; align-items:center; min-height:52px; padding:0 var(--pad); text-decoration:none; }
 /* three levels: the name, then the three sections, then the quiet links. One rule parts the last two */
-.top .brand { font:900 30px/1 var(--font-title); letter-spacing:0; text-transform:uppercase; margin-right:auto; min-height:60px; gap:.2em; }
-.top nav { display:flex; } .top nav a { padding:0 14px; white-space:nowrap; font:400 16px/1 "Menu","Arial Narrow",Arial,sans-serif; color:#b4b9bf; } .top nav .sec { padding:0 18px; font-size:20px; font-weight:600; color:#fff; } .top nav .sec + a:not(.sec) { margin-left:14px; border-left:1.5px solid var(--ee-graphite-2); padding-left:26px; } .top nav a:last-child { padding-right:var(--pad); }
+.top .brand { font:700 23px/1 "Name","Courier New",monospace; letter-spacing:-.02em; word-spacing:-.25em; text-transform:uppercase; margin-right:auto; min-height:60px; gap:.4em; }
+.top nav { display:flex; } .top nav a { padding:0 14px; white-space:nowrap; font:400 15px/1 "IBM Plex Sans",Arial,sans-serif; color:#b4b9bf; } .top nav .sec { padding:0 18px; font-size:18px; font-weight:500; color:#fff; } .top nav .sec + a:not(.sec) { margin-left:14px; border-left:1.5px solid var(--ee-graphite-2); padding-left:26px; } .top nav a:last-child { padding-right:var(--pad); }
 .top nav a:not(.sec):is(:hover,[aria-current]) { color:#fff; text-decoration:underline; text-decoration-color:var(--pop); text-decoration-thickness:3px; text-underline-offset:8px; } .top nav .sec:is(:hover,[aria-current]) { background:var(--marker); color:var(--on-hl); }
 
 /* opening: the work fills the first screen */
@@ -91,7 +91,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .name p { order:3; }
 .tile:not(.art-tile) .cap b,.next .on span { box-decoration-break:clone; -webkit-box-decoration-break:clone; } /* Names: one line, always. Each is as large as its length and its width allow. --ic is room for the hover icon. */
 /* Every name in a set is the same size. Long names get a short form in content/short-names.json; the second half of each min() is only a safety net for a new long one. */
-:is(.thumbs b,.next .on span,.picks span) { font-family:var(--font-head); font-weight:600; letter-spacing:0; white-space:nowrap; line-height:1.1; --cw:.5; } .hero h1 { --cw:.54; }
+:is(.thumbs b,.next .on span,.picks span) { font-family:var(--font-head); font-weight:600; letter-spacing:0; white-space:nowrap; line-height:1.1; --cw:.6; } .picks span { font-family:"Menu","Arial Narrow",Arial,sans-serif; --cw:.5; } .hero h1 { --cw:.63; }
 :is(.bento .cap b,.name h1) { font-family:var(--font-title); font-weight:900; text-transform:uppercase; letter-spacing:var(--title-track); white-space:nowrap; line-height:1; }
 .bento .tile .cap b { font-size:min(20px,(100cqi - 58px)/(var(--n)*var(--cw))); } .proj>.cap b { font-size:min(25px,(100cqi - 70px)/(var(--n)*var(--cw))); }
 .thumbs li { container-type:inline-size; min-width:0; } .thumbs b { font-size:min(16px,(100cqi - 16px)/(var(--n)*var(--cw))); }
@@ -138,12 +138,12 @@ footer p { padding:var(--pad); min-height:110px; display:flex; align-items:end; 
 
 body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead :is(img,video) { max-height:calc(100svh - 107px - clamp(58px,7.4vw,140px)); }
 
-@media (min-width:701px) and (max-width:900px) { .top nav a { padding:0 9px; } .top nav .sec { padding:0 11px; font-size:18px; } .top .brand { font-size:26px; } }
+@media (min-width:701px) and (max-width:900px) { .top nav a { padding:0 9px; } .top nav .sec { padding:0 10px; font-size:16px; } .top .brand { font-size:19px; } }
 @media (max-width:700px) {
   .review { display:grid; grid-template-columns:1fr 1fr; } .review div>span,.review label>span { display:none; } .review div { border:0; grid-column:1/-1; } .review button { gap:6px; } .review div i { display:flex; width:22px; height:22px; } .review label { border-top:var(--rule); } .review label:first-of-type { grid-column:1/-1; border-left:0; } .review label:nth-of-type(2) { border-left:0; } .review select { width:100%; flex:1; min-width:0; font-size:16px; border-left:0; } .review button { flex:1; min-width:44px; padding:0 4px; border-left:0; } .review button+button { border-left:var(--rule); }
   /* one row: the links share what the name leaves. Contact is the foot of every page, so it gives up its place */
-  html { scroll-padding-top:46px; } .top .brand { flex:none; min-height:46px; margin:0; padding:0 1.6vw 0 3.2vw; font-size:clamp(14px,4.5vw,24px); white-space:nowrap; }
-  .top nav { flex:1; min-width:0; justify-content:space-between; } .top nav a { min-height:46px; padding:0 1.1vw; font-size:clamp(11px,3.3vw,16px); } .top nav .sec { padding:0 1.1vw; font-size:clamp(11.5px,3.5vw,18px); } .top nav .sec + a:not(.sec) { margin-left:0; padding-left:2vw; } .top nav .w,.top nav .to-contact { display:none; } .top nav a:nth-last-child(2) { padding-right:3.2vw; }
+  html { scroll-padding-top:46px; } .top .brand { flex:none; min-height:46px; margin:0; padding:0 1vw 0 3vw; font-size:clamp(11px,3.5vw,20px); letter-spacing:-.04em; gap:.35em; white-space:nowrap; }
+  .top nav { flex:1; min-width:0; justify-content:space-between; } .top nav a { min-height:46px; padding:0 .9vw; font-size:clamp(10px,3.1vw,16px); } .top nav .sec { padding:0 .9vw; font-size:clamp(10.4px,3.25vw,17px); letter-spacing:-.01em; } .top nav .sec + a:not(.sec) { margin-left:0; padding-left:1.7vw; } .top nav .w,.top nav .to-contact { display:none; } .top nav a:nth-last-child(2) { padding-right:3vw; }
   .band-head { gap:10px; } .band-head h2 { font-size:calc(clamp(24px,7.8vw,42px)*var(--head-s)); } .band-head a { white-space:nowrap; font-size:15px; }
   .hero,body:has(.review) .hero { height:auto; min-height:0; grid-template-rows:auto; } .stage { grid-area:auto/1/auto/-1; height:46svh; min-height:300px; max-height:460px; } .picks,.picks[data-n] { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); } .picks button { padding:4px 5px; min-height:44px; justify-content:center; } .picks span { font-size:min(13px,(100cqi - 1px)/(var(--m)*var(--cw))); }
   .hero h1 { font-size:min(44px,(100vw - 2*var(--pad) - 24px)/(var(--n)*var(--cw))); } .hero h1,.h-text { grid-column:1/-1; } .h-text { border-left:0; padding-top:0; } .name p { order:-1; } .h-text { order:1; font-size:17px; } .h-draw { grid-area:auto/1/auto/-1; aspect-ratio:16/9; order:2; } .h-forms { grid-area:auto/1/auto/7; aspect-ratio:1; order:3; } .h-punch { grid-area:auto/7/auto/-1; order:3; }

@@ -5,7 +5,7 @@
    second, third, deep  kept small: the stripe, hover, the progress bar */
 :root, :root[data-palette="m1"] { /* Design system v2 header: red-orange leads; concrete gray, pale ledger green and ink balance it. No browns or beiges */
   --ee-paper:#f8f9f9; --ee-paper-2:#eff1f1; --ee-paper-3:#e4e7e8; --ee-mist:#b7bdc0; --ee-white:#ffffff; --ee-ink:#0c0d0e; --ee-graphite-2:#54595c;
-  --field:#dce0e2; --on-field:#0c0d0e; --pop:#ff4a1f; --on-pop:#0c0d0e; --ledger:#d6dfd9; --ledger-line:#a5b5ab; --photo:1.22; --second:#f58220; --third:#f4a62a; --deep:#d42a0c; }
+  --field:#dce0e2; --on-field:#0c0d0e; --pop:#ff6f2c; --on-pop:#0c0d0e; --ledger:#d6dfd9; --ledger-line:#a5b5ab; --photo:1.22; --second:#f58220; --third:#f4a62a; --deep:#d42a0c; }
 :root[data-palette="a6"] { /* Milled aluminium */
   --ee-paper:#e6e8e9; --ee-paper-2:#dcdfe1; --ee-paper-3:#cfd4d7; --ee-mist:#b9c0c4; --ee-white:#f8f9fa; --ee-ink:#1c1f22; --ee-graphite-2:#5a6167;
   --field:#b9c0c4; --on-field:#1c1f22; --pop:#f2602a; --on-pop:#1c1f22; --ledger:#d9e3e6; --ledger-line:#a9bcc3; --second:#8d989e; --third:#c3cbcf; --deep:#4a5157; }
@@ -40,10 +40,14 @@
 @font-face { font-family:"Menu"; src:url(../assets/fonts/IBMPlexSansCondensed-600.woff2) format("woff2"); font-weight:600; font-display:swap; }
 @font-face { font-family:"Saira XC"; src:url(../assets/fonts/SairaExtraCondensed-900.woff2) format("woff2"); font-weight:400 900; font-display:swap; }
 @font-face { font-family:"Sofia XC"; src:url(../assets/fonts/SofiaSansExtraCondensed-900.woff2) format("woff2"); font-weight:400 900; font-display:swap; }
-:root, :root[data-title="saira"] { --font-title:"Saira XC","Arial Narrow",Impact,sans-serif; --title-s:.95; --title-track:0; --cw:.395; }
-:root[data-title="sofia"] { --font-title:"Sofia XC","Arial Narrow",Impact,sans-serif; --title-s:.92; --title-track:0; --cw:.44; }
+:root, :root[data-title="saira"] { --font-title:"Saira XC","Arial Narrow",Impact,sans-serif; --title-s:.86; --title-track:0; --cw:.395; }
+:root[data-title="sofia"] { --font-title:"Sofia XC","Arial Narrow",Impact,sans-serif; --title-s:.84; --title-track:0; --cw:.44; }
 :root[data-title="spacemono"] { --cw:.6; --font-title:"Space Mono",Menlo,monospace; --title-s:.97; --title-track:-.025em; }
 :root[data-title="plexmono"] { --cw:.6; --font-title:"IBM Plex Mono",Menlo,monospace; --title-s:.97; --title-track:-.035em; }
-:root[data-title="plexcond"] { --cw:.62; --font-title:"IBM Plex Sans Condensed","Arial Narrow",sans-serif; --title-s:.92; --title-track:-.02em; }
+:root[data-title="plexcond"] { --cw:.62; --font-title:"IBM Plex Sans Condensed","Arial Narrow",sans-serif; --title-s:.84; --title-track:-.02em; }
 :root[data-title="same"] { --cw:.72; --font-title:var(--font-display); --title-s:var(--head-s); --title-track:var(--track); }
-@media (max-width:700px) { :root:is([data-title="spacemono"],[data-title="plexmono"]) { --title-s:.79; } :root:is(:not([data-title]),[data-title="saira"],[data-title="sofia"]) { --title-s:.95; } }
+@media (max-width:700px) { :root:is([data-title="spacemono"],[data-title="plexmono"]) { --title-s:.79; } :root:is(:not([data-title]),[data-title="saira"],[data-title="sofia"]) { --title-s:.86; } }
+
+/* oranges to try from the review bar. Contrast of the letters: 1 is 5.8 to 1, 2 is 7.1, 3 is 8.3, 4 is 9.7, 5 is 5.2 with white letters */
+:root[data-orange="1"] { --pop:#ff4a1f; } :root[data-orange="2"] { --pop:#ff6f2c; } :root[data-orange="3"] { --pop:#ff8a3d; } :root[data-orange="4"] { --pop:#ffa14a; --third:#0c0d0e; }
+:root[data-orange="5"] { --pop:#c93510; --on-pop:#fff; } :root[data-orange="5"] body { --on-hl:#fff; }

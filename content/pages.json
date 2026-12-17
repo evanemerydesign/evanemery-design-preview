@@ -118,7 +118,33 @@
    ]
   }
  },
- "order": {},
+ "order": {
+  "fabrication": [
+   "the-weave",
+   "wrights-office-roof",
+   "elliptical-concrete-spa",
+   "parametric-concrete-wall",
+   "lister-ranch-pool",
+   "the-burrow",
+   "printed-concrete-landscape",
+   "parametric-steel-sink",
+   "twisted-screen-wall",
+   "folded-steel-breeze-blocks",
+   "steel-plaster-fireplace",
+   "topo-line-pipe-wall",
+   "ceiling-dome",
+   "moca-pavilion",
+   "folded-aluminum-trellis",
+   "memorial-transit-shelter",
+   "salvaged-precast-facade",
+   "lister-ranch-trellis",
+   "oregon-street-trellis",
+   "perforated-steel-trellis",
+   "modern-manor",
+   "yeasayer-crystalline-stage",
+   "kiva-craft-center"
+  ]
+ },
  "home": {},
  "about": {}
 }

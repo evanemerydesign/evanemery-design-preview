@@ -163,7 +163,7 @@ const TITLES = [
 const PHOTOS = [["scroll","Color on scroll"],["toned","Soft color"],["full","Full color"],["bw","Black and white"]];
 const FONTS = [...new Set((PROD ? [TYPES[0], TITLES[0]] : [...TYPES, ...TITLES]).flatMap(t => t[2]))].map(f => "family=" + f).join("&amp;");
 /* how a picture answers the mouse; the first is what the public site uses */
-const HOVERS = [["drift","Drift (subtle)"],["zoom","Slow zoom"],["shift","Shift"],["outline","Orange frame"],["spring","Spring"],["none","No motion"]];
+const HOVERS = [["zoom","Slow zoom"],["outline","Orange frame"],["spring","Soft spring"],["none","No motion"]];
 const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options">${[["hover","Hover",HOVERS],["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${{ photos: "Photo color", hover: "Picture hover" }[k] || name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
 /* Link previews: what messages, Slack and LinkedIn show when a page is pasted. They need full
    addresses. Pictures come from tools/share.py (projects) and tools/share-home.html. */

@@ -1,5 +1,5 @@
 (() => {
-  const root = document.documentElement, first = { type: "plex", title: "saira", photos: "scroll", hover: "drift" }, picks = [...document.querySelectorAll(".review select")];
+  const root = document.documentElement, first = { type: "plex", title: "saira", photos: "scroll", hover: "zoom" }, picks = [...document.querySelectorAll(".review select")];
   const mark = () => { picks.forEach(p => { p.value = root.dataset[p.dataset.k] || first[p.dataset.k]; }); };
   const set = (k, v) => {
     root.dataset[k] = v; try { localStorage.setItem(k, v); } catch (e) {}
@@ -67,14 +67,13 @@
     addEventListener("scroll", wake, { passive: true }); addEventListener("load", wake); wake();
     bump = el => { const i = !calm && el && items.find(x => x.el === el); if (i) { i.v -= 130; seen.add(i); wake(); } };
   }
-  /* Pictures under a mouse or trackpad. The default, drift, grows a little and leans toward the pointer with no bounce.
-     The review bar offers others (MODES). A picture never uncovers the edge of its frame. */
+  /* Pictures under a mouse or trackpad grow slowly from their center: no sliding, no turning.
+     The review bar offers a softly springing version (MODES). A picture never uncovers the edge of its frame. */
   if (matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const FRAME = ".pic,.row figure,.lead,.stage a,.h-forms,.h-draw,.h-punch,.me figure", live = new Map();
     // swell: how much it grows; lean: how far it follows the pointer; k, c: spring stiffness and damping; tilt, kick: the hand's speed
-    const MODES = { drift: { swell: .028, lean: .5, k: 38, c: 12.5, tilt: 0, kick: 0 }, zoom: { swell: .045, lean: 0, k: 30, c: 11, tilt: 0, kick: 0 },
-      shift: { swell: .03, lean: .95, k: 46, c: 13.5, tilt: 0, kick: 0 }, spring: { swell: .05, lean: .36, k: 120, c: 15, tilt: .5, kick: 1 } };
-    const mode = () => MODES[root.dataset.hover || "drift"];
+    const MODES = { zoom: { swell: .04, lean: 0, k: 30, c: 11, tilt: 0, kick: 0 }, spring: { swell: .04, lean: 0, k: 110, c: 13, tilt: 0, kick: 1 } };
+    const mode = () => MODES[root.dataset.hover || "zoom"];
     let over = null, px = 0, py = 0, t0 = 0, busy = false, host = null;
     const frameOf = t => { const f = t.closest?.(FRAME); if (f) return f; const c = t.closest?.(".tile,.thumbs a,.art-tile"); return c ? c.querySelector(".pic") : null; };
     const get = f => { let o = live.get(f); if (!o) { const m = f.querySelector("img,video"); if (!m) return null; o = { f, m, s: 0, vs: 0, x: 0, vx: 0, y: 0, vy: 0, a: 0, va: 0 }; live.set(f, o); m.style.willChange = "transform"; } return o; };
@@ -103,10 +102,9 @@
     const wake = () => { if (!busy && live.size) { busy = true; t0 = performance.now(); requestAnimationFrame(step); } };
     addEventListener("pointermove", e => {
       if (e.pointerType === "touch") return;
-      const dx = e.clientX - px, dy = e.clientY - py, f = frameOf(e.target); px = e.clientX; py = e.clientY;
+      const f = frameOf(e.target); px = e.clientX; py = e.clientY;
       const block = e.target.closest?.(".bento>*") || null; if (block !== host) { host = block; bump?.(block); }
       if (f !== over) { over = f; const o = f && mode() && get(f); if (o) o.vs += .12 * mode().kick; }
-      const o = f && live.get(f), M = mode(); if (o && M && M.kick) { const c = v => Math.max(-40, Math.min(40, v)); o.va += c(dx) * .16 + c(dy) * .05; o.vx += c(dx) * .0006; o.vy += c(dy) * .0006; o.rest = false; }
       wake();
     }, { passive: true });
     const off = () => { over = host = null; live.forEach(o => o.rest = false); wake(); };

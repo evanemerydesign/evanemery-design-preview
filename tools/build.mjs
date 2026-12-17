@@ -155,11 +155,9 @@ const TITLES = [
   ["same","Same as text",[]],
 ];
 /* how photographs take colour. Phones have no hover, so each needs a rule of its own */
-/* oranges to try, lightest last but one: id, name, color. The text color that goes with each is in css/palettes.css */
-const ORANGES = [["2","Bright orange","#ff6f2c"],["1","Red-orange, the first one","#ff4a1f"],["3","Light orange","#ff8a3d"],["4","Amber","#ffa14a"],["5","Deep red-orange, white letters","#c93510"]];
 const PHOTOS = [["scroll","Color on scroll"],["toned","Soft color"],["full","Full color"],["bw","Black and white"]];
 const FONTS = [...new Set((PROD ? [TYPES[0], TITLES[0]] : [...TYPES, ...TITLES]).flatMap(t => t[2]))].map(f => "family=" + f).join("&amp;");
-const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Orange"><span>Orange</span>${[...ORANGES].sort((a, b) => a[0] - b[0]).map(([id, n, c]) => `<button type="button" data-k="orange" data-v="${id}" aria-pressed="${id === ORANGES[0][0]}" aria-label="${id}, ${n}" title="${n}"><i style="--a:${c};--b:${c}"></i>${id}</button>`).join("")}</div>${[["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${k === "photos" ? "Photo color" : name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
+const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options">${[["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${k === "photos" ? "Photo color" : name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
 /* Link previews: what messages, Slack and LinkedIn show when a page is pasted. They need full
    addresses. Pictures come from tools/share.py (projects) and tools/share-home.html. */
 const SITE = PROD ? "https://evanemery.design/" : "https://evanemerydesign.github.io/evanemery-design-preview/";
@@ -186,7 +184,7 @@ function page(root, title, desc, body, cls = "", path = "", card = "home", alt =
 <link rel="icon" href="${root}favicon.ico?v=5" sizes="32x32">
 <link rel="icon" href="${root}favicon.svg?v=5" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${root}apple-touch-icon.png?v=5">
-${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["orange",/^[1-5]$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/],["photos",/^(${PHOTOS.map(t => t[0]).join("|")})$/],["title",/^(${TITLES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||(k!="palette"&&localStorage.getItem(k))}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/],["photos",/^(${PHOTOS.map(t => t[0]).join("|")})$/],["title",/^(${TITLES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||(k!="palette"&&localStorage.getItem(k))}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&amp;display=swap">
 ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css">`).join("\n")}
 <link rel="stylesheet" href="${root}css/palettes.css?v=${V}">

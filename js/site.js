@@ -1,12 +1,11 @@
 (() => {
-  const root = document.documentElement, opts = [...document.querySelectorAll(".review button")], first = { orange: "2", type: "plex", title: "saira", photos: "scroll" }, picks = [...document.querySelectorAll(".review select")];
-  const mark = () => { opts.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (root.dataset.orange || first.orange))); picks.forEach(p => { p.value = root.dataset[p.dataset.k] || first[p.dataset.k]; }); };
+  const root = document.documentElement, first = { type: "plex", title: "saira", photos: "scroll" }, picks = [...document.querySelectorAll(".review select")];
+  const mark = () => { picks.forEach(p => { p.value = root.dataset[p.dataset.k] || first[p.dataset.k]; }); };
   const set = (k, v) => {
     root.dataset[k] = v; try { localStorage.setItem(k, v); } catch (e) {}
     const q = new URLSearchParams(location.search); if (q.has(k)) { q.delete(k); history.replaceState(null, "", location.pathname + (q.size ? "?" + q : "") + location.hash); }
     mark();
   };
-  opts.forEach(b => b.addEventListener("click", () => set("orange", b.dataset.v)));
   picks.forEach(p => p.addEventListener("change", () => set(p.dataset.k, p.value)));
   mark();
   /* Every thumbnail is black and white until it crosses the middle of the screen, then it takes its color.

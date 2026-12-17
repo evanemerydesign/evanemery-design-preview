@@ -50,10 +50,10 @@ for (const p of projects) p.in = [...new Set([HOME_OF[p.cat], ...SECTIONS.map(s 
    Pop is about one accent per screen: two tiles on the home page, the current
    name in the opening, the ruler edge, the footer address, controls and hover. */
 const TINT = { robotics:"field", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
-const TINTS = { "workshop-02":"white", "incongruous-figures":"white", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "asu-robot-lab":"white", "robox":"white", "the-weave":"ledger", "workshop-01":"white" };
+const TINTS = { "workshop-02":"white", "incongruous-figures":"white", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"white", "fin0":"ink", "asu-robot-lab":"white", "robox":"white", "the-weave":"ledger", "workshop-01":"white" };
 const tint = p => TINTS[p.id] || TINT[p.cat];
 /* Covers that print as ink on colour (light-ground or greyscale pictures). */
-const INKED = new Set("fuzzy-robots workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
+const INKED = new Set("workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
 const COVER = { "swarmal-morphology":"swarmal-morphology-01", "incongruous-figures":"incongruous-figures-01", "mute-form":"mute-form-01", "whole-dichotomy":"whole-dichotomy-00", "the-promiscuous-cube":"the-promiscuous-cube-00", "workshop-02":"workshop-02-00", "workshop-01":"workshop-01-00", "kaledoscope":"kaledoscope-05", "asteriskos-light-diffusion-panel":"asteriskos-light-diffusion-panel-03", "fuzzy-robots":"fuzzy-robots-00", "fin0":"fin0-05", "robox":"robox-05",  };
 for (const [k,v] of Object.entries(COVER)) by[k].cover = v;
 INKED.add("swarmal-morphology");
@@ -111,7 +111,7 @@ const opt = (k, [id, n, a, c], i) => `<button type="button" data-k="${k}" data-v
 const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div>${[["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${k === "photos" ? "Photo color" : name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
 /* Link previews: what messages, Slack and LinkedIn show when a page is pasted. They need full
    addresses. Pictures come from tools/share.py (projects) and tools/share-home.html. */
-const SHARE_V = 1;   // raise when the pictures change, so apps fetch them again
+const SHARE_V = 2;   // raise when the pictures change, so apps fetch them again
 const SITE = PROD ? "https://evanemery.design/" : "https://evanemerydesign.github.io/evanemery-design-preview/";
 const trim = t => t.length <= 155 ? t : t.slice(0, 155).replace(/[\s,;:.]+\S*$/, "") + "…";
 function page(root, title, desc, body, cls = "", path = "", card = "home", alt = "Evan Emery, robotics and experimental fabrication") {
@@ -163,10 +163,10 @@ ${REVIEW}
 /* Screen prints: halftone masks from tools/halftone.py, pop colour over white. */
 /* Halftone rule: halftone is a project's mark, never just an effect. Every project has
    one silhouette (tools/shapes.py): ink in an index, orange when you point at it or are
-   on its page. Two lead research tiles show theirs full size. Photographs stay photographs. */
+   on its page. Only Folded Beasts shows it full size, because those prints are the work. Photographs stay photographs. */
 const mark = (root, id, cls = "") => `<i class="mark${cls}" style="-webkit-mask-image:url(${root}assets/shape/${id}.webp);mask-image:url(${root}assets/shape/${id}.webp)"></i>`;
 const shapes = (root, list) => `<ul class="shapes">${list.map(p => `<li><a href="${root}work/${p.id}/index.html">${mark(root, p.id)}<b>${esc(p.title)}</b></a></li>`).join("")}</ul>`;
-const HALFTONE = { "fuzzy-robots":"fuzzy-robots-02", "workshop-02":"workshop-02-00" };
+const HALFTONE = { "workshop-02":"workshop-02-00" };
 const ht = (root, id, cls = "") => `<i class="ht${cls}" style="-webkit-mask-image:url(${root}assets/print/${id}.webp);mask-image:url(${root}assets/print/${id}.webp)"></i>`;
 const tile = (root, p, sizes, o = {}) => { const id = HALFTONE[p.id] || o.img || p.cover, half = !!HALFTONE[p.id];
   return `<a class="tile ${half ? "t-white screen" : `t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}`}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
@@ -227,16 +227,16 @@ const home = `<section class="hero">
 <h3 class="sub">Robotics</h3>
 <div class="bento robo">
   <div class="proj">
-  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", ink:true, cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
+  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
   ${pic("fuzzy-robots-11", "t-ink r-b", "Projected toolpaths shifting over the printed form")}
   ${pic("fuzzy-robots-03", "t-ink r-c", "Printed toolpath lines up close")}
   ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-field","t-ledger","t-white","t-pop","t-ink"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
   </div>
   <div class="proj">
-  ${tile("", by["asu-robot-lab"], "(max-width:700px) 100vw, 66vw", { cls:"r-d", text:"A lab at ASU’s Design School: one KUKA arm, two tools built from scratch, a drawing workflow and a new course." })}
+  ${tile("", by["asu-robot-lab"], "(max-width:700px) 100vw, 66vw", { img:"asu-robot-lab-20", cls:"r-d", text:"A lab at ASU’s Design School: one KUKA arm, two tools built from scratch, a drawing workflow, a new course and the room itself." })}
   ${pic("asu-robot-lab-06", "t-ink r-e", "Spring-guided pen holder touching off on an orange post")}
-  ${pic("asu-robot-lab-02", "t-white r-f", "First robot drawing, Drawing Test 1.2")}
-  ${[["01","Robot in the drawing cell"],["09","Foam cut by the robot hotwire"],["13","Orange printed prototype of the robot mount plate"],["08","Pen held at an angle on the robot"]].map(([n, a]) => pic(`asu-robot-lab-${n}`, "t-white r-q", a)).join("\n  ")}
+  ${pic("asu-robot-lab-22", "t-white r-f", "Drawing toolpath up close")}
+  ${[["01","Robot in the drawing cell"],["08","Pen held at an angle on the robot"],["24","Robot hotwire cutting a folded surface, simulated"],["29","Design of the lab enclosure"]].map(([n, a]) => pic(`asu-robot-lab-${n}`, "t-white r-q", a)).join("\n  ")}
   </div>
   <div class="proj">
   ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { img:"fin0-04", cls:"r-d", text:"Two arms, one stretched surface: a platform for designing with the motion of form." })}
@@ -315,5 +315,5 @@ projects.forEach((p, i) => {
 </article>`, "", `work/${p.id}/`, p.id, p.title));
 });
 writeFileSync("robots.txt", PROD ? "User-agent: *\nAllow: /\n" : "User-agent: *\nDisallow: /\n");
-if (process.env.SHARE) writeFileSync(process.env.SHARE, JSON.stringify(Object.fromEntries(projects.map(p => [p.id, p.cover]))));
+if (process.env.SHARE) writeFileSync(process.env.SHARE, JSON.stringify(Object.fromEntries(projects.map(p => [p.id, p.share || p.cover]))));
 console.log(`built ${projects.length} projects`);

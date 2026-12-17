@@ -888,26 +888,29 @@
    "title": "ASU Robot Lab",
    "cat": "robotics",
    "client": null,
-   "cover": "asu-robot-lab-00",
+   "cover": "asu-robot-lab-17",
    "images": [
-    "asu-robot-lab-00",
-    "asu-robot-lab-01",
-    "asu-robot-lab-02",
-    "asu-robot-lab-03",
-    "asu-robot-lab-04",
-    "asu-robot-lab-05",
+    "asu-robot-lab-20",
     "asu-robot-lab-06",
-    "asu-robot-lab-07",
     "asu-robot-lab-08",
+    "asu-robot-lab-17",
+    "asu-robot-lab-01",
+    "asu-robot-lab-21",
+    "asu-robot-lab-22",
+    "asu-robot-lab-23",
+    "asu-robot-lab-26",
+    "asu-robot-lab-02",
+    "asu-robot-lab-25",
     "asu-robot-lab-09",
-    "asu-robot-lab-10",
     "asu-robot-lab-11",
-    "asu-robot-lab-12",
-    "asu-robot-lab-13",
-    "asu-robot-lab-14",
-    "asu-robot-lab-15",
-    "asu-robot-lab-16",
-    "asu-robot-lab-17"
+    "asu-robot-lab-24",
+    "asu-robot-lab-27",
+    "asu-robot-lab-28",
+    "asu-robot-lab-29",
+    "asu-robot-lab-30",
+    "asu-robot-lab-32",
+    "asu-robot-lab-33",
+    "asu-robot-lab-31"
    ],
    "videos": [],
    "captions": {
@@ -915,40 +918,50 @@
     "asu-robot-lab-01": "The drawing cell",
     "asu-robot-lab-02": "First robot drawing, week 2",
     "asu-robot-lab-03": "Every drawing is simulated first",
-    "asu-robot-lab-04": "The Grasshopper definition",
-    "asu-robot-lab-05": "June: rigid mount",
-    "asu-robot-lab-06": "August: spring-guided pen",
-    "asu-robot-lab-07": "August: 86 g carriage",
-    "asu-robot-lab-08": "August: angled pen",
+    "asu-robot-lab-06": "Spring-guided pen",
+    "asu-robot-lab-08": "Angled pen at touch-off",
     "asu-robot-lab-09": "Hotwire test cut, July",
-    "asu-robot-lab-10": "Hotwire test cut, July",
     "asu-robot-lab-11": "Wire anchor and tensioner, design",
-    "asu-robot-lab-12": "T-slot bow frame",
-    "asu-robot-lab-13": "Mount plate, prototype",
-    "asu-robot-lab-14": "Mount plate, final",
-    "asu-robot-lab-15": "Wire power supply",
-    "asu-robot-lab-16": "Five hotwire toolpath simulations",
-    "asu-robot-lab-17": "Robotic Drawing, spring 2027 (render)"
+    "asu-robot-lab-17": "Pen tool on a full sheet (render)",
+    "asu-robot-lab-20": "Portrait drawing, simulated",
+    "asu-robot-lab-21": "Drawing cell v1.1",
+    "asu-robot-lab-22": "Toolpath up close: bold is drawn, faint is travel",
+    "asu-robot-lab-23": "Touch-off sets the pen height",
+    "asu-robot-lab-24": "Hotwire v2.2 with turntable, simulated",
+    "asu-robot-lab-25": "One surface in, robot toolpath out",
+    "asu-robot-lab-26": "Simulation counts every line and pen",
+    "asu-robot-lab-27": "Orbit Cam: five rings of camera positions",
+    "asu-robot-lab-28": "Orbit Cam mount, design",
+    "asu-robot-lab-29": "Lab design, outside",
+    "asu-robot-lab-30": "Lab design, front wall removed",
+    "asu-robot-lab-31": "Front elevation",
+    "asu-robot-lab-32": "Lab design, inside",
+    "asu-robot-lab-33": "Plan, with the arm’s reach dashed"
    },
    "alts": {
     "asu-robot-lab-00": "Multiple-exposure motion study of the KUKA KR 10 arm sweeping through a move",
     "asu-robot-lab-01": "KR 10 robot with the pen tool over paper, beside the orange Drawing Cell v1.1 fixture plate",
     "asu-robot-lab-02": "First robot drawing on paper, labelled ASU Robot Lab, Drawing Test 1.2",
     "asu-robot-lab-03": "Render of the KR 10 drawing on a sheet inside the drawing zone",
-    "asu-robot-lab-04": "Grasshopper definition for drawing: line sorting, pen calibration, layers and robot code",
-    "asu-robot-lab-05": "First pen tool, a marker in a rigid printed mount on the robot flange",
     "asu-robot-lab-06": "Spring-guided pen holder lowering a fineliner onto an orange touch-off post",
-    "asu-robot-lab-07": "Printed pen carriage with linear bearings on a scale reading 86 grams",
     "asu-robot-lab-08": "Pen held at an angle on the robot near the touch-off post",
     "asu-robot-lab-09": "Foam piece with a fluted face cut by the hotwire",
-    "asu-robot-lab-10": "Foam piece with a stepped, ruled profile cut by the hotwire",
     "asu-robot-lab-11": "Render of the wire anchor block and tension screw",
-    "asu-robot-lab-12": "Aluminum frame for the hotwire bow, laid flat",
-    "asu-robot-lab-13": "Orange printed prototype of the robot mount plate",
-    "asu-robot-lab-14": "Black textured mount plate with the robot bolt circle",
-    "asu-robot-lab-15": "Programmable DC power supply for the hotwire",
-    "asu-robot-lab-16": "Five simulated hotwire toolpaths: ruled wave, helical flute, layered wave, radial fan and adaptive acoustic",
-    "asu-robot-lab-17": "Render of the KR 10 drawing with the pen tool on a large printed sheet"
+    "asu-robot-lab-17": "Render of the KR 10 drawing with the pen tool on a large printed sheet",
+    "asu-robot-lab-20": "Simulation of the robot drawing a portrait in curved bands of marks",
+    "asu-robot-lab-21": "Render of the robot pen tool over an 11 by 17 sheet and a calibration block",
+    "asu-robot-lab-22": "Render of brush-like drawn lines with faint pen-up travel lines above them",
+    "asu-robot-lab-23": "Render of the pen tool touching a spacer block",
+    "asu-robot-lab-24": "Simulation of the robot hotwire bow cutting a folded surface through a foam block on a turntable",
+    "asu-robot-lab-25": "Grasshopper definition beside the hotwire simulation it drives",
+    "asu-robot-lab-26": "Drawing simulation with a live status panel beside the sheet",
+    "asu-robot-lab-27": "Diagram of five stacked camera rings around an object in the scan cell",
+    "asu-robot-lab-28": "Line drawing of a webcam on a printed mount at the robot flange",
+    "asu-robot-lab-29": "Render of the robot lab enclosure in plywood, black panels and clear windows",
+    "asu-robot-lab-30": "Render of the lab with its front wall removed, showing the robot table and benches",
+    "asu-robot-lab-31": "Dimensioned elevation of the lab front wall with plywood panels, windows and door",
+    "asu-robot-lab-32": "Render of the robot on its worktable inside the lab",
+    "asu-robot-lab-33": "Dimensioned plan of the lab with the robot reach shown as a dashed circle"
    },
    "body": [
     {
@@ -999,6 +1012,18 @@
      "p": "One Grasshopper component turns a 3D form straight into robot toolpaths, with no custom code for each design."
     },
     {
+     "h": "Orbit Cam"
+    },
+    {
+     "p": "For the scanning stage, the arm carries a webcam through five stacked rings, 95 positions in all, with the lens always on the object. The video is meant for photogrammetry. It is built in Grasshopper and validated in simulation."
+    },
+    {
+     "h": "The lab itself"
+    },
+    {
+     "p": "I also designed the room. A 72 by 36 in worktable puts the arm’s full reach inside the enclosure, with benches along one wall, plywood and clear panels between the robot and the student tables, and a door at one end. The plan is at its fourth revision, September 2026."
+    },
+    {
      "h": "What the summer taught us"
     },
     {
@@ -1031,7 +1056,7 @@
    "facts": [
     [
      "Role",
-     "Founder and lab lead"
+     "Founder and lab lead; tool, software and lab design"
     ],
     [
      "Faculty",
@@ -1979,22 +2004,7 @@
    1145,
    0
   ],
-  "asu-robot-lab-04": [
-   1800,
-   589,
-   0
-  ],
-  "asu-robot-lab-05": [
-   792,
-   1052,
-   0
-  ],
   "asu-robot-lab-06": [
-   891,
-   1183,
-   0
-  ],
-  "asu-robot-lab-07": [
    891,
    1183,
    0
@@ -2009,44 +2019,84 @@
    1800,
    0
   ],
-  "asu-robot-lab-10": [
-   1355,
-   1800,
-   0
-  ],
   "asu-robot-lab-11": [
    1430,
    942,
    0
   ],
-  "asu-robot-lab-12": [
-   1800,
-   1355,
-   0
-  ],
-  "asu-robot-lab-13": [
-   1355,
-   1800,
-   0
-  ],
-  "asu-robot-lab-14": [
-   1355,
-   1800,
-   0
-  ],
-  "asu-robot-lab-15": [
-   1355,
-   1800,
-   0
-  ],
-  "asu-robot-lab-16": [
-   1600,
-   1120,
-   0
-  ],
   "asu-robot-lab-17": [
    1104,
    554,
+   0
+  ],
+  "asu-robot-lab-20": [
+   1280,
+   720,
+   0
+  ],
+  "asu-robot-lab-21": [
+   1800,
+   1241,
+   0
+  ],
+  "asu-robot-lab-22": [
+   1800,
+   1039,
+   0
+  ],
+  "asu-robot-lab-23": [
+   1099,
+   1800,
+   0
+  ],
+  "asu-robot-lab-24": [
+   1241,
+   852,
+   0
+  ],
+  "asu-robot-lab-25": [
+   1800,
+   734,
+   0
+  ],
+  "asu-robot-lab-26": [
+   1106,
+   855,
+   0
+  ],
+  "asu-robot-lab-27": [
+   1331,
+   796,
+   0
+  ],
+  "asu-robot-lab-28": [
+   1332,
+   972,
+   0
+  ],
+  "asu-robot-lab-29": [
+   1800,
+   983,
+   0
+  ],
+  "asu-robot-lab-30": [
+   1800,
+   1045,
+   0
+  ],
+  "asu-robot-lab-31": [
+   1800,
+   671,
+   0
+  ],
+  "asu-robot-lab-32": [
+   1800,
+   1056,
+   0
+  ],
+  "asu-robot-lab-33": [
+   1800,
+   1155,
    0
   ]
  }

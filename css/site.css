@@ -52,11 +52,11 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .print .pic img,.print .pic video { mix-blend-mode:multiply; filter:grayscale(1) contrast(1.15); } .t-ink.print :is(.pic img,.pic video) { mix-blend-mode:screen; filter:grayscale(1) invert(1) contrast(1.3); } a.tile:hover .pic img { scale:1.03; } a.tile:not(.print):hover .pic img { filter:none; }
 /* Photo colour. Default: built work is always in colour; research is ink on paper and takes its colour on
    hover, or on a phone when it crosses the middle of the screen (.lit). The other values are review options. */
-:root:is(:not([data-photos]),[data-photos="built"]) :is(.putty,.g-product) .tile .pic img { filter:none; }
-:root:is(:not([data-photos]),[data-photos="built"],[data-photos="scroll"]) .lit:is(.tile,.proj) .pic img { filter:none; }
-:root[data-photos="full"] .pic img { filter:none; } :root[data-photos="toned"] .pic img { filter:sepia(.28) saturate(.5) contrast(1.12); } :root[data-photos="bw"] .tile:not(:hover) .pic img { filter:grayscale(1) contrast(var(--photo,1.08)); }
+:root:is(:not([data-photos]),[data-photos="built"]) :is(.putty,.g-product) .tile .pic :is(img,video) { filter:none; }
+:root:is(:not([data-photos]),[data-photos="built"],[data-photos="scroll"]) .lit:is(.tile,.proj) .pic :is(img,video) { filter:none; }
+:root[data-photos="full"] .pic :is(img,video) { filter:none; } :root[data-photos="toned"] .pic img { filter:sepia(.28) saturate(.5) contrast(1.12); } :root[data-photos="bw"] .tile:not(:hover) .pic img { filter:grayscale(1) contrast(var(--photo,1.08)); }
 :root .bento .print .pic img { filter:grayscale(1) contrast(1.15) !important; } :root .bento .t-ink.print .pic img { filter:grayscale(1) invert(1) contrast(1.3) !important; }
-@media (hover:hover) { .proj:hover .tile .pic img { filter:none; } } /* one project lights up together */
+@media (hover:hover) { .proj:hover .tile .pic :is(img,video) { filter:none; } } /* one project lights up together */
 /* screen print: dots in the pop colour over white; the photograph shows on hover */
 .ht { position:absolute; inset:0; background:var(--pop); -webkit-mask:center/cover no-repeat; mask:center/cover no-repeat; } .g-experiments .ht { -webkit-mask-size:contain; mask-size:contain; } .screen .pic { background:var(--white); } .screen .pic img { opacity:0; } .screen .ht { transition:opacity var(--dur-slow) var(--ease-standard); }
 @media (hover:hover) { a.screen:hover .pic img { opacity:1; } a.screen:hover .ht { opacity:0; } }
@@ -108,7 +108,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .video button { position:absolute; left:0; bottom:0; min-height:56px; padding:0 22px; background:var(--pop); color:var(--on-pop); border-top:var(--rule); border-right:var(--rule); font:600 calc(21px*var(--head-s)) var(--font-display); }
 .gallery { display:grid; gap:1.5px; background:var(--ink); border-bottom:var(--rule); } .row { display:flex; gap:1.5px; } .row figure { flex:var(--ar) 1 0; min-width:0; background:var(--white); } .row figure { position:relative; } .row figcaption { position:absolute; left:0; bottom:0; max-width:100%; padding:7px 12px; background:var(--ink); color:var(--white); font:400 14px/1.3 var(--font-mono); }
 .steps { list-style:none; margin:18px 0 0; padding:0; border-top:var(--rule); } .prose .steps li { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:4px 18px; padding:11px 0; border-bottom:var(--rule); } .steps b { font-weight:600; line-height:1.3; letter-spacing:0; }
-.row img { width:100%; height:100%; object-fit:contain; max-height:92svh; }
+.row :is(img,video) { width:100%; height:100%; object-fit:contain; max-height:92svh; }
 .next { display:grid; grid-template-columns:1fr 2fr; } .next a { padding:clamp(20px,4vw,60px) var(--pad); text-decoration:none; font:600 calc(clamp(20px,3vw,48px)*var(--head-s))/1.1 var(--font-display); } .next a:first-child { border-right:var(--rule); font-size:20px; } .t-ink.next a:first-child { border-color:var(--ee-graphite-2); } .next a:hover { text-decoration:underline; text-underline-offset:.15em; }
 
 footer { --rule:var(--bw-1) solid var(--ee-graphite-2); background:var(--ink); color:var(--paper); display:grid; grid-template-columns:2fr 1fr 1fr; border-top:var(--rule); } .band + footer, main + footer { margin-top:0; } /* ruler edge: 16px ticks, full tick each 80px, on the page grid */

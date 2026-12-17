@@ -14,7 +14,8 @@ const SOCIAL = [["Instagram","https://www.instagram.com/evanemerydesign/"],["Lin
 const EMAIL = "hello@evanemery.design", EMAIL_LIVE = false;   // set true once the mailbox exists
 
 /* evanemery.art is not connected yet: review builds link to the artwork preview. */
-const ART_URL = PROD ? "https://evanemery.art" : "https://evanemerydesign.github.io/evanemery-preview/";
+const ART_LIVE = false;   // set true once evanemery.art opens; until then links go to the working copy
+const ART_URL = ART_LIVE ? "https://evanemery.art" : "https://evanemerydesign.github.io/evanemery-preview/";
 
 /* Order is priority: robotics and experiments lead, product closes. */
 const CATS = [["robotics","Robotics and tools"],["experiments","Experiments"],["fabrication","Fabrication"],["teaching","Teaching"],["visualization","Visualization"],["media","Media"],["product","Furniture and product"]];
@@ -198,7 +199,7 @@ ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="${root}index.html"><span>Evan</span> <span>Emery</span></a>
-  <nav aria-label="Main">${SECTIONS.slice(0, 3).map(([k, n]) => `<a class="sec" data-f="${k}" href="${root}work/index.html#${k}">${n}</a>`).join("")}<button class="burger" type="button" aria-expanded="false" aria-controls="more" aria-label="More pages"><i></i></button><div class="more" id="more"><a data-f="all" href="${root}work/index.html">All work</a><a class="extra" data-f="media" href="${root}work/index.html#media">Visualization</a><a${path === "about/" ? ' aria-current="page"' : ""} href="${root}about/index.html">About</a><a href="#contact">Contact</a></div></nav>
+  <nav aria-label="Main">${SECTIONS.slice(0, 3).map(([k, n]) => `<a class="sec" data-f="${k}" href="${root}work/index.html#${k}">${n}</a>`).join("")}<button class="burger" type="button" aria-expanded="false" aria-controls="more" aria-label="More pages"><i></i></button><div class="more" id="more"><a data-f="all" href="${root}work/index.html">All work</a><a class="extra" data-f="media" href="${root}work/index.html#media">Visualization</a><a${path === "about/" ? ' aria-current="page"' : ""} href="${root}about/index.html">About</a><a href="${ART_URL}">Art</a></div></nav>
 </header>
 <main id="main">
 ${body}
@@ -207,7 +208,7 @@ ${body}
 <footer id="contact">
   <p class="foot-mail">${EMAIL_LIVE ? `<a href="mailto:${EMAIL}">${EMAIL}</a>` : EMAIL}</p>
   <p class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" rel="me">${n}</a>`).join("")}</p>
-  <p>Phoenix, Arizona</p><p><a href="${ART_URL}">Artwork: evanemery.art</a></p>
+  <p>Phoenix, Arizona</p><p><a href="${ART_URL}">${ART_LIVE ? "Artwork: evanemery.art" : "Artwork"}</a></p>
 </footer>
 ${REVIEW}
 <script src="${root}js/site.js?v=${V}" defer></script>

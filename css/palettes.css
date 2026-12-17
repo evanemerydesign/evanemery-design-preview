@@ -36,6 +36,8 @@
 
 /* Big titles: page heads and section heads have their own face. Space Mono is the default. */
 /* title faces. --cw is the widest average letter, in em: it keeps names on one line */
+@font-face { font-family:"Menu"; src:url(../assets/fonts/IBMPlexSansCondensed-400.woff2) format("woff2"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Menu"; src:url(../assets/fonts/IBMPlexSansCondensed-600.woff2) format("woff2"); font-weight:600; font-display:swap; }
 @font-face { font-family:"Saira XC"; src:url(../assets/fonts/SairaExtraCondensed-900.woff2) format("woff2"); font-weight:400 900; font-display:swap; }
 @font-face { font-family:"Sofia XC"; src:url(../assets/fonts/SofiaSansExtraCondensed-900.woff2) format("woff2"); font-weight:400 900; font-display:swap; }
 :root, :root[data-title="saira"] { --font-title:"Saira XC","Arial Narrow",Impact,sans-serif; --title-s:.95; --title-track:0; --cw:.395; }

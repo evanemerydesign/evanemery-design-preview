@@ -194,7 +194,7 @@ ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css
 <body${cls ? ` class="${cls}"` : ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="${root}index.html">Evan Emery</a>
+  <a class="brand" href="${root}index.html"><span>Evan</span> <span>Emery</span></a>
   <nav aria-label="Main">${SECTIONS.slice(0, 3).map(([k, n]) => `<a class="sec" data-f="${k}" href="${root}work/index.html#${k}">${n}</a>`).join("")}<a data-f="all" href="${root}work/index.html">All<span class="w">&nbsp;work</span></a><a${path === "about/" ? ' aria-current="page"' : ""} href="${root}about/index.html">About</a><a class="to-contact" href="#contact">Contact</a></nav>
 </header>
 <main id="main">

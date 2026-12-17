@@ -924,6 +924,200 @@
     ]
    ],
    "links": []
+  },
+  {
+   "id": "asu-robot-lab",
+   "title": "ASU Robot Lab",
+   "cat": "robotics",
+   "client": null,
+   "cover": "asu-robot-lab-00",
+   "images": [
+    "asu-robot-lab-00",
+    "asu-robot-lab-01",
+    "asu-robot-lab-02",
+    "asu-robot-lab-03",
+    "asu-robot-lab-04",
+    "asu-robot-lab-05",
+    "asu-robot-lab-06",
+    "asu-robot-lab-07",
+    "asu-robot-lab-08",
+    "asu-robot-lab-09",
+    "asu-robot-lab-10",
+    "asu-robot-lab-11",
+    "asu-robot-lab-12",
+    "asu-robot-lab-13",
+    "asu-robot-lab-14",
+    "asu-robot-lab-15",
+    "asu-robot-lab-16",
+    "asu-robot-lab-17"
+   ],
+   "videos": [],
+   "captions": {
+    "asu-robot-lab-00": "Motion study, KR 10",
+    "asu-robot-lab-01": "The drawing cell",
+    "asu-robot-lab-02": "First robot drawing, week 2",
+    "asu-robot-lab-03": "Every drawing is simulated first",
+    "asu-robot-lab-04": "The Grasshopper definition",
+    "asu-robot-lab-05": "June: rigid mount",
+    "asu-robot-lab-06": "August: spring-guided pen",
+    "asu-robot-lab-07": "August: 86 g carriage",
+    "asu-robot-lab-08": "August: angled pen",
+    "asu-robot-lab-09": "Hotwire test cut, July",
+    "asu-robot-lab-10": "Hotwire test cut, July",
+    "asu-robot-lab-11": "Wire anchor and tensioner, design",
+    "asu-robot-lab-12": "T-slot bow frame",
+    "asu-robot-lab-13": "Mount plate, prototype",
+    "asu-robot-lab-14": "Mount plate, final",
+    "asu-robot-lab-15": "Wire power supply",
+    "asu-robot-lab-16": "Five hotwire toolpath simulations",
+    "asu-robot-lab-17": "Robotic Drawing, spring 2027 (render)"
+   },
+   "alts": {
+    "asu-robot-lab-00": "Multiple-exposure motion study of the KUKA KR 10 arm sweeping through a move",
+    "asu-robot-lab-01": "KR 10 robot with the pen tool over paper, beside the orange Drawing Cell v1.1 fixture plate",
+    "asu-robot-lab-02": "First robot drawing on paper, labelled ASU Robot Lab, Drawing Test 1.2",
+    "asu-robot-lab-03": "Render of the KR 10 drawing on a sheet inside the drawing zone",
+    "asu-robot-lab-04": "Grasshopper definition for drawing: line sorting, pen calibration, layers and robot code",
+    "asu-robot-lab-05": "First pen tool, a marker in a rigid printed mount on the robot flange",
+    "asu-robot-lab-06": "Spring-guided pen holder lowering a fineliner onto an orange touch-off post",
+    "asu-robot-lab-07": "Printed pen carriage with linear bearings on a scale reading 86 grams",
+    "asu-robot-lab-08": "Pen held at an angle on the robot near the touch-off post",
+    "asu-robot-lab-09": "Foam piece with a fluted face cut by the hotwire",
+    "asu-robot-lab-10": "Foam piece with a stepped, ruled profile cut by the hotwire",
+    "asu-robot-lab-11": "Render of the wire anchor block and tension screw",
+    "asu-robot-lab-12": "Aluminum frame for the hotwire bow, laid flat",
+    "asu-robot-lab-13": "Orange printed prototype of the robot mount plate",
+    "asu-robot-lab-14": "Black textured mount plate with the robot bolt circle",
+    "asu-robot-lab-15": "Programmable DC power supply for the hotwire",
+    "asu-robot-lab-16": "Five simulated hotwire toolpaths: ruled wave, helical flute, layered wave, radial fan and adaptive acoustic",
+    "asu-robot-lab-17": "Render of the KR 10 drawing with the pen tool on a large printed sheet"
+   },
+   "body": [
+    {
+     "p": "A robotics workshop at ASU’s Design School, built around a KUKA KR 10 industrial arm. We treat the robot as an instrument for thinking, not a production machine. We build our own tools, write our own workflows and use what goes wrong as material. Summer 2026 was the lab’s first build season."
+    },
+    {
+     "h": "The full loop"
+    },
+    {
+     "p": "One continuous loop between digital and physical guided the summer: create a form in 3D, cut it from foam with the robot, scan the cut object, then draw on it."
+    },
+    {
+     "steps": [
+      [
+       "Create in 3D",
+       "Works"
+      ],
+      [
+       "Cut with the hotwire",
+       "Works"
+      ],
+      [
+       "Scan the object",
+       "Software built, sensor next"
+      ],
+      [
+       "Draw on the object",
+       "Tool to be decided"
+      ]
+     ]
+    },
+    {
+     "h": "Drawing tool"
+    },
+    {
+     "p": "A pen on the robot’s flange, driven by a Grasshopper script. The script sorts the lines into an efficient order, splits them into layers by pen, simulates the run and writes the robot program. The robot draws one layer, pauses for a pen change and goes on."
+    },
+    {
+     "p": "Reordering the lines cut wasted pen-up travel from 45.5 m to 10.2 m on a 425-line test drawing. Over the summer the holder went from a rigid marker mount to a spring-guided one that lets the pen float onto the paper. A library of 358 pens feeds the pen-change prompts."
+    },
+    {
+     "h": "Hotwire cutter"
+    },
+    {
+     "p": "A heated nichrome wire stretched across a bow and carried through foam by the robot. The rig was designed and built from scratch and made its first cuts on July 10. In August the third version of the bow was finished, with its first verified settings: XPS foam at 20 mm/s, with the wire at 13 V and 3.6 A."
+    },
+    {
+     "p": "One Grasshopper component turns a 3D form straight into robot toolpaths, with no custom code for each design."
+    },
+    {
+     "h": "What the summer taught us"
+    },
+    {
+     "steps": [
+      [
+       "Error is material",
+       "Drift and misses are something to design with."
+      ],
+      [
+       "A percentage is not a speed",
+       "10% at the base axis is about 466 mm/s at a tool 891 mm out."
+      ],
+      [
+       "Fix the generator, not the file",
+       "A hand-patched robot program is overwritten on the next export."
+      ],
+      [
+       "Prove every path slowly first",
+       "Supervised and at reduced speed, before full speed."
+      ]
+     ]
+    },
+    {
+     "h": "Next"
+    },
+    {
+     "p": "Robotic Drawing: The Post-Digital Hand runs in spring 2027 as DSC 494 / 598. Students build drawing systems, work with drift and error, and end with a public exhibition. Still open in the lab: turning the foam between hotwire passes, a scanner sensor, a tool for drawing on objects, and commissioning the workcell."
+    }
+   ],
+   "facts": [
+    [
+     "Role",
+     "Founder and lab lead"
+    ],
+    [
+     "Faculty",
+     "Paola Sanguinetti"
+    ],
+    [
+     "School",
+     "The Design School, Herberger Institute, ASU"
+    ],
+    [
+     "First season",
+     "May 18 to July 31, 2026, and August"
+    ],
+    [
+     "Robot",
+     "KUKA KR 10 R1100-2, six axes"
+    ],
+    [
+     "Reach",
+     "1,101 mm"
+    ],
+    [
+     "Repeatability",
+     "±0.02 mm"
+    ],
+    [
+     "Controller",
+     "KR C5, smartPAD-2"
+    ],
+    [
+     "Software",
+     "Rhino, Grasshopper, KUKA|prc, KRL"
+    ],
+    [
+     "Tools built",
+     "Pen, hotwire"
+    ]
+   ],
+   "links": [
+    [
+     "Summer 2026 report (PDF, 12 pages)",
+     "../../assets/docs/asu-robot-lab-summer-2026.pdf"
+    ]
+   ]
   }
  ],
  "dims": {
@@ -1865,6 +2059,96 @@
   "ceiling-dome-05": [
    720,
    1280,
+   0
+  ],
+  "asu-robot-lab-00": [
+   1800,
+   1259,
+   0
+  ],
+  "asu-robot-lab-01": [
+   891,
+   1183,
+   0
+  ],
+  "asu-robot-lab-02": [
+   792,
+   1052,
+   0
+  ],
+  "asu-robot-lab-03": [
+   1800,
+   1145,
+   0
+  ],
+  "asu-robot-lab-04": [
+   1800,
+   589,
+   0
+  ],
+  "asu-robot-lab-05": [
+   792,
+   1052,
+   0
+  ],
+  "asu-robot-lab-06": [
+   891,
+   1183,
+   0
+  ],
+  "asu-robot-lab-07": [
+   891,
+   1183,
+   0
+  ],
+  "asu-robot-lab-08": [
+   891,
+   1183,
+   0
+  ],
+  "asu-robot-lab-09": [
+   1355,
+   1800,
+   0
+  ],
+  "asu-robot-lab-10": [
+   1355,
+   1800,
+   0
+  ],
+  "asu-robot-lab-11": [
+   1430,
+   942,
+   0
+  ],
+  "asu-robot-lab-12": [
+   1800,
+   1355,
+   0
+  ],
+  "asu-robot-lab-13": [
+   1355,
+   1800,
+   0
+  ],
+  "asu-robot-lab-14": [
+   1355,
+   1800,
+   0
+  ],
+  "asu-robot-lab-15": [
+   1355,
+   1800,
+   0
+  ],
+  "asu-robot-lab-16": [
+   1600,
+   1120,
+   0
+  ],
+  "asu-robot-lab-17": [
+   1104,
+   554,
    0
   ]
  }

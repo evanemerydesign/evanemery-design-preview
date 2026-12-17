@@ -191,13 +191,17 @@ const home = `<section class="hero">
 
 <section class="band" id="robotics"><div class="band-head"><h2>Robotics</h2><a href="work/index.html#robotics">All robotics and tools</a></div>
 <div class="bento robo">
+  <div class="proj">
   ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", ink:true, cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
   ${pic("fuzzy-robots-11", "t-ink r-b", "Projected toolpaths shifting over the printed form")}
   ${pic("fuzzy-robots-03", "t-ink r-c", "Printed toolpath lines up close")}
   ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-field","t-ledger","t-white","t-pop","t-ink"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
+  </div>
+  <div class="proj">
   ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { img:"fin0-04", cls:"r-d", text:"Two arms, one stretched surface: a platform for designing with the motion of form." })}
   ${pic("fin0-06", "t-ink r-e", "Long exposure of robot motion in blue light")}
   ${pic("fin0-03", "t-ink r-f", "FIN.0 motion interface with several robots")}
+  </div>
   ${tile("", by["robox"], "(max-width:700px) 100vw, 50vw", { img:"robox-08", cls:"r-g", text:"A robotic saw for architectural containers, with a custom tool and cut control that operators run without programming." })}
   ${tile("", by["beetle"], "(max-width:700px) 100vw, 50vw", { cls:"r-h", text:"A 20-command Rhino plugin that halved shop-drawing labor." })}
 </div></section>
@@ -207,7 +211,7 @@ const home = `<section class="hero">
   ${[["workshop-02","x-big","A set of folded form studies."],["swarmal-morphology","x-tall"],["mute-form","x-tall"],["kaledoscope","x-wide"],["incongruous-figures",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["workshop-01",""],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["rose-window",""],["fabric-form",""],["manufactured-materiality-01","x-wide"],["manufactured-materiality-02","x-wide"]].map(([id,c,text]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text })).join("\n  ")}
 </div></section>
 
-<section class="band" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>
+<section class="band putty" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>
 <div class="bento exp">
   ${[["the-weave","x-big","Winning design for Portland on the Park: two colors of cable, woven in a steel box."],["wrights-office-roof","x-big","A half-scale printed roof for Taliesin West, made to test how it goes together."],["parametric-concrete-wall","x-wide"],["the-burrow",""],["parametric-steel-sink",""],["twisted-screen-wall",""],["folded-steel-breeze-blocks",""],["printed-concrete-landscape","x-wide"],["yeasayer-crystalline-stage","x-wide"],["moca-pavilion",""],["memorial-transit-shelter",""]].map(([id, c, text]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text })).join("\n  ")}
 </div></section>
@@ -228,7 +232,7 @@ rmSync("work", { recursive: true, force: true }); mkdirSync("work");
 writeFileSync("work/index.html", page("../", "Work, Evan Emery", "Robotics, experiments, fabrication, teaching, visualization, media and product work.", `<section class="index">
   <div class="index-head"><h1>Work</h1></div>
   <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button>${CATS.map(([k,n]) => `<button type="button" data-f="${k}" aria-pressed="false">${n}</button>`).join("")}</div>
-  ${CATS.map(([k,n]) => `<section class="group g-${k}" data-cat="${k}"><h2>${n}</h2><div class="bento list">
+  ${CATS.map(([k,n]) => `<section class="group g-${k}${{ experiments:" dark", fabrication:" putty" }[k] || ""}" data-cat="${k}"><h2>${n}</h2><div class="bento list">
   ${projects.filter(p => p.cat === k).map(p => tile("../", p, "(max-width:700px) 50vw, 33vw")).join("\n  ")}</div></section>`).join("\n  ")}
 </section>`));
 

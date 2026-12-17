@@ -90,6 +90,8 @@ const FACTS = {
 const LISTS = { "asteriskos-branding": "Scope", "vintage-branding": "Scope" };
 const NOHEADS = new Set(Object.keys(FACTS).filter(k => !["robox"].includes(k)).concat("formlabs","vine-stool","dadash-chair"));
 
+/* The category beside each name, one or two words: content/subtitles.json, or the subtitle typed in Edit Site. */
+const SUBS = JSON.parse(readFileSync("content/subtitles.json", "utf8"));
 /* Final words for each project: the old site's text tidied up, unless it was rewritten in the editor. */
 for (const p of projects) {
   let body = p.body.filter(b => !(b.h && NOHEADS.has(p.id) && !b.h.startsWith("Francisco Diaz")));
@@ -99,7 +101,8 @@ for (const p of projects) {
   if (p.id === "fin0") body = body.filter(b => !/^Students:/.test(b.p));
   body = body.map(b => b.steps || b.ul ? b : b.p ? { p: b.p.replace(/\s*\(Developed while at Robox Metal Fabrication\)/, ".") } : { h: b.h.replace(" | ", ", ") });
   p.text = body; p.rows = [...(p.client ? [["Client", p.client]] : []), ...(FACTS[p.id] || p.facts || [])]; p.links ||= [];
-  const o = PAGES.projects[p.id]; if (o) { p.title = o.title; p.line = o.line; p.text = o.body; p.rows = o.facts; p.links = o.links; }
+  const was = p.line || ""; p.line = SUBS[p.id] || was;
+  const o = PAGES.projects[p.id]; if (o) { p.title = o.title; if (o.line !== was) p.line = o.line; p.text = o.body; p.rows = o.facts; p.links = o.links; }
 }
 
 /* ---- what the home page shows, in order. The editor can replace any of these lists. ---- */
@@ -139,7 +142,7 @@ function img(root, id, alt, sizes, o = {}) {
 /* Review bar: the first of each list is the default and is what production ships. */
 const PALETTES = [["m1","Red-orange, concrete and ledger","#ff4a1f","#dce0e2"],["a6","Milled aluminium","#b9c0c4","#f2602a"],["c2","Rodchenko kiosk","#d8301f","#1f6f78"]];
 const TYPES = [
-  ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@400;500;600;700","IBM+Plex+Mono:wght@400;700"]],
+  ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@300;400;500;600;700","IBM+Plex+Mono:wght@400;700"]],
   ["inter","Inter",["Inter:wght@400..700","JetBrains+Mono:wght@400;700"]],
   ["geist","Geist",["Geist:wght@400..700","Geist+Mono:wght@400;700"]],
   ["barlow","Barlow",["Barlow:wght@400;500;600;700","Roboto+Mono:wght@400;700"]],
@@ -227,9 +230,10 @@ const short = p => SHORT[p.title] || (p.title.split(/\s+/).length < 3 ? p.title 
 const EM = {" ":.14,A:.427,B:.408,C:.321,D:.415,E:.338,F:.312,G:.41,H:.432,I:.222,J:.27,K:.416,L:.311,M:.634,N:.437,O:.416,P:.407,Q:.416,R:.42,S:.369,T:.352,U:.422,V:.418,W:.679,X:.431,Y:.404,Z:.37,".":.243,",":.243,"’":.238,"&":.471,"-":.262,1:.287};
 const ems = s => [...s.toUpperCase()].reduce((a, c) => a + (EM[c] ?? .4), 0)/.39;
 const fit = (tag, s, n = ems(s)) => `<${tag} style="--n:${Math.max(6, n).toFixed(2)}">${esc(s)}</${tag}>`;
+const titled = p => `<span class="ttl">${fit("b", short(p))}${p.line ? `<small>${esc(p.line)}</small>` : ""}</span>`;
 const tile = (root, p, sizes, o = {}) => { const id = o.img || p.cover;
   return `<a class="tile t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
-  <span class="pic">${img(root, id, "", sizes)}</span><span class="cap">${fit("b", short(p))}${mark(root, p.id)}</span></a>`; };
+  <span class="pic">${img(root, id, "", sizes)}</span><span class="cap">${titled(p)}${mark(root, p.id)}</span></a>`; };
 const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
 
 /* ---- about: from the October 2022 CV and the 2026 artist bio ---- */
@@ -407,7 +411,7 @@ projects.forEach((p, i) => {
   const gallery = rs => rs.length ? `<div class="gallery">${rs.map(r => { const fill = tallest(r)*sum(r)/SCREEN; return `<div class="row${fill < .95 ? " part" : ""}" data-n="${r.length}"${fill < .95 ? ` style="--part:${(fill*100).toFixed(1)}%"` : ""}>${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, p.alts?.[id] || p.captions?.[id] || `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}${p.captions?.[id] ? `<figcaption>${esc(p.captions[id])}</figcaption>` : ""}</figure>`).join("")}</div>`; }).join("\n  ")}</div>` : "";
   writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, trim(body.find(b => b.p)?.p || `${p.title}, ${p.in.map(k => SECTION[k].toLowerCase()).join(" and ")} work by Evan Emery.`), `<article class="project">
   <figure class="lead${tall ? " tall" : dims[lead][0] < 1300 ? " small" : ""}" style="--w:${Math.round(dims[lead][0]*1.1)}px">${img(R, lead, p.alts?.[lead] || p.captions?.[lead] || p.title, "100vw", { eager: true }).replace(/^<img[^]*$/, t => p.phone && lead === "pika-hero" ? `<picture><source media="(max-width:700px)" srcset="${R}assets/img/${p.phone}.webp" width="${dims[p.phone][0]}" height="${dims[p.phone][1]}">${t}</picture>` : t)}</figure>
-  <div class="name"${p.line ? ` style="--side:${p.line.length + 3}ch"` : ""}>${fit("h1", short(p))}${mark(R, p.id)}${p.line ? `<p>${esc(p.line)}</p>` : ""}</div>
+  <div class="name">${fit("h1", short(p))}${p.line ? `<p>${esc(p.line)}</p>` : ""}${mark(R, p.id)}</div>
   ${vids ? `<div class="videos">${vids}</div>` : ""}
   ${gallery(all.slice(0, cut))}
   <div class="about"><dl>${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>

@@ -199,6 +199,11 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 .social { flex-wrap:wrap; gap:0 22px; align-content:end; } footer .social a { padding:6px 0; }
 @media (min-width:701px) and (max-width:1000px) { footer { grid-template-columns:1fr 1fr; } footer p { min-height:80px; } footer p:nth-child(-n+2) { border-bottom:var(--rule); } footer p:nth-child(2) { border-right:0; } }
 @media (max-width:700px) { .social { gap:0 26px; } footer .social a { min-height:44px; display:flex; align-items:center; } footer .social { padding-block:6px; } }
-/* Phones and tablets: rounded corners and the home bar cover the bottom edge, so titles stop above them. */
-@media (max-width:700px), (hover:none) { :root { --clear:max(40px,calc(env(safe-area-inset-bottom,0px) + 12px)); } footer { padding-bottom:var(--clear); } }
+/* Phones and tablets: titles stop just above the rounded corners and home bar. */
+@media (max-width:700px), (hover:none) { :root { --clear:24px; } footer { padding-bottom:40px; } }
+:is(.band,.group):has(>.bento)>:is(.band-head,.sub,h2) { position:relative; z-index:4; }
+/* Below a pinned title the page's own ground shows, edge to edge, never a slice of the picture. */
+.bento .cap { box-shadow:0 1.5px 0 var(--ink); } .dark .bento .cap { box-shadow:0 1.5px 0 var(--white); }
+:is(.band,.group):has(>.bento)::after { content:""; display:block; position:sticky; z-index:3; bottom:var(--foot,0px); height:calc(var(--clear,0px) - 1.5px); pointer-events:none; background:linear-gradient(90deg,var(--grid-line-2) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/16px 16px,var(--paper); }
+:is(.band,.group).dark::after { background:linear-gradient(90deg,#ffffff1f 1px,transparent 1px) 0 0/80px 80px,var(--ink) !important; } :is(.band,.group).concrete::after { background:linear-gradient(90deg,#0000001a 1px,transparent 1px) 0 0/80px 80px,var(--field) !important; }
 @media (prefers-reduced-motion:reduce) { .picks button::before { transition:none; } }

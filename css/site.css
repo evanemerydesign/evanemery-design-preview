@@ -218,5 +218,22 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 .row figure,.lead,.me figure { overflow:clip; } .row figcaption { position:relative; z-index:1; background:var(--white); } .row figure { isolation:isolate; }
 /* In the black sections the bar stays black behind the orange; the words turn dark once the orange is under them. */
 .dark :is(a.tile:hover,.here,.tile.here,.tile:hover) .cap,.dark .tile:is(:hover,.here) .cap { background:var(--ink); } .dark .tile .cap :is(b,small) { transition:color .12s .1s; }
-/* Review option: an orange frame drawn inside the picture under the mouse, instead of motion */
-.lead { position:relative; } :root[data-hover="outline"] :is(.tile:hover .pic,.thumbs a:hover .pic,.row figure:hover,.lead:hover,.art-tile:hover .pic)::after { content:""; position:absolute; inset:0; z-index:1; box-shadow:inset 0 0 0 4px var(--marker); pointer-events:none; }
+/* Hover effects, review options. Each draws over the picture under the mouse, inside its frame. */
+.lead { position:relative; }
+:root:is([data-hover="outline"],[data-hover="marks"],[data-hover="scan"],[data-hover="grid"]) :is(.pic,.row figure,.lead)::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:0; transition:opacity .25s ease-out; }
+:root:is([data-hover="outline"],[data-hover="marks"],[data-hover="scan"],[data-hover="grid"]) :is(.tile:hover .pic,.thumbs a:hover .pic,.row figure:hover,.lead:hover,.art-tile:hover .pic)::after { opacity:1; }
+:root[data-hover="outline"] :is(.pic,.row figure,.lead)::after { box-shadow:inset 0 0 0 4px var(--marker); }
+/* crop marks: four drafting corners that close in from the edge */
+:root[data-hover="marks"] :is(.pic,.row figure,.lead)::after { --l:22px; --t:2.5px; inset:4px; background:
+  linear-gradient(var(--marker),var(--marker)) 0 0/var(--l) var(--t), linear-gradient(var(--marker),var(--marker)) 0 0/var(--t) var(--l),
+  linear-gradient(var(--marker),var(--marker)) 100% 0/var(--l) var(--t), linear-gradient(var(--marker),var(--marker)) 100% 0/var(--t) var(--l),
+  linear-gradient(var(--marker),var(--marker)) 0 100%/var(--l) var(--t), linear-gradient(var(--marker),var(--marker)) 0 100%/var(--t) var(--l),
+  linear-gradient(var(--marker),var(--marker)) 100% 100%/var(--l) var(--t), linear-gradient(var(--marker),var(--marker)) 100% 100%/var(--t) var(--l); background-repeat:no-repeat; transition:opacity .2s, inset .5s cubic-bezier(.3,1.6,.5,1); }
+:root[data-hover="marks"] :is(.tile:hover .pic,.thumbs a:hover .pic,.row figure:hover,.lead:hover,.art-tile:hover .pic)::after { inset:12px; }
+/* scan line: one orange pass, top to bottom, like the scanner in the lab */
+:root[data-hover="scan"] :is(.pic,.row figure,.lead)::after { background:linear-gradient(transparent calc(var(--s,0%) - 60px),rgb(255 111 44 / .16) calc(var(--s,0%) - 2px),var(--marker) calc(var(--s,0%) - 2px) var(--s,0%),transparent var(--s,0%)); }
+:root[data-hover="scan"] :is(.tile:hover .pic,.thumbs a:hover .pic,.row figure:hover,.lead:hover,.art-tile:hover .pic)::after { animation:scan .9s cubic-bezier(.45,0,.25,1) forwards; }
+@property --s { syntax:"<percentage>"; inherits:false; initial-value:0%; } @keyframes scan { 0% { --s:0%; opacity:1; } 85% { --s:102%; opacity:1; } 100% { --s:102%; opacity:0; } }
+/* grid: a fine drafting grid fades in over the picture */
+:root[data-hover="grid"] :is(.pic,.row figure,.lead)::after { background:linear-gradient(90deg,rgb(255 255 255 / .55) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgb(255 255 255 / .55) 1px,transparent 1px) 0 0/40px 40px; mix-blend-mode:difference; }
+@media (prefers-reduced-motion:reduce) { :root[data-hover="scan"] :is(.pic,.row figure,.lead)::after { animation:none !important; } }

@@ -2,7 +2,7 @@
 
 Static site. No dependencies at runtime.
 
-Design: follows the Evan Emery Design System (the live Claude artifact, not the older Drive copy). `css/tokens.css` and `css/bundle.css` are copies of its files; refresh them from there. One pop colour only, `--ee-yellow`, against ink and paper.
+Design: follows the Evan Emery Design System (the live Claude artifact, not the older Drive copy). `css/tokens.css` and `css/bundle.css` are copies of its files; refresh them from there. Colour is set in `css/palettes.css`: A6 Milled aluminium (default), M1 Vermilion and tangerine, C2 Rodchenko kiosk, one loud pop in each. Type sets T1 B612 (default), T2 Jost and T3 Sofia Sans are in the same file. The review bar at the bottom switches both and is left out of the production build; `?palette=m1&type=t2` on a link opens that mix. Fonts load from Google Fonts until one set is chosen. The pop stays small: controls, hover and one tile. The home page opens on the work itself (`LEAD` and `FORMS` in `tools/build.mjs`). No caution stripes: use drafting marks such as the ruler edge.
 
 - `python3 -m http.server 8941`, then http://127.0.0.1:8941/
 - `node tools/build.mjs` regenerates every page (`PROD=1` drops noindex)

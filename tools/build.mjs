@@ -30,9 +30,10 @@ for (const [c] of CATS) {
   for (const p of [...pool.values()]) if (p.cat === c || (c === "experiments" && p.cat === "research")) { p.cat = c; projects.push(p); pool.delete(p.id); }
 }
 const by = Object.fromEntries(projects.map(p => [p.id, p]));
-/* One pop colour. Each field is yellow, ink or white; a project can override. */
-const TINT = { robotics:"yellow", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
-const TINTS = { "workshop-02":"white", "incongruous-figures":"yellow", "mute-form":"yellow", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"yellow", "fin0":"ink", "robox":"white", "beetle":"white", "workshop-01":"white" };
+/* One pop colour per palette. Tones are named in css/palettes.css: field, pop, ink, white.
+   Pop stays small: one study tile on the home page, controls and hover. */
+const TINT = { robotics:"field", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
+const TINTS = { "workshop-02":"white", "incongruous-figures":"field", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "robox":"white", "beetle":"white", "workshop-01":"white" };
 const tint = p => TINTS[p.id] || TINT[p.cat];
 /* Covers that print as ink on colour (light-ground or greyscale pictures). */
 const INKED = new Set("fuzzy-robots beetle workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
@@ -68,6 +69,12 @@ function img(root, id, alt, sizes, o = {}) {
   const [w,h,anim] = dims[id], src = `${root}assets/img/${id}`, sw = Math.round(Math.min(750, w, 1400*w/h));
   return `<img src="${src}.webp"${anim ? "" : ` srcset="${src}-sm.webp ${sw}w, ${src}.webp ${w}w" sizes="${sizes}"`} width="${w}" height="${h}" alt="${esc(alt)}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="${o.eager ? "sync" : "async"}"${o.cls ? ` class="${o.cls}"` : ""}>`;
 }
+/* Review bar: the first of each list is the default and is what production ships. */
+const PALETTES = [["a6","Milled aluminium","#b9c0c4","#f2602a"],["m1","Vermilion and tangerine","#e2d9c9","#f0532d"],["c2","Rodchenko kiosk","#d3c8b3","#d8301f"]];
+const TYPES = [["t1","B612"],["t2","Jost"],["t3","Sofia Sans"]];
+const FONTS = ["B612:wght@400;700","B612+Mono:wght@400;700",...(PROD ? [] : ["Jost:wght@400;500;600;700","DM+Mono:wght@400;500","Sofia+Sans:wght@400;500;600;700","Sofia+Sans+Extra+Condensed:wght@600;700;800","Sometype+Mono:wght@400;700"])].map(f => "family=" + f).join("&amp;");
+const opt = (k, [id, n, a, c], i) => `<button type="button" data-k="${k}" data-v="${id}" aria-pressed="${i === 0}" aria-label="${id.toUpperCase()}, ${n}" title="${n}">${a ? `<i style="--a:${a};--b:${c}"></i>` : ""}${id.toUpperCase()}</button>`;
+const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div><div role="group" aria-label="Type"><span>Type</span>${TYPES.map((t, i) => opt("type", t, i)).join("")}</div></div>`;
 function page(root, title, desc, body, cls = "") {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -77,7 +84,10 @@ function page(root, title, desc, body, cls = "") {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">${PROD ? "" : '\n<meta name="robots" content="noindex">'}
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^t[123]$/]]){let v=q.get(k);try{v=v||localStorage.getItem(k)}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&amp;display=swap">
 ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css">`).join("\n")}
+<link rel="stylesheet" href="${root}css/palettes.css?v=${V}">
 <link rel="stylesheet" href="${root}css/site.css?v=${V}">
 </head>
 <body${cls ? ` class="${cls}"` : ""}>
@@ -89,11 +99,12 @@ ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css
 <main id="main">
 ${body}
 </main>
-<div class="ee-hazard-yellow strip"></div>
+<div class="strip" aria-hidden="true"></div>
 <footer id="contact">
   <p class="foot-mail">${EMAIL_LIVE ? `<a href="mailto:${EMAIL}">${EMAIL}</a>` : EMAIL}</p>
   <p>Phoenix, Arizona</p><p><a href="${ART_URL}">Artwork: evanemery.art</a></p>
 </footer>
+${REVIEW}
 <script src="${root}js/site.js?v=${V}" defer></script>
 </body>
 </html>
@@ -120,7 +131,7 @@ const ledger = (name, list) => `<section class="band"><div class="band-head"><h2
 mkdirSync("about", { recursive: true });
 writeFileSync("about/index.html", page("../", "About, Evan Emery", "Evan Emery directs The Guild at 180 Degrees Design + Build and leads the Robotics Lab at ASU’s Design School. Experience, teaching, exhibitions and education.", `<div class="index-head about-head"><h1>About</h1></div>
 ${me("../")}
-<section class="band"><div class="band-head"><h2>Now</h2></div><div class="now">${roles.filter(r => r.now).map((r, i) => `<article class="${["t-yellow","t-ink"][i]}"><p class="when">${r.when}</p><h3>${esc(r.org)}</h3><p class="role">${esc(r.title)}</p><p>${esc(r.text)}</p><ul>${r.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}</div></section>
+<section class="band"><div class="band-head"><h2>Now</h2></div><div class="now">${roles.filter(r => r.now).map((r, i) => `<article class="${["t-field","t-ink"][i]}"><p class="when">${r.when}</p><h3>${esc(r.org)}</h3><p class="role">${esc(r.title)}</p><p>${esc(r.text)}</p><ul>${r.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}</div></section>
 ${ledger("Experience", roles.filter(r => !r.now))}
 ${ledger("Teaching", teaching)}
 ${ledger("Exhibitions", shows)}
@@ -130,25 +141,31 @@ ${ledger("Education", schools)}
 ${art("../")}`, "home"));
 
 /* ---- home ---- */
-const axis = (n, i) => `<div><dt>${n}</dt><dd data-axis>${["+000.0°","+000.0°","+000.0°"][i%3]}</dd></div>`;
+/* Opening: the work itself. Lead pictures change over with a hatch, like a toolpath
+   filling in; beside them run two robot clips and the Workshop 02 forms. */
+const LEAD = [["fin0","fin0-05"],["fuzzy-robots","fuzzy-robots-00"],["robox","robox-05"],["kaledoscope","kaledoscope-06"],["yeasayer-crystalline-stage","yeasayer-crystalline-stage-05"],["swarmal-morphology","swarmal-morphology-04"]];
+const FORMS = ["00","02","05","01","03","07"].map(n => "workshop-02-" + n);
+const clip = (cls, id, p, alt) => `<a class="${cls}" href="work/${p}/index.html" aria-label="${esc(by[p].title)}"><img data-clip="assets/img/${id}" src="assets/img/${id}-sm.webp" width="${dims[id][0]}" height="${dims[id][1]}" alt="${alt}"></a>`;
 const home = `<section class="hero">
-  <div class="cell-title"><h1>Robotics, code and experimental fabrication</h1></div>
-  <div class="cell-text"><p>Evan Emery writes toolpaths, builds robot tools and interfaces, and tests what machines can do to form, light and material.</p></div>
-  <div class="cell-scene"><canvas aria-label="Two robot arms stretching one surface between them" role="img"></canvas><noscript>${img("", "fin0-05", "Robot arms stretching fabric in the FIN.0 project", "100vw")}</noscript></div>
-  <dl class="axes" aria-hidden="true">${["A1","A2","A3"].map(axis).join("")}${["B1","B2","B3"].map(axis).join("")}</dl>
-  <p class="cell-note"><span>Move or drag sideways to pose arm B. After <a href="work/fin0/index.html">FIN.0</a>, a two-robot surface interface.</span></p>
+  <div class="stage">${LEAD.map(([p, id], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}</a>`).join("")}<button type="button" class="hold" aria-pressed="false">Pause</button></div>
+  ${clip("h-draw", "fuzzy-robots-10", "fuzzy-robots", "Robot arm drawing a hatched toolpath on paper")}
+  <a class="h-forms" href="work/workshop-02/index.html" aria-label="Workshop 02">${FORMS.map((id, i) => `<img src="assets/img/${id}-sm.webp" width="750" height="750" alt="${i ? "" : "Marbled folded forms from Workshop 02"}"${i ? "" : ' class="on"'}>`).join("")}</a>
+  ${clip("h-punch", "fuzzy-robots-12", "fuzzy-robots", "Robot tool punching a field of marks")}
+  <div class="picks" role="group" aria-label="Featured projects">${LEAD.map(([p], i) => `<button type="button" aria-pressed="${!i}">${esc(by[p].title)}</button>`).join("")}</div>
+  <h1>Robotics, code and experimental fabrication</h1>
+  <p class="h-text">Evan Emery writes toolpaths, builds robot tools and interfaces, and tests what machines can do to form, light and material.</p>
 </section>
 
 <section class="band" id="robotics"><div class="band-head"><h2>Robotics</h2><a href="work/index.html#robotics">All robotics and tools</a></div>
 <div class="bento robo">
-  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
-  ${pic("fuzzy-robots-10", "t-white print r-b", "Robot drawing a hatched toolpath")}
-  ${pic("fuzzy-robots-12", "t-ink print r-c", "Robot tool punching a field of marks")}
-  ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-white","t-yellow","t-white","t-ink","t-yellow"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
-  ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { cls:"r-d", text:"Two arms, one stretched surface: a platform for designing with the motion of form." })}
+  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", ink:true, cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
+  ${pic("fuzzy-robots-11", "t-ink r-b", "Projected toolpaths shifting over the printed form")}
+  ${pic("fuzzy-robots-03", "t-ink r-c", "Printed toolpath lines up close")}
+  ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-white","t-pop","t-white","t-field","t-ink"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
+  ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { img:"fin0-04", cls:"r-d", text:"Two arms, one stretched surface: a platform for designing with the motion of form." })}
   ${pic("fin0-06", "t-ink r-e", "Long exposure of robot motion in blue light")}
   ${pic("fin0-03", "t-ink r-f", "FIN.0 motion interface with several robots")}
-  ${tile("", by["robox"], "(max-width:700px) 100vw, 50vw", { cls:"r-g", text:"A robotic saw for architectural containers, with a custom tool and cut control that operators run without programming." })}
+  ${tile("", by["robox"], "(max-width:700px) 100vw, 50vw", { img:"robox-08", cls:"r-g", text:"A robotic saw for architectural containers, with a custom tool and cut control that operators run without programming." })}
   ${tile("", by["beetle"], "(max-width:700px) 100vw, 50vw", { cls:"r-h", text:"A 20-command Rhino plugin that halved shop-drawing labor." })}
 </div></section>
 
@@ -170,8 +187,7 @@ ${me("")}</section>
 
 <section class="band"><div class="band-head"><h2>Worked with</h2></div>
   <ul class="logos">${CLIENTS.map(([k,n]) => `<li>${img("", "client-"+k, n, "140px")}</li>`).join("")}</ul>
-</section>
-<script src="assets/vendor/three.min.js" defer></script><script src="js/robots.js?v=${V}" defer></script>`;
+</section>`;
 writeFileSync("index.html", page("", "Evan Emery, robotics and experimental fabrication", "Robotic toolpaths, custom tools, interfaces and experimental fabrication by Evan Emery, Phoenix, Arizona.", home, "home"));
 
 /* ---- work index ---- */

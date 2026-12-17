@@ -116,7 +116,7 @@ const GRID = {
 };
 const HOMES = { lead: LEAD.map(l => l[0]), robotics: ["asu-robot-lab","fuzzy-robots","fin0","robox","pika"], ...Object.fromEntries(Object.entries(GRID).map(([k, v]) => [k, v.map(x => x[0])])) };
 for (const k in HOMES) if (PAGES.home[k]) HOMES[k] = PAGES.home[k].filter(id => by[id]);
-const WORDS = { title: PAGES.home.title || "Robotics and digital fabrication", text: PAGES.home.text || "Evan Emery is faculty at ASU’s Design School, developing its architecture robot lab, and fabrication studio director at The Guild, a Phoenix-based architectural fabrication studio." };
+const WORDS = { title: PAGES.home.title || "Robotics and digital fabrication", text: PAGES.home.text || "Evan Emery is faculty at ASU’s Design School, developing the ASU Robot Lab, and fabrication studio director at The Guild, a Phoenix-based architectural fabrication studio." };
 const RESUME = JSON.parse(readFileSync("content/resume.json", "utf8"));
 const ABOUT = { lead: PAGES.about.lead || "Evan Emery works in robotics, digital fabrication, and analog to digital workflows.", text: PAGES.about.text || ["He directs The Guild, the fabrication division of 180 Degrees Design + Build, and is adjunct faculty at ASU’s Design School, where he is developing the school’s robotics lab.", "He came to robotics through the Robot House at SCI-Arc in Los Angeles, where he earned his Master of Architecture and worked on FIN.0 under Peter Testa. Since then he has built robot tools and operator software for a metal shop, run production, and led digital fabrication for architecture.", "He has taught Rhino and Grasshopper, architectural studio, and digital design and fabrication at Arizona State University and the School of Architecture at Taliesin."] };
 if (process.env.LIST) {                                  // everything the editor needs, as JSON
@@ -313,12 +313,14 @@ const clip = (cls, id, p, alt) => !on(p) ? side(cls) : `<a class="${cls}" href="
 const frame = html => { const cap = html.match(/<span class="cap">[\s\S]*?<\/span>(?=<\/a>)/)?.[0], href = html.match(/href="([^"]+)"/)?.[1]; if (!cap || !html.includes('<div class="proj">')) return html;
   const name = cap.match(/<b[^>]*>(.*?)<\/b>/)[1];
   return html.replace(cap, "").replace('<a class="tile', `<a aria-label="${name}" tabindex="-1" class="tile`).replace('<div class="proj">', '<div class="proj"><div class="mosaic">').replace(/<\/div>\s*$/, `</div><a class="cap" href="${href}">${cap.slice(18, -7)}</a></div>`); };
+// the words on the Scan Hero picture, set live so they stay whole and sharp at every screen size
+const SCAN = `<span class="scan"><i><b>[ ]</b> <b>Robot Lab · 3D Scan</b></i><strong>Physical<br><em>to</em> Digital</strong></span><img class="scan-logo" src="assets/asu-robot-lab-logo.webp" alt="">`;
 const home = `<section class="hero">
-  <div class="stage">${leads.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${esc(spec)}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}</a>`).join("")}</div>
+  <div class="stage">${leads.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${esc(spec)}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}${p === "asu-robot-lab" && id === "asu-robot-lab-34" ? SCAN : ""}</a>`).join("")}</div>
   ${clip("h-draw", "fuzzy-robots-10", "fuzzy-robots", "Robot arm drawing a hatched toolpath on paper")}
   ${!on("workshop-02") ? side("h-forms") : `<a class="h-forms" href="work/workshop-02/index.html" aria-label="Folded Beasts, folded paper forms">${FORMS.map((id, i) => `<img src="assets/img/${id}-sm.webp" width="${dims[id][0]}" height="${dims[id][1]}" alt=""${i ? "" : ' class="on"'}>`).join("")}</a>`}
   ${clip("h-punch", "fuzzy-robots-12", "fuzzy-robots", "Robot tool punching a field of marks")}
-  <div class="picks" style="--m:${Math.max(...leads.map(([p]) => ems(short(by[p])))).toFixed(2)}" data-n="${leads.length}" role="group" aria-label="Featured projects">${leads.map(([p], i) => `<button type="button" aria-pressed="${!i}">${fit("span", short(by[p]))}</button>`).join("")}</div>
+  <div class="picks" style="--m:${Math.max(...leads.map(([p]) => ems(short(by[p])))).toFixed(2)};--sum:${leads.reduce((t, [p]) => t + ems(short(by[p])), 0).toFixed(2)}" data-n="${leads.length}" role="group" aria-label="Featured projects">${leads.map(([p], i) => `<button type="button" aria-pressed="${!i}">${fit("span", short(by[p]))}</button>`).join("")}</div>
   <div class="h-head">${fit("h1", WORDS.title)}<p class="h-tag">Post-digital, neo-analog workflows</p></div>
   <p class="h-text">${esc(WORDS.text)}</p>
 </section>

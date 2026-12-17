@@ -176,3 +176,11 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 @media (max-width:700px) { .group h2,.group .sub,.sub { font-size:min(26px,5.3vw); } }
 /* Desktop browsers show the link address over the bottom left corner: keep titles and the footer clear of it. */
 @media (hover:hover) and (min-width:701px) { :root { --clear:34px; } footer { padding-bottom:var(--clear); } }
+/* Scan Hero words: pinned to the corners of the picture */
+.stage { container-type:inline-size; } .scan { position:absolute; right:4cqw; top:max(14px,5cqw); text-align:right; color:#fff; }
+.scan i { display:flex; justify-content:flex-end; gap:.6em; font:700 max(11px,1.05cqw)/1.5 "Name",monospace; letter-spacing:.24em; text-transform:uppercase; color:#ffc627; } .scan i b { font:inherit; letter-spacing:inherit; background:#16140f; }
+.scan strong { display:block; margin-top:.2em; font:900 max(27px,5.1cqw)/.9 "Scan",Arial,sans-serif; letter-spacing:-.022em; text-transform:uppercase; } .scan em { font-style:normal; color:#ffc627; }
+.hero a .scan-logo { inset:auto auto max(14px,3.4cqw) 4cqw; width:max(104px,18.75cqw); height:auto; } .stage a.on .scan-logo { animation:none; }
+@media (max-width:700px) { .scan i { display:none; } .scan { top:8px; right:12px; } .scan strong { margin:0; font-size:min(24px,6.4cqw); }
+  /* wider buttons for longer names, so all five can be larger */
+  .picks,.picks[data-n] { grid-auto-columns:auto; } .picks button { container-type:normal; } .picks span { font-size:min(15px,(100vw - 58px)/(var(--sum)*var(--cw))); } }

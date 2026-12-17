@@ -37,13 +37,23 @@
     };
     const sync = () => {
       hero.classList.toggle("paused", held || !seen); hold.textContent = held ? "Play" : "Pause"; hold.setAttribute("aria-pressed", held);
-      clips.forEach(c => { const src = c.dataset.clip + (held ? "-sm.webp" : ".webp"); if (c.getAttribute("src") !== src) c.src = src; });
+      clips.forEach(c => { c.dataset.held = held ? 1 : ""; if (held) c.src = c.dataset.clip + "-sm.webp"; else if (c.dataset.ready) c.src = c.dataset.clip + ".webp"; });
     };
     slides[0].classList.add("still");
     picks.forEach((b, i) => { b.addEventListener("click", () => show(i)); b.addEventListener("animationend", () => show((i + 1) % slides.length)); });
     hold.addEventListener("click", () => { held = !held; sync(); });
     setInterval(() => { if (held || !seen || document.hidden) return; forms[form].classList.remove("on"); form = (form + 1) % forms.length; forms[form].classList.add("on"); }, 900);
     new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(hero); sync();
+  }
+  /* clips are large: show the still, and fetch the moving file once the page has loaded and the tile is near */
+  const moving = document.querySelectorAll("[data-clip]");
+  if (moving.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const near = new IntersectionObserver(es => es.forEach(({ isIntersecting, target: c }) => {
+      if (!isIntersecting) return; near.unobserve(c);
+      const f = new Image(); f.onload = () => { c.dataset.ready = 1; if (!c.dataset.held) c.src = f.src; }; f.src = c.dataset.clip + ".webp";
+    }), { rootMargin: "100px" });
+    const go = () => moving.forEach(c => near.observe(c));
+    document.readyState === "complete" ? go() : addEventListener("load", go);
   }
   const loops = document.querySelectorAll("video[data-loop]");
   if (loops.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

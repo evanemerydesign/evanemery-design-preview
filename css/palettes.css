@@ -1,6 +1,6 @@
 /* Site palettes. A6 is the default; the switcher sets data-palette on <html>.
    field  quiet neutral for large areas   on-field its text
-   pop    the one loud colour, solid tiles under black-ink pictures, page heads, controls   on-pop its text */
+   pop    the one loud colour, about one accent per screen, never a whole section   on-pop its text */
 :root, :root[data-palette="a6"] { /* Milled aluminium */
   --ee-paper:#e6e8e9; --ee-paper-2:#dcdfe1; --ee-paper-3:#cfd4d7; --ee-mist:#b9c0c4; --ee-white:#f8f9fa; --ee-ink:#1c1f22; --ee-graphite-2:#5a6167;
   --field:#b9c0c4; --on-field:#1c1f22; --pop:#f2602a; --on-pop:#1c1f22; }

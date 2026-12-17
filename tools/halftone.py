@@ -2,11 +2,12 @@
 Each picture becomes a dot screen saved as a transparent mask in assets/print/.
 The page fills the dots with the palette's pop colour over white (see .ht in site.css).
 PRINTS: id -> (dots across, black point, white point, gamma). Lower the white
-point to keep a pale background clean; the opening uses them (FORMS in build.mjs)."""
+point to keep a pale background clean; add an id here and to PRINTS in build.mjs."""
 import os
 import numpy as np
 from PIL import Image, ImageFilter
 PRINTS = {
+  "fuzzy-robots-02": (104, .06, .74, 1.15), "incongruous-figures-01": (60, .03, .93, 1.0), "moca-pavilion-cover": (70, .05, .9, 1.0),
   **{f"workshop-02-{n}": (46, .05, .86, 1.0) for n in ("00", "01", "02", "03", "05", "07")},
 }
 def screen(src, dst, dots, lo, hi, gamma, angle=45, ss=3):

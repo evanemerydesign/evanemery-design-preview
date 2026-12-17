@@ -5,7 +5,7 @@
    second, third, deep  kept small: the stripe, hover, the progress bar */
 :root, :root[data-palette="m1"] { /* Design system v2 header: red-orange leads; putty, ledger green and ink balance it */
   --ee-paper:#fbf8f2; --ee-paper-2:#f6f0e4; --ee-paper-3:#efe6d5; --ee-mist:#c4b8a2; --ee-white:#ffffff; --ee-ink:#0d0c0b; --ee-graphite-2:#5a5754;
-  --field:#b8b0a3; --on-field:#0d0c0b; --pop:#ff4a1f; --on-pop:#0d0c0b; --ledger:#c8dbb2; --ledger-line:#8dab72; --photo:1.22; --second:#f58220; --third:#f4a62a; --deep:#9a3712; }
+  --field:#b8b0a3; --on-field:#0d0c0b; --pop:#ff4a1f; --on-pop:#0d0c0b; --ledger:#d5dac9; --ledger-line:#a7af98; --photo:1.22; --second:#f58220; --third:#f4a62a; --deep:#9a3712; }
 :root[data-palette="a6"] { /* Milled aluminium */
   --ee-paper:#e6e8e9; --ee-paper-2:#dcdfe1; --ee-paper-3:#cfd4d7; --ee-mist:#b9c0c4; --ee-white:#f8f9fa; --ee-ink:#1c1f22; --ee-graphite-2:#5a6167;
   --field:#b9c0c4; --on-field:#1c1f22; --pop:#f2602a; --on-pop:#1c1f22; --ledger:#d9e3e6; --ledger-line:#a9bcc3; --second:#8d989e; --third:#c3cbcf; --deep:#4a5157; }

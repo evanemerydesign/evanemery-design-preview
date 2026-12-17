@@ -14,8 +14,6 @@
   if (matchMedia("(hover:none), (max-width:700px)").matches) {
     const eye = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-38% 0px -38% 0px" });
     document.querySelectorAll(".bento>*").forEach(t => eye.observe(t));
-    const row = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-49% 0px -50% 0px" });
-    document.querySelectorAll(".shapes li").forEach(t => row.observe(t));
   }
   const filters = [...document.querySelectorAll(".filters button")];
   if (filters.length) {

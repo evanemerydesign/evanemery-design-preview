@@ -161,16 +161,17 @@ ${REVIEW}
 `;
 }
 /* Screen prints: halftone masks from tools/halftone.py, pop colour over white. */
-/* Halftone rule: halftone is a project's mark, never just an effect. Every project has
-   one silhouette (tools/shapes.py): ink in an index, orange when you point at it or are
-   on its page. Only Folded Beasts shows it full size, because those prints are the work. Photographs stay photographs. */
+/* Pictures first: no text sits on a picture, a tile says only its icon and title, and a
+   project page shows pictures before words.
+   Halftone rule: halftone is the icon. Every project has one silhouette (tools/shapes.py),
+   shown in orange beside its title everywhere; it turns to ink when you point at it. Only Folded Beasts shows it full size, because those prints are the work. Photographs stay photographs. */
 const mark = (root, id, cls = "") => `<i class="mark${cls}" style="-webkit-mask-image:url(${root}assets/shape/${id}.webp);mask-image:url(${root}assets/shape/${id}.webp)"></i>`;
 const shapes = (root, list) => `<ul class="shapes">${list.map(p => `<li><a href="${root}work/${p.id}/index.html">${mark(root, p.id)}<b>${esc(p.title)}</b></a></li>`).join("")}</ul>`;
 const HALFTONE = { "workshop-02":"workshop-02-00" };
 const ht = (root, id, cls = "") => `<i class="ht${cls}" style="-webkit-mask-image:url(${root}assets/print/${id}.webp);mask-image:url(${root}assets/print/${id}.webp)"></i>`;
 const tile = (root, p, sizes, o = {}) => { const id = HALFTONE[p.id] || o.img || p.cover, half = !!HALFTONE[p.id];
   return `<a class="tile ${half ? "t-white screen" : `t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}`}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
-  <span class="pic">${img(root, id, "", sizes)}${half ? ht(root, id) : ""}</span><span class="cap"><b>${esc(p.title)}</b>${o.text ? `<span>${esc(o.text)}</span>` : ""}</span></a>`; };
+  <span class="pic">${img(root, id, "", sizes)}${half ? ht(root, id) : ""}</span><span class="cap">${mark(root, p.id)}<b>${esc(p.title)}</b></span></a>`; };
 const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
 
 /* ---- about: from the October 2022 CV and the 2026 artist bio ---- */
@@ -213,11 +214,11 @@ const LEAD = [
 const FORMS = ["00","02","05","01","03","07"].map(n => "workshop-02-" + n);
 const clip = (cls, id, p, alt) => `<a class="${cls}" href="work/${p}/index.html" aria-label="${esc(by[p].title)}"><img data-clip="assets/img/${id}" src="assets/img/${id}-sm.webp" width="${dims[id][0]}" height="${dims[id][1]}" alt="${alt}"></a>`;
 const home = `<section class="hero">
-  <div class="stage">${LEAD.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${spec}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}<span class="spec">${spec}</span></a>`).join("")}<button type="button" class="hold" aria-pressed="false">Pause</button></div>
+  <div class="stage">${LEAD.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${spec}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}</a>`).join("")}<button type="button" class="hold" aria-pressed="false">Pause</button></div>
   ${clip("h-draw", "fuzzy-robots-10", "fuzzy-robots", "Robot arm drawing a hatched toolpath on paper")}
   <a class="h-forms" href="work/workshop-02/index.html" aria-label="Folded Beasts, folded forms printed as halftones">${FORMS.map((id, i) => ht("", id, i ? "" : " on")).join("")}</a>
   ${clip("h-punch", "fuzzy-robots-12", "fuzzy-robots", "Robot tool punching a field of marks")}
-  <div class="picks" role="group" aria-label="Featured projects">${LEAD.map(([p], i) => `<button type="button" aria-pressed="${!i}">${esc(by[p].title)}</button>`).join("")}</div>
+  <div class="picks" role="group" aria-label="Featured projects">${LEAD.map(([p], i) => `<button type="button" aria-pressed="${!i}">${mark("", p)}<span>${esc(by[p].title)}</span></button>`).join("")}</div>
   <h1>Robotics, code and experimental fabrication</h1>
   <p class="h-text">Evan Emery writes toolpaths, builds robot tools and interfaces, and tests what machines can do to form, light and material.</p>
 </section>
@@ -227,37 +228,37 @@ const home = `<section class="hero">
 <h3 class="sub">Robotics</h3>
 <div class="bento robo">
   <div class="proj">
-  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
+  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", cls:"r-a" })}
   ${pic("fuzzy-robots-11", "t-ink r-b", "Projected toolpaths shifting over the printed form")}
   ${pic("fuzzy-robots-03", "t-ink r-c", "Printed toolpath lines up close")}
   ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-field","t-ledger","t-white","t-pop","t-ink"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
   </div>
   <div class="proj">
-  ${tile("", by["asu-robot-lab"], "(max-width:700px) 100vw, 66vw", { img:"asu-robot-lab-20", cls:"r-d", text:"A lab at ASU’s Design School: one KUKA arm, two tools built from scratch, a drawing workflow, a new course and the room itself." })}
+  ${tile("", by["asu-robot-lab"], "(max-width:700px) 100vw, 66vw", { img:"asu-robot-lab-20", cls:"r-d" })}
   ${pic("asu-robot-lab-06", "t-ink r-e", "Spring-guided pen holder touching off on an orange post")}
   ${pic("asu-robot-lab-22", "t-white r-f", "Drawing toolpath up close")}
   ${[["01","Robot in the drawing cell"],["08","Pen held at an angle on the robot"],["24","Robot hotwire cutting a folded surface, simulated"],["29","Design of the lab enclosure"]].map(([n, a]) => pic(`asu-robot-lab-${n}`, "t-white r-q", a)).join("\n  ")}
   </div>
   <div class="proj">
-  ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { img:"fin0-04", cls:"r-d", text:"Two arms, one stretched surface: a platform for designing with the motion of form." })}
+  ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { img:"fin0-04", cls:"r-d" })}
   ${pic("fin0-06", "t-ink r-e", "Long exposure of robot motion in blue light")}
   ${pic("fin0-03", "t-ink r-f", "FIN.0 motion interface with several robots")}
   </div>
-  ${tile("", by["robox"], "(max-width:700px) 100vw, 50vw", { img:"robox-08", cls:"r-g", text:"A robotic saw for architectural containers, with a custom tool and cut control that operators run without programming." })}
+  ${tile("", by["robox"], "(max-width:700px) 100vw, 50vw", { img:"robox-08", cls:"r-g" })}
 </div></div>
 <div class="band dark"><h3 class="sub">Experiments</h3>
 <div class="bento exp">
-  ${[["workshop-02","x-big","A set of folded form studies."],["swarmal-morphology","x-tall"],["mute-form","x-tall"],["kaledoscope","x-wide"],["incongruous-figures",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["workshop-01",""],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["fabric-form","x-wide"],["manufactured-materiality-01","x-wide"],["manufactured-materiality-02","x-wide"]].map(([id,c,text]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text })).join("\n  ")}
+  ${[["workshop-02","x-big"],["swarmal-morphology","x-tall"],["mute-form","x-tall"],["kaledoscope","x-wide"],["incongruous-figures",""],["the-promiscuous-cube",""],["asteriskos-light-diffusion-panel",""],["workshop-01",""],["expressive-morphologies","x-wide"],["whole-dichotomy","x-wide"],["fabric-form","x-wide"],["manufactured-materiality-01","x-wide"],["manufactured-materiality-02","x-wide"]].map(([id,c]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c })).join("\n  ")}
 </div></div></section>
 
 <section class="band concrete" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>
 <div class="bento exp">
-  ${[["the-weave","x-big","Winning design for Portland on the Park: two colors of cable, woven in a steel box."],["wrights-office-roof","x-big","A half-scale printed roof for Taliesin West, made to test how it goes together."],["parametric-concrete-wall","x-wide"],["the-burrow",""],["parametric-steel-sink",""],["twisted-screen-wall",""],["folded-steel-breeze-blocks",""],["printed-concrete-landscape","x-wide"],["yeasayer-crystalline-stage","x-wide"],["moca-pavilion",""],["memorial-transit-shelter",""]].map(([id, c, text]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text })).join("\n  ")}
+  ${[["the-weave","x-big"],["wrights-office-roof","x-big"],["parametric-concrete-wall","x-wide"],["the-burrow",""],["parametric-steel-sink",""],["twisted-screen-wall",""],["folded-steel-breeze-blocks",""],["printed-concrete-landscape","x-wide"],["yeasayer-crystalline-stage","x-wide"],["moca-pavilion",""],["memorial-transit-shelter",""]].map(([id, c]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c })).join("\n  ")}
 </div></section>
 
 <section class="band" id="academic"><div class="band-head"><h2>Academic</h2><a href="work/index.html#academic">All academic</a></div>
 <div class="bento exp">
-  ${[["asu-robot-lab","x-big","The robotics lab at ASU’s Design School, and the new Robotic Drawing course.","asu-robot-lab-17"],["taliesin","x-wide"],["asu-421","x-wide"],["asu-rhino-spring-2022","x-wide"],["fin0",""],["swarmal-morphology",""]].map(([id, c, text, img]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, text, img })).join("\n  ")}
+  ${[["asu-robot-lab","x-big","asu-robot-lab-17"],["taliesin","x-wide"],["asu-421","x-wide"],["asu-rhino-spring-2022","x-wide"],["fin0",""],["swarmal-morphology",""]].map(([id, c, img]) => tile("", by[id], "(max-width:700px) 100vw, 50vw", { cls: c, img })).join("\n  ")}
 </div></section>
 
 <section class="band" id="index"><div class="band-head"><h2>Index</h2><a href="work/index.html">All ${projects.length} projects</a></div>
@@ -272,10 +273,11 @@ ${me("")}</section>
 writeFileSync("index.html", page("", "Evan Emery, robotics and experimental fabrication", "Robotic toolpaths, custom tools, interfaces and experimental fabrication by Evan Emery, Phoenix, Arizona.", home, "home"));
 
 /* ---- work index ---- */
+const TAB = { research:"robox", fabrication:"yeasayer-crystalline-stage", academic:"asu-421", media:"architectural-visualization" };   // the icon on each tab
 rmSync("work", { recursive: true, force: true }); mkdirSync("work");
 writeFileSync("work/index.html", page("../", "Work, Evan Emery", "Research and robotics, fabrication, and academic work by Evan Emery.", `<section class="index">
-  <div class="index-head"><h1>Work</h1></div>
-  <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button>${SECTIONS.map(([k,n]) => `<button type="button" data-f="${k}" aria-pressed="false">${n}</button>`).join("")}</div>
+  <h1 class="vh">Work</h1>
+  <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">${mark("../", "tetra")}All</button>${SECTIONS.map(([k,n]) => `<button type="button" data-f="${k}" aria-pressed="false">${mark("../", TAB[k])}${n}</button>`).join("")}</div>
   <section class="group all" data-cat="all"><h2>${projects.length} projects</h2>${shapes("../", projects)}</section>
   ${GROUPS.map(g => { const c = { robotics:2, product:5, media:4, visualization:3, studio:3, teaching:2 }[g.k] || 3, wide = (c - g.list.length % c) % c;   // the first few span two, so every row is full
     return `<section class="group g-${g.k}${{ experiments:" dark", fabrication:" concrete", built:" concrete", made:" concrete" }[g.k] || ""}" data-cat="${g.s}" style="--c:${c}"><h2>${g.n}</h2><div class="bento list">
@@ -305,12 +307,16 @@ projects.forEach((p, i) => {
   const vids = p.videos.map((v,n) => `<div class="video" data-src="${v.type === "vimeo" ? `https://player.vimeo.com/video/${v.id}?autoplay=1${v.h ? `&amp;h=${v.h}` : ""}` : `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1`}">${img(R, p.cover, "", "(max-width:700px) 100vw, 50vw")}<button type="button">Play video${p.videos.length > 1 ? ` ${n+1}` : ""}</button></div>`).join("");
   mkdirSync(`work/${p.id}`);
   const tall = dims[lead][1] > dims[lead][0];
+  const all = rows(rest), cut = all.length > 4 ? 3 : all.length;   // long sets pause for the words after three rows
+  const gallery = rs => rs.length ? `<div class="gallery">${rs.map(r => { const s = r.reduce((t,x) => t+x[1],0); return `<div class="row" data-n="${r.length}" style="--fill:${Math.min(1, s/2.2).toFixed(3)}">${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, p.alts?.[id] || `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}${p.captions?.[id] ? `<figcaption>${esc(p.captions[id])}</figcaption>` : ""}</figure>`).join("")}</div>`; }).join("\n  ")}</div>` : "";
   writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, trim(body.find(b => b.p)?.p || `${p.title}, ${p.in.map(k => SECTION[k].toLowerCase()).join(" and ")} work by Evan Emery.`), `<article class="project">
-  <div class="open t-${tint(p)}"><div class="name"><h1>${esc(p.title)}</h1>${mark(R, p.id)}</div><figure class="lead${tall ? " tall" : ""}">${img(R, lead, p.alts?.[lead] || p.title, "100vw", { eager: true })}</figure></div>
+  <figure class="lead${tall ? " tall" : ""}">${img(R, lead, p.alts?.[lead] || p.title, "100vw", { eager: true })}</figure>
+  <div class="name">${mark(R, p.id)}<h1>${esc(p.title)}</h1></div>
+  ${vids ? `<div class="videos">${vids}</div>` : ""}
+  ${gallery(all.slice(0, cut))}
   <div class="about"><dl>${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
   <div class="prose">${body.map(b => b.steps ? `<ol class="steps">${b.steps.map(([t, s]) => `<li><b>${esc(t)}</b><span>${esc(s)}</span></li>`).join("")}</ol>` : b.h ? `<h2>${esc(b.h)}</h2>` : `<p>${esc(b.p)}</p>`).join("")}${list}${(p.links || []).map(([t, u]) => `<p><a href="${u}">${esc(t)}</a></p>`).join("")}</div></div>
-  ${vids ? `<div class="videos">${vids}</div>` : ""}
-  <div class="gallery">${rows(rest).map(r => { const s = r.reduce((t,x) => t+x[1],0); return `<div class="row" data-n="${r.length}" style="--fill:${Math.min(1, s/2.2).toFixed(3)}">${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, p.alts?.[id] || `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}${p.captions?.[id] ? `<figcaption>${esc(p.captions[id])}</figcaption>` : ""}</figure>`).join("")}</div>`; }).join("\n  ")}</div>
+  ${gallery(all.slice(cut))}
   <nav class="next t-${tint(next)}" aria-label="More projects"><a href="${R}work/index.html#${p.in[0]}">All ${SECTION[p.in[0]].toLowerCase()}</a><a class="on" href="../${next.id}/index.html"><span>Next: ${esc(next.title)}</span>${mark(R, next.id)}</a></nav>
 </article>`, "", `work/${p.id}/`, p.id, p.title));
 });

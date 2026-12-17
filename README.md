@@ -2,7 +2,7 @@
 
 Static site. No dependencies at runtime.
 
-Design: follows the Evan Emery Design System (the live Claude artifact, not the older Drive copy). `css/tokens.css` and `css/bundle.css` are copies of its files; refresh them from there. Colour is set in `css/palettes.css`: A6 Milled aluminium (default), M1 Vermilion and tangerine, C2 Rodchenko kiosk, one loud pop in each. The audience is people hiring for robotics, in universities or industry, then designers and clients. Type sets (IBM Plex Sans default, Inter, Geist, Barlow, Space Mono, B612, Jost, Sofia Sans) are in the same file; production loads only the first in `TYPES`. The review bar at the bottom switches both and is left out of the production build; `?palette=m1&type=plex` on a link opens that mix. Fonts load from Google Fonts until one set is chosen. Pop is about one accent per screen, never a whole section. The home page opens on the work itself (`LEAD` and `FORMS` in `tools/build.mjs`). No caution stripes: use drafting marks such as the ruler edge.
+Design: follows the Evan Emery Design System (the live Claude artifact, not the older Drive copy). `css/tokens.css` and `css/bundle.css` are copies of its files; refresh them from there. Colour is set in `css/palettes.css`: A6 Milled aluminium (default), M1 Vermilion and tangerine, C2 Rodchenko kiosk, one loud pop in each. The audience is people hiring for robotics, in universities or industry, then designers and clients. Type sets (IBM Plex Sans default, Inter, Geist, Barlow, Space Mono, B612, Jost, Sofia Sans) are in the same file; production loads only the first in `TYPES`. The review bar at the bottom switches both and is left out of the production build; `?palette=m1&type=plex` on a link opens that mix. Fonts load from Google Fonts until one set is chosen. Pop is used as solid tiles with the picture printed over in black, page heads, and controls. The home page opens on the work itself (`LEAD` and `FORMS` in `tools/build.mjs`). No caution stripes: use drafting marks such as the ruler edge.
 
 - `python3 -m http.server 8941`, then http://127.0.0.1:8941/
 - `node tools/build.mjs` regenerates every page (`PROD=1` drops noindex)
@@ -12,6 +12,9 @@ Design: follows the Evan Emery Design System (the live Claude artifact, not the 
 
 Images are web snapshots, not originals.
 Left out: the apparel shop, and a stock landscape photo on the transit shelter page.
+
+## Screen prints
+`python3 tools/halftone.py` (needs Pillow and numpy) cuts halftone dot screens from chosen pictures into `assets/print/`. The page fills the dots with the palette pop colour over white.
 
 ## Adding work
 - New projects: `content/added.json`, `{ "projects": [...], "dims": {...} }`, same shape as `content/projects.json`.

@@ -31,10 +31,11 @@ for (const [c] of CATS) {
 }
 const by = Object.fromEntries(projects.map(p => [p.id, p]));
 /* One pop colour per palette. Tones are named in css/palettes.css: field, pop, ink, white.
-   Pop is about one accent per screen: two tiles on the home page, the current
-   name in the opening, the ruler edge, the footer address, controls and hover. */
-const TINT = { robotics:"field", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
-const TINTS = { "workshop-02":"white", "incongruous-figures":"pop", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"field", "fin0":"ink", "robox":"white", "beetle":"white", "workshop-01":"white" };
+   Pop is used as solid ink-printed tiles (black picture over the colour), page
+   heads, the ruler edge and controls; most tiles stay ink, white or grey. */
+/* Liked by Evan: this treatment, over orange dots on white in the grids. */
+const TINT = { robotics:"pop", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
+const TINTS = { "workshop-02":"white", "incongruous-figures":"pop", "mute-form":"pop", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"pop", "fin0":"ink", "robox":"white", "beetle":"white", "workshop-01":"white" };
 const tint = p => TINTS[p.id] || TINT[p.cat];
 /* Covers that print as ink on colour (light-ground or greyscale pictures). */
 const INKED = new Set("fuzzy-robots beetle workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
@@ -120,6 +121,8 @@ ${REVIEW}
 </html>
 `;
 }
+/* Screen prints: halftone masks from tools/halftone.py, pop colour over white. */
+const ht = (root, id, cls = "") => `<i class="ht${cls}" style="-webkit-mask-image:url(${root}assets/print/${id}.webp);mask-image:url(${root}assets/print/${id}.webp)"></i>`;
 const tile = (root, p, sizes, o = {}) => `<a class="tile t-${tint(p)}${(o.img ? o.ink : INKED.has(p.id)) ? " print" : ""}${o.cls ? " " + o.cls : ""}" href="${root}work/${p.id}/index.html" data-cat="${p.cat}">
   <span class="pic">${img(root, o.img || p.cover, "", sizes)}</span><span class="cap"><b>${esc(p.title)}</b>${o.text ? `<span>${esc(o.text)}</span>` : ""}</span></a>`;
 const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img("", id, alt, "(max-width:700px) 50vw, 25vw")}</span></div>`;
@@ -155,7 +158,7 @@ ${art("../")}`, "home"));
    filling in; beside them run two robot clips and the Workshop 02 forms. */
 const LEAD = [
   ["fin0","fin0-05","Live motion interface for two robots and one surface"],
-  ["fuzzy-robots","fuzzy-robots-00","Swarm-generated toolpaths, extruded onto a mandrel"],
+  ["fuzzy-robots","fuzzy-robots-02","Swarm-generated toolpaths, extruded onto a mandrel"],
   ["robox","robox-05","Custom robot saw: 5 hp motor, cuts 3 mm corrugated steel"],
   ["kaledoscope","kaledoscope-06","LEDs, mirrors and a camera, projection mapped"],
   ["yeasayer-crystalline-stage","yeasayer-crystalline-stage-05","Mirrored touring stage set with engineered living hinges"],
@@ -166,7 +169,7 @@ const clip = (cls, id, p, alt) => `<a class="${cls}" href="work/${p}/index.html"
 const home = `<section class="hero">
   <div class="stage">${LEAD.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${spec}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}<span class="spec">${spec}</span></a>`).join("")}<button type="button" class="hold" aria-pressed="false">Pause</button></div>
   ${clip("h-draw", "fuzzy-robots-10", "fuzzy-robots", "Robot arm drawing a hatched toolpath on paper")}
-  <a class="h-forms" href="work/workshop-02/index.html" aria-label="Workshop 02">${FORMS.map((id, i) => `<img src="assets/img/${id}-sm.webp" width="750" height="750" alt="${i ? "" : "Marbled folded forms from Workshop 02"}"${i ? "" : ' class="on"'}>`).join("")}</a>
+  <a class="h-forms" href="work/workshop-02/index.html" aria-label="Workshop 02, folded forms printed as halftones">${FORMS.map((id, i) => ht("", id, i ? "" : " on")).join("")}</a>
   ${clip("h-punch", "fuzzy-robots-12", "fuzzy-robots", "Robot tool punching a field of marks")}
   <div class="picks" role="group" aria-label="Featured projects">${LEAD.map(([p], i) => `<button type="button" aria-pressed="${!i}">${esc(by[p].title)}</button>`).join("")}</div>
   <h1>Robotics, code and experimental fabrication</h1>
@@ -175,10 +178,10 @@ const home = `<section class="hero">
 
 <section class="band" id="robotics"><div class="band-head"><h2>Robotics</h2><a href="work/index.html#robotics">All robotics and tools</a></div>
 <div class="bento robo">
-  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { img:"fuzzy-robots-02", ink:true, cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
+  ${tile("", by["fuzzy-robots"], "(max-width:700px) 100vw, 66vw", { cls:"r-a", text:"Image-driven toolpaths, swarmed onto a form and projected back over it, so print and projection slip out of register." })}
   ${pic("fuzzy-robots-11", "t-ink r-b", "Projected toolpaths shifting over the printed form")}
   ${pic("fuzzy-robots-03", "t-ink r-c", "Printed toolpath lines up close")}
-  ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-white","t-pop","t-white","t-field","t-ink"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
+  ${[4,5,6,7,8,9].map((n,i) => pic(`fuzzy-robots-0${n}`, `${["t-ink","t-white","t-field","t-ink","t-white","t-field"][i]} print r-s`, `Toolpath density study ${i+1}`)).join("\n  ")}
   ${tile("", by["fin0"], "(max-width:700px) 100vw, 66vw", { img:"fin0-04", cls:"r-d", text:"Two arms, one stretched surface: a platform for designing with the motion of form." })}
   ${pic("fin0-06", "t-ink r-e", "Long exposure of robot motion in blue light")}
   ${pic("fin0-03", "t-ink r-f", "FIN.0 motion interface with several robots")}

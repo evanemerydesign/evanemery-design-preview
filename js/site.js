@@ -28,7 +28,7 @@
   /* opening: the progress bar under the current name drives the change-over */
   const hero = document.querySelector(".hero");
   if (hero) {
-    const all = q => [...hero.querySelectorAll(q)], slides = all(".stage a"), picks = all(".picks button"), forms = all(".h-forms img"), clips = all("[data-clip]"), hold = hero.querySelector(".hold");
+    const all = q => [...hero.querySelectorAll(q)], slides = all(".stage a"), picks = all(".picks button"), forms = all(".h-forms i"), clips = all("[data-clip]"), hold = hero.querySelector(".hold");
     let at = 0, form = 0, seen = true, held = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const show = n => {
       if (n === at) return;
@@ -42,7 +42,7 @@
     slides[0].classList.add("still");
     picks.forEach((b, i) => { b.addEventListener("click", () => show(i)); b.addEventListener("animationend", () => show((i + 1) % slides.length)); });
     hold.addEventListener("click", () => { held = !held; sync(); });
-    setInterval(() => { if (held || !seen || document.hidden) return; forms[form].className = ""; form = (form + 1) % forms.length; forms[form].className = "on"; }, 900);
+    setInterval(() => { if (held || !seen || document.hidden) return; forms[form].classList.remove("on"); form = (form + 1) % forms.length; forms[form].classList.add("on"); }, 900);
     new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(hero); sync();
   }
   const loops = document.querySelectorAll("video[data-loop]");

@@ -319,7 +319,7 @@ const home = `<section class="hero">
   ${!on("workshop-02") ? side("h-forms") : `<a class="h-forms" href="work/workshop-02/index.html" aria-label="Folded Beasts, folded paper forms">${FORMS.map((id, i) => `<img src="assets/img/${id}-sm.webp" width="${dims[id][0]}" height="${dims[id][1]}" alt=""${i ? "" : ' class="on"'}>`).join("")}</a>`}
   ${clip("h-punch", "fuzzy-robots-12", "fuzzy-robots", "Robot tool punching a field of marks")}
   <div class="picks" style="--m:${Math.max(...leads.map(([p]) => ems(short(by[p])))).toFixed(2)}" data-n="${leads.length}" role="group" aria-label="Featured projects">${leads.map(([p], i) => `<button type="button" aria-pressed="${!i}">${fit("span", short(by[p]))}</button>`).join("")}</div>
-  ${fit("h1", WORDS.title)}
+  <div class="h-head">${fit("h1", WORDS.title)}<p class="h-tag">Post-digital, neo-analog workflows</p></div>
   <p class="h-text">${esc(WORDS.text)}</p>
 </section>
 <div class="strip" aria-hidden="true"></div>

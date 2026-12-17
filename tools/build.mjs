@@ -234,7 +234,7 @@ const pic = (id, cls, alt) => `<div class="tile ${cls}"><span class="pic">${img(
 Object.assign(dims, { "evan-emery-portrait":[1267,1900,false], "art-fracture-head":[1388,1800,false], "art-dazzle-dim":[1400,1795,false], "art-self-portrait":[1400,1772,false] });
 const { roles, teaching, shows, press, schools, tools } = RESUME;
 const me = root => `<div class="me">
-  <figure>${img(root, "evan-emery-portrait", "Evan Emery", "(max-width:700px) 100vw, 33vw")}</figure>
+  <figure>${img(root, "evan-emery-portrait", "Evan Emery", "(max-width:700px) 100vw, 33vw", { eager: true })}</figure>
   <div class="me-text" data-n="${ABOUT.text.length}"><p class="lead-line">${esc(ABOUT.lead)}</p>
   ${ABOUT.text.map(s => `<p>${on("fin0") ? esc(s).replace("FIN.0", `<a href="${root}work/fin0/index.html">FIN.0</a>`) : esc(s)}</p>`).join("\n  ")}</div>
 </div>`;

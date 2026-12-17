@@ -96,7 +96,7 @@
    "title": "Wright’s Office Roof, Taliesin West",
    "cat": "fabrication",
    "client": null,
-   "cover": "wrights-office-roof-01",
+   "cover": "wrights-office-roof-06",
    "body": [
     {
      "p": "Scanning, modeling and 3D printing to test how a new roof goes together over Frank Lloyd Wright’s office at Taliesin West."
@@ -118,13 +118,12 @@
     }
    ],
    "images": [
-    "wrights-office-roof-01",
+    "wrights-office-roof-06",
     "wrights-office-roof-00",
     "wrights-office-roof-02",
     "wrights-office-roof-03",
     "wrights-office-roof-04",
     "wrights-office-roof-05",
-    "wrights-office-roof-06",
     "wrights-office-roof-07",
     "wrights-office-roof-08",
     "wrights-office-roof-09",
@@ -1844,11 +1843,6 @@
    1339,
    0
   ],
-  "wrights-office-roof-01": [
-   1523,
-   1147,
-   0
-  ],
   "wrights-office-roof-02": [
    1800,
    1339,
@@ -1871,22 +1865,22 @@
   ],
   "wrights-office-roof-06": [
    1800,
-   1145,
+   1392,
    0
   ],
   "wrights-office-roof-07": [
-   1393,
-   886,
+   1800,
+   1145,
    0
   ],
   "wrights-office-roof-08": [
-   1393,
-   886,
+   1800,
+   1145,
    0
   ],
   "wrights-office-roof-09": [
-   697,
-   443,
+   1800,
+   1145,
    0
   ],
   "wrights-office-roof-10": [

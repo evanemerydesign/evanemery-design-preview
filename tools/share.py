@@ -3,11 +3,12 @@ usage: python3 tools/share.py <projects.json written by the build: {id: picture}
 import json, os, sys
 from PIL import Image
 W, H = 1200, 630
+WHOLE = {"wrights-office-roof"}   # wide pictures shown uncropped
 TOP = {"ceiling-dome": .12, "the-burrow": .4}            # photos that fill the card, and how far down to crop
 os.makedirs("assets/share", exist_ok=True)
 for id, pic in json.load(open(sys.argv[1])).items():
     im = Image.open(f"assets/img/{pic}.webp"); im.seek(0); im = im.convert("RGB"); w, h = im.size
-    if w / h >= 1.2 or id in TOP:                               # fills the card
+    if (w / h >= 1.2 and id not in WHOLE) or id in TOP:                               # fills the card
         z = max(W / w, H / h); im = im.resize((round(w * z), round(h * z)), Image.LANCZOS)
         x, y = (im.width - W) // 2, round((im.height - H) * TOP.get(id, .5)); out = im.crop((x, y, x + W, y + H))
     else:                                               # tall: shown whole, on its own edge colour

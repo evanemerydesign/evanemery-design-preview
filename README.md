@@ -1,36 +1,41 @@
-# evanemery.design (mockup)
+# evanemery.design
 
-Static site. No dependencies at runtime.
+Static portfolio site with no runtime dependencies. `tools/build.mjs` generates every page from the files in `content/`.
 
-Design: follows the Evan Emery Design System (the live Claude artifact, not the older Drive copy). `css/tokens.css` and `css/bundle.css` are copies of its files; refresh them from there. Colour is set in `css/palettes.css`: M1 Red-orange with putty and ledger green (default), A6 Milled aluminium, C2 Rodchenko kiosk, one loud pop in each. The audience is people hiring for robotics, in universities or industry, then designers and clients. Big titles have their own face (Space Mono default, `TITLES`). Text type sets (IBM Plex Sans default, Inter, Geist, Barlow, Space Mono, B612, Jost, Sofia Sans) are in the same file; production loads only the first in `TYPES`. The review bar at the bottom switches both and is left out of the production build; `?palette=a6&type=plex` on a link opens that mix. Fonts load from Google Fonts until one set is chosen. Pop is about one accent per screen, never a whole section. The home page opens on the work itself (`LEAD` and `FORMS` in `tools/build.mjs`). No caution stripes: use drafting marks such as the ruler edge.
+- **Live:** https://evanemery.design. Cloudflare Workers Builds runs `sh tools/deploy.sh` on every push to `main`. That builds with `PROD=1` into `dist/` and publishes in about 1 to 2 minutes.
+- **Preview:** https://evanemerydesign.github.io/evanemery-design-preview/. GitHub Pages serves this repo as it stands. It is hidden from search and shows a review bar along the bottom for trying options.
 
-- `python3 -m http.server 8941`, then http://127.0.0.1:8941/
-- `node tools/build.mjs` regenerates every page (`PROD=1` drops noindex)
-- `tools/build.mjs` holds the home page picks, order, colours, credits and facts
-- `content/projects.json` is the project data, made by `python3 tools/extract.py _snapshot/img`
-- `_snapshot/img` is the raw 1500px image snapshot (not in git), taken 2026-12-16
+## Run it locally
+```
+node tools/build.mjs            # rebuild every page (review build)
+python3 -m http.server 8971     # then open http://127.0.0.1:8971/
+python3 tools/check-widths.py   # with the server running: no page may be wider than the screen
+```
+To build what the live site gets, run `sh tools/deploy.sh`, which fills `dist/`.
 
-Images are web snapshots, not originals.
-Left out: the apparel shop, and a stock landscape photo on the transit shelter page.
+You need Node 20 or newer, and python3 with Pillow and numpy for the image tools. The width check uses Google Chrome.
 
-## Screen prints
-`python3 tools/halftone.py` (needs Pillow and numpy) cuts halftone dot screens from chosen pictures into `assets/print/`. The page fills the dots with the palette pop colour over white.
+## Where things are
+- `content/projects.json` holds the projects taken from the old site. `content/added.json` holds the newer ones, same shape: `{ "projects": [...], "dims": {...} }`.
+- `content/photos.json` and `content/pages.json` hold the edits made in Edit Site, laid over the two files above. Change them through Edit Site, not by hand.
+- `content/resume.json` holds the About page lists. The About opening text is `me()` in `tools/build.mjs`.
+- `content/short-names.json` gives each title shown on a sticky bar a name of two words or fewer.
+- `content/subtitles.json` holds the short phrase beside each title, 3 to 4 words.
+- `tools/build.mjs` sets the home page picks (`LEAD`), credits and facts (`FACTS`), the menu, and the review-bar lists. In each list, the first entry is what the live site uses.
+- `css/site.css` holds the layout. `css/palettes.css` holds the colours. `css/tokens.css` and `css/bundle.css` are copies from the design system.
+- `js/site.js` runs the sticky title springs, the colour-on-scroll photos, the picture hover, the landing slideshow and the menu.
+- `assets/img` holds the pictures: `.webp`, each with a `-sm` copy. `assets/video` holds looping clips named after the picture they replace. `assets/shape` holds one icon per project, drawn by `tools/icons.py`. `assets/share` holds the link-preview pictures, made by `tools/share.py`.
 
-## Editing the site
-Double-click `Edit Site.command` (or `node tools/editor.mjs`), on the Mac that holds this folder. Pictures, words, hiding projects, order, the home page and the About page are all there. Changes save on this computer; Publish commits and pushes them.
-- `content/photos.json`: picture lists, captions, main pictures, link preview choices
-- `content/pages.json`: hidden projects, rewritten words, group order, home page picks and words
-- `content/resume.json`: the About lists
-The build lays the first two over `projects.json` and `added.json`, so change those in the editor, not in the originals. Removed pictures go to `_removed/` on this computer. Needs node, python3 with Pillow, and Xcode command line tools for video.
+## Editing content
+Double-click `Edit Site.command`, or run `node tools/editor.mjs`, on the Mac that holds this folder. From there you can change pictures, words, hidden projects, order, the home page and the About page. Publish commits and pushes, which updates the live site.
 
-Link previews: "Main link preview" at the top under Home page sets the card for the whole site; each project follows its main picture unless one is chosen. The standard card is `tools/share-home.jpg`, drawn by `tools/share-home.html`.
+## Settings in tools/build.mjs
+- `EMAIL_LIVE`: set to true once the contact mailbox receives mail.
+- `ART_LIVE`: set to true once evanemery.art loads. Until then, Art links go to the art preview site.
 
-## Icons
-`python3 tools/icons.py` writes one solid icon per project to `assets/shape/<id>.svg`. The drawing rules are at the top of the file. A new project needs an icon there.
+## Review bar (preview only)
+The review bar lets you try options: Hover, Photos, Titles and Text. Your choice is saved in your browser. A link can also set one, for example `?hover=marks&type=plex`.
 
 ## Adding work
-- New projects: `content/added.json`, `{ "projects": [...], "dims": {...} }`, same shape as `content/projects.json`.
-- Looping clips: save `assets/video/<image-id>.mp4`; every tile using that image plays the clip instead.
-
-## About
-- `content/resume.json` holds the About page: roles, teaching, exhibitions, publications, education, tools. The opening text is `me()` in `tools/build.mjs`.
+1. Add the project to `content/added.json`, with its pictures in `assets/img`. Then add a short name, a phrase in `content/subtitles.json`, and an icon in `tools/icons.py`.
+2. Run `node tools/build.mjs` and `python3 tools/check-widths.py`. Check the page at phone width, then push.

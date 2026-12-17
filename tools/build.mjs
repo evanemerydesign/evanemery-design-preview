@@ -71,10 +71,19 @@ function img(root, id, alt, sizes, o = {}) {
 }
 /* Review bar: the first of each list is the default and is what production ships. */
 const PALETTES = [["a6","Milled aluminium","#b9c0c4","#f2602a"],["m1","Vermilion and tangerine","#e2d9c9","#f0532d"],["c2","Rodchenko kiosk","#d3c8b3","#d8301f"]];
-const TYPES = [["t1","B612"],["t2","Jost"],["t3","Sofia Sans"]];
-const FONTS = ["B612:wght@400;700","B612+Mono:wght@400;700",...(PROD ? [] : ["Jost:wght@400;500;600;700","DM+Mono:wght@400;500","Sofia+Sans:wght@400;500;600;700","Sofia+Sans+Extra+Condensed:wght@600;700;800","Sometype+Mono:wght@400;700"])].map(f => "family=" + f).join("&amp;");
+const TYPES = [
+  ["inter","Inter",["Inter:wght@400..700","JetBrains+Mono:wght@400;700"]],
+  ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@400;500;600;700","IBM+Plex+Mono:wght@400;700"]],
+  ["geist","Geist",["Geist:wght@400..700","Geist+Mono:wght@400;700"]],
+  ["barlow","Barlow",["Barlow:wght@400;500;600;700","Roboto+Mono:wght@400;700"]],
+  ["mono","Space Mono",["Space+Mono:wght@400;700"]],
+  ["b612","B612",["B612:wght@400;700","B612+Mono:wght@400;700"]],
+  ["jost","Jost",["Jost:wght@400..700","DM+Mono:wght@400;500"]],
+  ["sofia","Sofia Sans",["Sofia+Sans:wght@400..700","Sofia+Sans+Extra+Condensed:wght@600..800","Sometype+Mono:wght@400;700"]],
+];
+const FONTS = (PROD ? TYPES.slice(0, 1) : TYPES).flatMap(t => t[2]).map(f => "family=" + f).join("&amp;");
 const opt = (k, [id, n, a, c], i) => `<button type="button" data-k="${k}" data-v="${id}" aria-pressed="${i === 0}" aria-label="${id.toUpperCase()}, ${n}" title="${n}">${a ? `<i style="--a:${a};--b:${c}"></i>` : ""}${id.toUpperCase()}</button>`;
-const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div><div role="group" aria-label="Type"><span>Type</span>${TYPES.map((t, i) => opt("type", t, i)).join("")}</div></div>`;
+const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options"><div role="group" aria-label="Colour palette"><span>Colour</span>${PALETTES.map((p, i) => opt("palette", p, i)).join("")}</div><label><span>Type</span><select data-k="type">${TYPES.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label></div>`;
 function page(root, title, desc, body, cls = "") {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -84,7 +93,7 @@ function page(root, title, desc, body, cls = "") {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">${PROD ? "" : '\n<meta name="robots" content="noindex">'}
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
-${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^t[123]$/]]){let v=q.get(k);try{v=v||localStorage.getItem(k)}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||localStorage.getItem(k)}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&amp;display=swap">
 ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css">`).join("\n")}
 <link rel="stylesheet" href="${root}css/palettes.css?v=${V}">

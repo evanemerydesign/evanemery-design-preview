@@ -11,11 +11,23 @@
   --ee-paper:#efe7d8; --ee-paper-2:#e6dcc9; --ee-paper-3:#d9cdb8; --ee-mist:#c6b99f; --ee-white:#faf5ea; --ee-ink:#15161a; --ee-graphite-2:#5c5b59;
   --field:#d3c8b3; --on-field:#15161a; --pop:#d8301f; --on-pop:#ffffff; }
 
-/* Type sets. T1 is the default; the review bar sets data-type on <html>.
+/* Type sets. Inter is the default; the review bar sets data-type on <html>.
    --head-s heading scale, --body-s text scale, --track heading letter spacing */
-:root, :root[data-type="t1"] { /* B612: drawn for aircraft cockpit screens */
-  --font-display:"B612",Verdana,sans-serif; --font-grotesk:"B612",Verdana,sans-serif; --font-body:"B612",Verdana,sans-serif; --font-mono:"B612 Mono",Menlo,monospace; --head-s:.86; --body-s:.93; --track:-.035em; }
-:root[data-type="t2"] { /* Jost: 1920s geometric, the Futura line */
-  --font-display:"Jost",Futura,"Century Gothic",sans-serif; --font-grotesk:"Jost",Futura,sans-serif; --font-body:"Jost",Futura,sans-serif; --font-mono:"DM Mono",Menlo,monospace; --head-s:1; --body-s:1.04; --track:-.025em; }
-:root[data-type="t3"] { /* Sofia Sans: condensed poster heads, plain text */
-  --font-display:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif; --font-grotesk:"Sofia Sans",Arial,sans-serif; --font-body:"Sofia Sans",Arial,sans-serif; --font-mono:"Sometype Mono",Menlo,monospace; --head-s:1.32; --body-s:1.02; --track:-.01em; }
+:root, :root[data-type="inter"] { /* Inter: the standard interface face */
+  --font-display:"Inter",Arial,sans-serif; --font-grotesk:"Inter",Arial,sans-serif; --font-body:"Inter",Arial,sans-serif; --font-mono:"JetBrains Mono",Menlo,monospace; --head-s:.92; --body-s:.96; --track:-.045em; }
+:root[data-type="plex"] { /* IBM Plex: engineered, with its own mono */
+  --font-display:"IBM Plex Sans",Arial,sans-serif; --font-grotesk:"IBM Plex Sans",Arial,sans-serif; --font-body:"IBM Plex Sans",Arial,sans-serif; --font-mono:"IBM Plex Mono",Menlo,monospace; --head-s:.96; --body-s:.98; --track:-.03em; }
+:root[data-type="geist"] { /* Geist: Swiss and tight */
+  --font-display:"Geist",Arial,sans-serif; --font-grotesk:"Geist",Arial,sans-serif; --font-body:"Geist",Arial,sans-serif; --font-mono:"Geist Mono",Menlo,monospace; --head-s:.95; --body-s:.98; --track:-.04em; }
+:root[data-type="barlow"] { /* Barlow: road signs and number plates */
+  --font-display:"Barlow",Arial,sans-serif; --font-grotesk:"Barlow",Arial,sans-serif; --font-body:"Barlow",Arial,sans-serif; --font-mono:"Roboto Mono",Menlo,monospace; --head-s:1; --body-s:1.02; --track:-.02em; }
+:root[data-type="b612"] { /* B612: drawn for aircraft cockpit screens */
+  --font-display:"B612",Arial,sans-serif; --font-grotesk:"B612",Arial,sans-serif; --font-body:"B612",Arial,sans-serif; --font-mono:"B612 Mono",Menlo,monospace; --head-s:.86; --body-s:.93; --track:-.035em; }
+:root[data-type="jost"] { /* Jost: 1920s geometric, the Futura line */
+  --font-display:"Jost",Arial,sans-serif; --font-grotesk:"Jost",Arial,sans-serif; --font-body:"Jost",Arial,sans-serif; --font-mono:"DM Mono",Menlo,monospace; --head-s:1; --body-s:1.04; --track:-.025em; }
+:root[data-type="sofia"] { /* Sofia Sans: condensed poster heads, plain text */
+  --font-display:"Sofia Sans Extra Condensed",Arial,sans-serif; --font-grotesk:"Sofia Sans",Arial,sans-serif; --font-body:"Sofia Sans",Arial,sans-serif; --font-mono:"Sometype Mono",Menlo,monospace; --head-s:1.32; --body-s:1.02; --track:-.01em; }
+:root[data-type="mono"] { /* Space Mono throughout: the most code-like */
+  --font-display:"Space Mono",Menlo,monospace; --font-grotesk:"Space Mono",Menlo,monospace; --font-body:"Space Mono",Menlo,monospace; --font-mono:"Space Mono",Menlo,monospace; --head-s:.77; --body-s:.88; --track:-.035em; }
+:root[data-type="mono"] .top nav a { font-size:clamp(12px,3.5vw,15px); } :root[data-type="mono"] :is(.h-text,.prose,.me-text,.art-text) { font-size:16px; } :root[data-type="mono"] .picks button { font-size:13px; }
+@media (max-width:700px) { :root[data-type="mono"] .band-head a { white-space:normal; text-align:right; font-size:14px; } }

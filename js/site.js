@@ -1,11 +1,13 @@
 (() => {
-  const root = document.documentElement, opts = [...document.querySelectorAll(".review button")], first = { palette: "a6", type: "t1" };
-  const mark = () => opts.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (root.dataset[b.dataset.k] || first[b.dataset.k])));
-  opts.forEach(b => b.addEventListener("click", () => {
-    const { k, v } = b.dataset; root.dataset[k] = v; try { localStorage.setItem(k, v); } catch (e) {}
+  const root = document.documentElement, opts = [...document.querySelectorAll(".review button")], first = { palette: "a6", type: "inter" }, pick = document.querySelector(".review select");
+  const mark = () => { opts.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (root.dataset.palette || first.palette))); if (pick) pick.value = root.dataset.type || first.type; };
+  const set = (k, v) => {
+    root.dataset[k] = v; try { localStorage.setItem(k, v); } catch (e) {}
     const q = new URLSearchParams(location.search); if (q.has(k)) { q.delete(k); history.replaceState(null, "", location.pathname + (q.size ? "?" + q : "") + location.hash); }
     mark();
-  }));
+  };
+  opts.forEach(b => b.addEventListener("click", () => set("palette", b.dataset.v)));
+  pick?.addEventListener("change", () => set("type", pick.value));
   mark();
   const filters = [...document.querySelectorAll(".filters button")];
   if (filters.length) {

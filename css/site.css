@@ -93,13 +93,13 @@ footer p { padding:var(--pad); min-height:110px; display:flex; align-items:end; 
 
 /* review bar: switches palette and type; left out of the production build */
 .review { position:sticky; bottom:0; z-index:6; display:flex; justify-content:flex-end; background:var(--white); color:var(--ink); border-top:var(--rule); font:14px/1 Arial,Helvetica,sans-serif; }
-.review div { display:flex; align-items:center; border-left:var(--rule); } .review div>span { padding:0 12px; } .review button { min-width:52px; min-height:44px; display:flex; align-items:center; justify-content:center; gap:7px; padding:0 11px; border-left:var(--rule); } .review button:hover { background:var(--ee-paper-3); }
+.review div,.review label { display:flex; align-items:center; border-left:var(--rule); } .review div>span,.review label>span { padding:0 12px; } .review select { font:inherit; color:inherit; background:var(--white); min-height:44px; padding:0 10px; border:0; border-left:var(--rule); border-right:10px solid transparent; border-radius:0; } .review button { min-width:52px; min-height:44px; display:flex; align-items:center; justify-content:center; gap:7px; padding:0 11px; border-left:var(--rule); } .review button:hover { background:var(--ee-paper-3); }
 .review i { display:flex; width:24px; height:16px; border:1.5px solid currentColor; } .review i::before,.review i::after { content:""; flex:1; background:var(--a); } .review i::after { background:var(--b); } .review [aria-pressed=true] { background:var(--ink); color:var(--white); }
 
 body:has(.review) .hero { height:calc(100svh - 99px); }
 
 @media (max-width:700px) {
-  .review { display:grid; grid-template-columns:1fr 1fr; } .review div>span { display:none; } .review div { border:0; } .review div+div { border-left:var(--rule); } .review button { flex:1; min-width:44px; padding:0 4px; border-left:0; } .review i { display:none; } .review button+button { border-left:var(--rule); }
+  .review { display:grid; grid-template-columns:1fr 1fr; } .review div>span,.review label>span { display:none; } .review div { border:0; } .review select { flex:1; min-width:0; font-size:16px; border-left:0; } .review button { flex:1; min-width:44px; padding:0 4px; border-left:0; } .review i { display:none; } .review button+button { border-left:var(--rule); }
   /* name row scrolls away, menu row stays */
   html { scroll-padding-top:46px; } .top { display:block; top:-46px; } .top .brand { min-height:46px; border-bottom:var(--rule); }
   .top nav { display:grid; grid-template-columns:repeat(5,auto); } .top nav a { min-height:44px; padding:0 4px; justify-content:center; font-size:clamp(13px,3.9vw,15px); } .top nav a:first-child { border-left:0; }

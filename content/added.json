@@ -1094,109 +1094,301 @@
    "title": "Pika for Rhino",
    "cat": "robotics",
    "client": null,
-   "cover": "pika-00",
+   "cover": "pika-cover",
    "body": [
     {
-     "p": "Pika is a steel fabrication plugin I made for Rhino. It brings in standard steel shapes, finds and numbers matching parts, packs them onto stock lengths, and produces the cut list, shop drawings and steel order, all from one panel."
+     "p": "Pika is a plugin I design and build for Rhino 8. One docked panel takes a fabrication model from shapes and parts to marks, cut lists, nests and print-ready shop sheets. On the wood side it takes cabinets and joinery to nested CNC sheets."
     },
     {
-     "h": "Two hours to two minutes"
+     "h": "Why I built it"
     },
     {
-     "p": "On a recorded run of 65 parts, Pika made the cut list and drawings in about two minutes. By hand, the same work takes one to two hours."
+     "p": "I run fabrication for a design-build firm, and I started Pika to remove the hours between a finished model and a shop that can cut from it. The model is the single source: a part’s size, material and mark live on the geometry itself, so the cut list, nest, bill of materials and drawings all read the same thing and never drift."
     },
     {
-     "h": "What it does"
-    },
-    {
-     "steps": [
-      [
-       "Import",
-       "Standard steel shapes, placed on their own layers and colored by thickness"
-      ],
-      [
-       "Number",
-       "Identical parts are matched and marked, with miters and holes detected"
-      ],
-      [
-       "Nest",
-       "Parts are packed onto stock lengths, with saw kerf and end crops counted"
-      ],
-      [
-       "Drill",
-       "Bolt holes are laid out on a picked face and cut through the part"
-      ],
-      [
-       "Output",
-       "Cut list, dimensioned sheets, and an order ready to send"
-      ]
-     ]
-    },
-    {
-     "h": "In use"
-    },
-    {
-     "p": "Pika is in a closed alpha: it runs in a working shop and with a small group of testers, who get each build as it is released."
+     "p": "Pika is in active development and in daily use in my shop."
     }
    ],
    "images": [
-    "pika-00",
-    "pika-02",
-    "pika-01",
-    "pika-03",
-    "pika-04",
-    "pika-05",
-    "pika-07"
+    "pika-hero"
    ],
    "videos": [],
-   "captions": {
-    "pika-01": "Parts drawn flat, with holes and miters",
-    "pika-02": "Parts packed onto stock lengths",
-    "pika-03": "Steel catalog",
-    "pika-04": "Bolt holes on a picked face",
-    "pika-05": "Order list",
-    "pika-07": "Cut list placed in the model"
-   },
+   "captions": {},
    "alts": {
-    "pika-00": "Pika running inside Rhino: it lays out a cut list and packs the parts onto stock lengths",
-    "pika-01": "Steel parts drawn flat beside the cut list",
-    "pika-02": "Colored bars showing parts packed onto steel stock, with offcuts",
-    "pika-03": "Pika panel listing steel tube sizes",
-    "pika-04": "Pika panel for laying out bolt holes",
-    "pika-05": "Pika panel showing a steel order by size",
-    "pika-07": "Pika cut list table and part drawings in Rhino"
+    "pika-hero": "The Pika panel in Rhino: Cut List, Weld Symbol and Cabinets screens side by side",
+    "pika-cover": "Three Pika panels side by side: steel nesting, weld symbols and cabinets"
    },
    "facts": [
     [
      "Role",
-     "Product design and development"
+     "Designer and developer, end to end"
     ],
     [
-     "Studio",
-     "The Guild, 180 Degrees Design + Build"
+     "Year",
+     "2025–2026"
     ],
     [
-     "Written in",
-     "C#, RhinoCommon, Eto, SQLite"
+     "Release",
+     "v0.8.2, December 2026"
     ],
     [
-     "Runs on",
-     "Rhino 8 and 9 for Windows"
-    ],
-    [
-     "Status",
-     "Closed alpha, version 0.8.2, December 2026"
+     "Tools",
+     "C#, RhinoCommon, Eto.Forms, SQLite"
     ]
    ],
    "links": [
     [
-     "Pika website and documentation",
-     "https://evanemerydesign.github.io/Pika/"
+     "Documentation",
+     "https://evanemerydesign.github.io/Pika"
     ],
     [
-     "Releases on GitHub",
+     "Feature demos",
+     "https://evanemerydesign.github.io/Pika/promo/features.html"
+    ],
+    [
+     "Pika on GitHub",
      "https://github.com/evanemerydesign/Pika-dist"
     ]
+   ],
+   "line": "Steel and wood fabrication, native to Rhino 8",
+   "share": "pika-hero",
+   "phone": "pika-cover",
+   "sections": [
+    {
+     "h": "Two workspaces",
+     "p": [
+      "Steel covers structural shapes, plate, hardware and welds. Wood covers sheet goods, cabinets, joinery and CNC output. They share one interface and one part registry, and their tools stay separate."
+     ],
+     "shots": [
+      [
+       [
+        "steel-01-hub",
+        "Steel: home"
+       ],
+       [
+        "steel-11-part-manager",
+        "Steel: part registry"
+       ],
+       [
+        "wood-01-hub",
+        "Wood: home"
+       ],
+       [
+        "wood-10-part-manager",
+        "Wood: parts by assembly"
+       ]
+      ]
+     ]
+    },
+    {
+     "tag": "New in 0.8",
+     "h": "From model to shop sheets",
+     "p": [
+      "The Cut List works in three staged steps (Generate, Layout, Nest) and ends on print-scaled layout pages. The December release made the sheets shop-ready."
+     ],
+     "list": [
+      [
+       "Long parts",
+       "Break the stick and dimension its true length, or run it full length."
+      ],
+      [
+       "Miters",
+       "Each mitered end carries its saw angle off square, with an enlarged miter detail."
+      ],
+      [
+       "Rolled parts",
+       "Each gets its own dimensioned sheet (radius, chord, rise, arc length) and an order length that includes bender grip."
+      ],
+      [
+       "Plates",
+       "Cut by hand, laser or both. Hand-cut plates get their own pages with length and width dimensions."
+      ],
+      [
+       "Reruns",
+       "A rerun replaces only the sheets Pika made, never yours."
+      ]
+     ],
+     "shots": [
+      [
+       [
+        "steel-02-cut-list-layout",
+        "Cut List, Layout step"
+       ],
+       [
+        "steel-05-sheet-layout-review",
+        "Sheet layout review before placing"
+       ]
+      ],
+      [
+       [
+        "00",
+        "In Rhino: running the cut list through to the nest"
+       ],
+       [
+        "01",
+        "In Rhino: parts drawn flat, with holes and miters"
+       ]
+      ]
+     ]
+    },
+    {
+     "tag": "New in 0.8",
+     "h": "Weld symbols and layer legends",
+     "list": [
+      [
+       "AWS weld symbols",
+       "Placed the way Rhino’s own Leader works: click the joint, click where the symbol sits, Enter."
+      ],
+      [
+       "Presets",
+       "3/16 fillet and 3/16 bevel, plus the shop’s own. Every symbol carries a tail."
+      ],
+      [
+       "Layer legend",
+       "Lands at a remembered spot on the page, so it sits in the same place on every sheet."
+      ]
+     ],
+     "shots": [
+      [
+       [
+        "steel-06-weld-symbol",
+        "AWS weld symbol builder"
+       ],
+       [
+        "steel-07-layer-legend",
+        "Layer legend, placed on the page"
+       ]
+      ]
+     ]
+    },
+    {
+     "tag": "Steel",
+     "h": "1D nesting",
+     "p": [
+      "Linear stock is nested first-fit-decreasing against 20′, 24′ or 40′ sticks, allowing for kerf and miter crop. Yield, waste and reusable offcuts read out live. Over-length parts are named, never silently dropped, and the bill of materials and steel order come straight from the nest."
+     ],
+     "shots": [
+      [
+       [
+        "steel-12-1d-nesting",
+        "Yield and sticks"
+       ],
+       [
+        "steel-13-1d-nest-review",
+        "Nest review with bill of materials"
+       ]
+      ]
+     ]
+    },
+    {
+     "tag": "Steel",
+     "h": "Shapes, holes and base plates",
+     "list": [
+      [
+       "Metal Import",
+       "The full AISC catalog, standard perforated patterns, all-thread, and frames drawn from a polyline."
+      ],
+      [
+       "Hardware",
+       "Hole rows set by edge inset, cleanup of existing holes, and plate-washer lookup."
+      ],
+      [
+       "Base plates",
+       "Generated with the full anchor set: J-bolt, plate washer and heavy hex nut."
+      ]
+     ],
+     "shots": [
+      [
+       [
+        "steel-10-metal-import",
+        "Metal Import: AISC catalog"
+       ],
+       [
+        "steel-08-hardware-holes",
+        "Hardware: hole layout on a face"
+       ],
+       [
+        "steel-09-base-plate",
+        "Base plate generator"
+       ]
+      ]
+     ]
+    },
+    {
+     "tag": "Wood",
+     "h": "Cabinets",
+     "p": [
+      "Frameless boxes are configured one step at a time: type, box, shelves, drawers, fronts and base. Blum undermount slides and hinges come from a real, priced catalog. Butted boxes form runs on a shared ladder base, a box that has fallen out of date is flagged, and cut parts and cost update as you edit."
+     ],
+     "shots": [
+      [
+       [
+        "wood-03-cabinet-editor",
+        "Cabinet editor, drawers step"
+       ],
+       [
+        "wood-02-cabinets",
+        "Quick build and assemblies"
+       ]
+      ]
+     ]
+    },
+    {
+     "tag": "Wood",
+     "h": "Nested sheets, CAM by operation",
+     "p": [
+      "Panels nest onto 4×8 stock with grain lock, kerf and spoilboard-safe edge gaps. CAM curves land on one layer per operation and depth (Outline THRU, Pocket 1-4, Hole D5mm x 12mm, Flip side), so the per-sheet DXF is ready for a CAM programmer to pick by layer."
+     ],
+     "shots": [
+      [
+       [
+        "wood-08-cut-list-cnc",
+        "Flat parts for CNC"
+       ],
+       [
+        "wood-09-sheet-nest-review",
+        "Sheet nest review with CAM options"
+       ]
+      ]
+     ]
+    },
+    {
+     "tag": "Wood",
+     "h": "For the studio, too",
+     "p": [
+      "Some of it comes from my own studio practice."
+     ],
+     "list": [
+      [
+       "Frame Builder",
+       "A rabbet system with glass and mat, foam core or ACM mounts, strainer backs, and cost per frame."
+      ],
+      [
+       "Fitment Test",
+       "Prints one coupon per joint that sweeps the key tolerance, so the fit is dialed in before the real cut."
+      ],
+      [
+       "Joinery",
+       "Tab and slot, waffles from a solid, and concrete formwork."
+      ]
+     ],
+     "shots": [
+      [
+       [
+        "wood-05-frame-builder",
+        "Frame Builder"
+       ],
+       [
+        "wood-06-fitment-test",
+        "Fitment Test coupons"
+       ],
+       [
+        "wood-07-joinery",
+        "Joinery: tab and slot"
+       ]
+      ]
+     ]
+    }
    ]
   }
  ],
@@ -2181,34 +2373,119 @@
    883,
    0
   ],
-  "pika-02": [
-   1394,
-   883,
-   0
-  ],
-  "pika-03": [
-   450,
-   900,
-   0
-  ],
-  "pika-04": [
-   450,
-   760,
-   0
-  ],
-  "pika-05": [
-   450,
-   620,
-   0
-  ],
-  "pika-07": [
-   1394,
-   883,
-   0
-  ],
   "asu-robot-lab-31": [
    1800,
    671,
+   0
+  ],
+  "pika-hero": [
+   1800,
+   1013,
+   0
+  ],
+  "pika-steel-01-hub": [
+   900,
+   1800,
+   0
+  ],
+  "pika-wood-01-hub": [
+   900,
+   1800,
+   0
+  ],
+  "pika-steel-11-part-manager": [
+   900,
+   1800,
+   0
+  ],
+  "pika-wood-10-part-manager": [
+   900,
+   1800,
+   0
+  ],
+  "pika-steel-02-cut-list-layout": [
+   900,
+   1800,
+   0
+  ],
+  "pika-steel-05-sheet-layout-review": [
+   1800,
+   1200,
+   0
+  ],
+  "pika-steel-06-weld-symbol": [
+   900,
+   1300,
+   0
+  ],
+  "pika-steel-07-layer-legend": [
+   900,
+   1300,
+   0
+  ],
+  "pika-steel-12-1d-nesting": [
+   900,
+   1800,
+   0
+  ],
+  "pika-steel-13-1d-nest-review": [
+   1800,
+   1129,
+   0
+  ],
+  "pika-steel-10-metal-import": [
+   900,
+   1800,
+   0
+  ],
+  "pika-steel-08-hardware-holes": [
+   900,
+   1800,
+   0
+  ],
+  "pika-steel-09-base-plate": [
+   900,
+   1800,
+   0
+  ],
+  "pika-wood-02-cabinets": [
+   900,
+   1800,
+   0
+  ],
+  "pika-wood-03-cabinet-editor": [
+   1800,
+   1157,
+   0
+  ],
+  "pika-wood-08-cut-list-cnc": [
+   900,
+   1800,
+   0
+  ],
+  "pika-wood-09-sheet-nest-review": [
+   1800,
+   1200,
+   0
+  ],
+  "pika-wood-05-frame-builder": [
+   900,
+   1800,
+   0
+  ],
+  "pika-wood-06-fitment-test": [
+   900,
+   1800,
+   0
+  ],
+  "pika-wood-07-joinery": [
+   900,
+   1800,
+   0
+  ],
+  "pika-cover": [
+   1800,
+   1350,
    0
   ]
  }

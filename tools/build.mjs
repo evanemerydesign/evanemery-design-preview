@@ -10,6 +10,7 @@ const { projects: base, dims } = JSON.parse(readFileSync("content/projects.json"
 const added = existsSync("content/added.json") ? JSON.parse(readFileSync("content/added.json", "utf8")) : { projects: [], dims: {} };
 Object.assign(dims, added.dims);
 const PROD = process.env.PROD === "1", V = Date.now().toString(36);
+const SOCIAL = [["Instagram","https://www.instagram.com/evanemerydesign/"],["LinkedIn","https://www.linkedin.com/in/evan-emery-2021/"],["GitHub","https://github.com/evanemerydesign"]];
 const EMAIL = "hello@evanemery.design", EMAIL_LIVE = false;   // set true once the mailbox exists
 
 /* evanemery.art is not connected yet: review builds link to the artwork preview. */
@@ -202,6 +203,7 @@ ${body}
 <div class="strip" aria-hidden="true"></div>
 <footer id="contact">
   <p class="foot-mail">${EMAIL_LIVE ? `<a href="mailto:${EMAIL}">${EMAIL}</a>` : EMAIL}</p>
+  <p class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" rel="me">${n}</a>`).join("")}</p>
   <p>Phoenix, Arizona</p><p><a href="${ART_URL}">Artwork: evanemery.art</a></p>
 </footer>
 ${REVIEW}
@@ -289,8 +291,8 @@ const ROBO = {
   </div>`,
   "pika": () => `  <div class="proj">
   ${tile("", by["pika"], "(max-width:700px) 100vw, 66vw", { cls:"r-d" })}
-  ${pic("pika-04", "t-ink r-e", "Pika panel for laying out bolt holes")}
-  ${pic("pika-01", "t-white r-f", "Steel parts drawn flat beside the cut list")}
+  ${pic("pika-01", "t-white r-e", "Steel parts drawn flat beside the cut list")}
+  ${pic("pika-wood-03-cabinet-editor", "t-ink r-f", "Pika cabinet editor with front and side previews")}
   </div>`,
 };
 /* any other project in that section: its main picture and the next two */
@@ -388,6 +390,10 @@ function prose(body, links) {
   const size = bs => JSON.stringify(bs).length, all = size(body), cls = all < 520 ? " one" : all < 1000 ? " few" : "";
   return parts.length ? `<div class="prose${cls}">${parts.map((bs, i) => `<section${size(bs) < 900 && !bs.some(b => b.ul?.length > 5) ? ' class="keep"' : ""}>${bs.map(block).join("")}${i === parts.length - 1 ? links.map(([t, u]) => `<p><a href="${esc(u)}">${esc(t)}</a></p>`).join("") : ""}</section>`).join("")}</div>` : "";
 }
+/* optional picture-led sections (content/added.json "sections"): words beside or above large screens; on a phone the screens swipe */
+const features = (R, p) => (p.sections || []).map(s => { const tall = s.shots.every(r => r.every(([i]) => ratio(`${p.id}-${i}`) < 1));
+  return `<section class="feat${tall ? " side" : ""}"><div class="feat-text"><header>${s.tag ? `<small>${esc(s.tag)}</small>` : ""}<h2>${esc(s.h)}</h2></header><div>${(s.p || []).map(t => `<p>${esc(t)}</p>`).join("")}${s.list ? `<dl>${s.list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}</div></div>
+  <div class="feat-shots">${s.shots.map(r => `<div class="shots" tabindex="0" role="group" aria-label="${esc(s.h)}, screens" style="--sum:${r.reduce((t, [i]) => t + ratio(`${p.id}-${i}`), 0).toFixed(3)};--n:${r.length}">${r.map(([i, c]) => `<figure style="--ar:${ratio(`${p.id}-${i}`).toFixed(4)}">${img(R, `${p.id}-${i}`, c, "(max-width:700px) 90vw, 50vw")}<figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`).join("")}</div></section>`; }).join("\n  ");
 projects.forEach((p, i) => {
   const R = "../../", next = projects[(i+1) % projects.length];
   const facts = [...(short(p) === p.title ? [] : [["Full name", p.title]]), ["Field", p.in.map(k => SECTION[k]).join(", ")], ...p.rows], body = p.text;
@@ -400,12 +406,13 @@ projects.forEach((p, i) => {
   const all = rows(rest), cut = all.length > 4 ? 3 : all.length;   // long sets pause for the words after three rows
   const gallery = rs => rs.length ? `<div class="gallery">${rs.map(r => { const fill = tallest(r)*sum(r)/SCREEN; return `<div class="row${fill < .95 ? " part" : ""}" data-n="${r.length}"${fill < .95 ? ` style="--part:${(fill*100).toFixed(1)}%"` : ""}>${r.map(([id,a]) => `<figure style="--ar:${a.toFixed(4)}">${img(R, id, p.alts?.[id] || p.captions?.[id] || `${p.title}, image ${p.images.indexOf(id)+1}`, "(max-width:700px) 100vw, 50vw")}${p.captions?.[id] ? `<figcaption>${esc(p.captions[id])}</figcaption>` : ""}</figure>`).join("")}</div>`; }).join("\n  ")}</div>` : "";
   writeFileSync(`work/${p.id}/index.html`, page(R, `${p.title}, Evan Emery`, trim(body.find(b => b.p)?.p || `${p.title}, ${p.in.map(k => SECTION[k].toLowerCase()).join(" and ")} work by Evan Emery.`), `<article class="project">
-  <figure class="lead${tall ? " tall" : dims[lead][0] < 1300 ? " small" : ""}" style="--w:${Math.round(dims[lead][0]*1.1)}px">${img(R, lead, p.alts?.[lead] || p.captions?.[lead] || p.title, "100vw", { eager: true })}</figure>
+  <figure class="lead${tall ? " tall" : dims[lead][0] < 1300 ? " small" : ""}" style="--w:${Math.round(dims[lead][0]*1.1)}px">${img(R, lead, p.alts?.[lead] || p.captions?.[lead] || p.title, "100vw", { eager: true }).replace(/^<img[^]*$/, t => p.phone && lead === "pika-hero" ? `<picture><source media="(max-width:700px)" srcset="${R}assets/img/${p.phone}.webp" width="${dims[p.phone][0]}" height="${dims[p.phone][1]}">${t}</picture>` : t)}</figure>
   <div class="name"${p.line ? ` style="--side:${p.line.length + 3}ch"` : ""}>${fit("h1", short(p))}${mark(R, p.id)}${p.line ? `<p>${esc(p.line)}</p>` : ""}</div>
   ${vids ? `<div class="videos">${vids}</div>` : ""}
   ${gallery(all.slice(0, cut))}
   <div class="about"><dl>${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
   ${prose(body, p.links || [])}</div>
+  ${features(R, p)}
   ${gallery(all.slice(cut))}
   <nav class="next t-${tint(next)}" aria-label="More projects"><a href="${R}work/index.html#${p.in[0]}">All ${SECTION[p.in[0]].toLowerCase()}</a><a class="on" href="../${next.id}/index.html"><small>Next</small>${fit("span", short(next))}${mark(R, next.id)}</a></nav>
 </article>`, "", `work/${p.id}/`, p.id, p.title));

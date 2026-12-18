@@ -14,7 +14,7 @@ const SOCIAL = [["Instagram","https://www.instagram.com/evanemerydesign/"],["Lin
 const EMAIL = "hello@evanemery.design", EMAIL_LIVE = false;   // set true once the mailbox exists
 
 /* evanemery.art is not connected yet: review builds link to the artwork preview. */
-const ART_LIVE = false;   // set true once evanemery.art opens; until then links go to the working copy
+const ART_LIVE = true;    // evanemery.art is live
 const ART_URL = ART_LIVE ? "https://evanemery.art" : "https://evanemerydesign.github.io/evanemery-preview/";
 
 /* Order is priority: robotics and experiments lead, product closes. */

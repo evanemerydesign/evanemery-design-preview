@@ -99,16 +99,16 @@
    "cover": "wrights-office-roof-07",
    "body": [
     {
-     "p": "Scanning, modeling and 3D printing to test how a new roof goes together over Frank Lloyd Wright’s office at Taliesin West."
+     "p": "Scanning, modeling and 3D printing to test a roof assembly at Taliesin West."
     },
     {
-     "p": "We scanned the office to bring the existing conditions into the digital model, then modeled the beams, gutters and aluminum panel frames in Rhino."
+     "p": "We scanned the existing building into the digital model, then modeled the roof parts in Rhino."
     },
     {
      "h": "Printed at half scale"
     },
     {
-     "p": "The assembly is printed in PLA at 1:2, with the main beams spliced on hidden tabs. Printing let us change the design quickly and test the assembly by hand. We built three mockups, and the second has a working pulley system for the operable panels. Corner sections of the frame were printed at full scale for fabric trials."
+     "p": "The assembly is printed in PLA at 1:2, with the main beams spliced on hidden tabs. Printing let us change the design quickly and test the assembly by hand. We built three mockups, and printed corner sections at full scale for material trials."
     },
     {
      "h": "Display stand"
@@ -137,10 +137,6 @@
     [
      "Place",
      "Taliesin West, Arizona"
-    ],
-    [
-     "Phase",
-     "Phase 1, 2026"
     ],
     [
      "Scale",

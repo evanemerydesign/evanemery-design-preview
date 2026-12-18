@@ -28,7 +28,7 @@
     const apply = () => {
       const was = { robotics:"research", experiments:"research", product:"fabrication", teaching:"academic", visualization:"media" }, g = location.hash.slice(1), h = was[g] || g, f = groups.some(c => c.dataset.cat === h) ? h : "all";
       tabs.forEach(a => a.dataset.f === f ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-      groups.forEach(c => { c.hidden = c.dataset.cat !== f; });
+      groups.forEach(c => { c.hidden = c.dataset.cat !== f; c.classList.remove("opener"); }); groups.find(c => !c.hidden)?.classList.add("opener");
     };
     addEventListener("hashchange", () => { apply(); scrollTo(0, 0); }); apply();
   }

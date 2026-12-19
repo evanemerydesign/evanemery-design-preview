@@ -340,11 +340,11 @@ const home = `<section class="hero">
 <div class="strip" aria-hidden="true"></div>
 
 <section id="research"><div class="band"><div class="band-head sec" style="--n:12.5"><h2>Research</h2><a href="work/index.html#research">All research</a></div>
-<h3 class="sub" style="--n:25.5">Robotics and software</h3>
+<h3 class="sub" style="--n:21">Robotics and software</h3>
 <div class="bento robo">
 ${HOMES.robotics.filter(on).map(id => frame((ROBO[id] || roboAny)(id))).join("\n")}
 </div></div>
-<div class="band dark"><h3 class="sub" style="--n:15.5">Experiments</h3>
+<div class="band dark"><h3 class="sub" style="--n:11">Experiments</h3>
 <div class="bento exp">
   ${homeGrid("experiments")}
 </div></div></section>

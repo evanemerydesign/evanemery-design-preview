@@ -279,7 +279,7 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 .band-head.sec { margin:0 0 clamp(14px,1.6vw,22px); padding:14px var(--pad) calc(28px + 14px); display:flex; justify-content:space-between; align-items:baseline; gap:12px; container-type:inline-size; color:var(--white);
   background:linear-gradient(var(--ink),var(--ink)) 0 0/100% calc(100% - 28px) no-repeat,linear-gradient(#ff6f2c 25%,#ff9461 25% 50%,#ffb995 50% 75%,#ffdcc9 75%) 0 100%/100% 28px no-repeat; }
 .band-head.sec h2 { font:300 min(32px,(100cqi - 170px)/(var(--n)*.61))/1.1 "IBM Plex Mono",ui-monospace,monospace; text-transform:uppercase; letter-spacing:.01em; color:var(--white); white-space:nowrap; padding:0; }
-.band-head.sec h2::before,.home .sub::before { content:"///"; margin-right:.6em; }
+.band-head.sec h2::before { content:"///"; margin-right:.6em; }
 .band-head.sec a { font:300 13px/1 "IBM Plex Mono",ui-monospace,monospace; text-transform:uppercase; color:var(--white); white-space:nowrap; padding:6px 0; flex:none; } .band-head.sec a::after { content:" \2192"; }
 
 .home .sub { font:300 min(26px,(100vw - 2*var(--pad))/(var(--n,20)*.61))/1.1 "IBM Plex Mono",ui-monospace,monospace; text-transform:uppercase; letter-spacing:.01em; }

@@ -256,5 +256,10 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 :root[data-sep="semi"] :is(.cap small,.name p)::before { content:";;"; }
 :root[data-sep="block"] :is(.cap small,.name p)::before { content:"/*"; } :root[data-sep="block"] :is(.cap small,.name p)::after { content:"*/"; margin-left:.7em; letter-spacing:0; }
 :root[data-sep="html"] :is(.cap small,.name p)::before { content:"<!--"; } :root[data-sep="html"] :is(.cap small,.name p)::after { content:"-->"; margin-left:.7em; letter-spacing:0; }
+:root[data-sep="krl"] :is(.cap small,.name p)::before { content:";"; }
+:root[data-sep="fold"] :is(.cap small,.name p)::before { content:";FOLD"; }
+:root[data-sep="krldash"] :is(.cap small,.name p)::before { content:";--"; }
+:root[data-sep="lin"] :is(.cap small,.name p)::before { content:"LIN ;"; }
+:root[data-sep="ptp"] :is(.cap small,.name p)::before { content:"PTP HOME ;"; }
 :root[data-sep="line"] :is(.cap small,.name p)::before { content:""; display:inline-block; width:1.8em; height:1.5px; margin-right:.75em; vertical-align:baseline; background:currentColor; }
 :root[data-sep="none"] :is(.cap small,.name p)::before { content:none; }

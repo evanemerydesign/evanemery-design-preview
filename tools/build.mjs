@@ -162,7 +162,7 @@ const TITLES = [
 /* the phrase beside each title; the first is what the public site uses */
 const PHRASES = [["label","Plex Mono caps",[]],["mono","Plex Mono",[]],["cond300","Plex Condensed Light",[]],["cond400","Plex Condensed Regular",[]],["sans","Plex Sans",[]],["barlow","Barlow Semi Cond.",["Barlow+Semi+Condensed:wght@400"]]];
 /* what divides the phrase from the title */
-const SEPS = [["triple","/// comment",[]],["dbl","// comment",[]],["hash","# comment",[]],["dash","-- comment",[]],["semi",";; comment",[]],["block","/* comment */",[]],["html","&lt;!-- comment --&gt;",[]],["line","Baseline rule",[]],["none","Nothing",[]]];
+const SEPS = [["triple","/// comment",[]],["dbl","// comment",[]],["hash","# comment",[]],["dash","-- comment",[]],["semi",";; comment",[]],["block","/* comment */",[]],["html","&lt;!-- comment --&gt;",[]],["krl","KRL ; comment",[]],["fold","KRL ;FOLD",[]],["krldash","KRL ;--",[]],["lin","KRL LIN ;",[]],["ptp","KRL PTP HOME ;",[]],["line","Baseline rule",[]],["none","Nothing",[]]];
 /* how photographs take colour. Phones have no hover, so each needs a rule of its own */
 const PHOTOS = [["scroll","Color on scroll"],["toned","Soft color"],["full","Full color"],["bw","Black and white"]];
 const FONTS = [...new Set((PROD ? [TYPES[0], TITLES[0]] : [...TYPES, ...TITLES, ...PHRASES]).flatMap(t => t[2]))].map(f => "family=" + f).join("&amp;");

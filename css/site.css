@@ -263,3 +263,22 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 :root[data-sep="ptp"] :is(.cap small,.name p)::before { content:"PTP HOME ;"; }
 :root[data-sep="line"] :is(.cap small,.name p)::before { content:""; display:inline-block; width:1.8em; height:1.5px; margin-right:.75em; vertical-align:baseline; background:currentColor; }
 :root[data-sep="none"] :is(.cap small,.name p)::before { content:none; }
+/* Section dividers: a heavy rule with drafting ticks on the page's 16 and 80px grid, then a numbered
+   code-comment label in Plex Mono capitals. The label count or link sits at the right. */
+body { counter-reset:sec; }
+:is(.band,.group)>.band-head { counter-increment:sec; position:relative; display:flex; justify-content:flex-start; align-items:baseline; gap:clamp(10px,1.4vw,22px); margin:0 0 var(--gap); padding:calc(16px + clamp(14px,1.4vw,22px)) var(--pad) 0; border-top:3px solid currentColor; }
+:is(.band,.group)>.band-head::before { content:"/// " counter(sec,decimal-leading-zero); flex:none; font:500 clamp(12px,1vw,14px)/1 "IBM Plex Mono",monospace; letter-spacing:.08em; }
+:is(.band,.group)>.band-head::after { content:""; position:absolute; inset:0 0 auto; height:14px; pointer-events:none; background:linear-gradient(90deg,currentColor 1.5px,transparent 1.5px) 0 0/16px 7px repeat-x,linear-gradient(90deg,currentColor 3px,transparent 3px) 0 0/80px 14px repeat-x; }
+:is(.band,.group)>.band-head h2 { font:600 calc(clamp(20px,2.1vw,34px)*var(--head-s,1))/1 "IBM Plex Mono",monospace; text-transform:uppercase; letter-spacing:.01em; padding:0; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+:is(.band,.group)>.band-head :is(a,.count) { margin-left:auto; flex:none; padding:0; font:500 clamp(12px,1vw,14px)/1 "IBM Plex Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
+/* Category pages sit on one ground, the page grid: the dividers separate the sections, so no grey bands whose grid would not line up */
+.index .group.concrete { background-color:transparent; background-image:none; margin-top:0; padding-top:clamp(40px,5vw,80px); } .index .group.concrete::after { background:linear-gradient(90deg,var(--grid-line-2) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/16px 16px,var(--paper) !important; }
+.index .group.dark { margin-top:clamp(40px,5vw,80px); } .index .group.opener { padding-top:clamp(26px,3vw,48px); }
+@media (max-width:700px) {
+  :is(.band,.group)>.band-head { padding-top:26px; gap:9px; } :is(.band,.group)>.band-head h2 { font-size:min(18px,4.1vw); } :is(.band,.group)>.band-head::before { content:"///"; } .group>.band-head .count { display:none; }
+  /* On phones a category page shows one project per row, so each picture is seen whole */
+  .index .group:not(.all) .bento.list { grid-template-columns:1fr; grid-auto-rows:calc((100vw - 2*var(--pad))*.68 + 44px); } .index .group .list :is(.w2,.p2) { grid-column:auto; }
+}
+/* A sub-heading inside a section reads as a second comment line under the divider */
+.band>.sub { font:600 clamp(15px,1.3vw,20px)/1 "IBM Plex Mono",monospace; text-transform:uppercase; letter-spacing:.04em; padding:0 var(--pad) 14px; } .band>.sub::before { content:"// "; font-weight:500; }
+@media (max-width:700px) { .band>.sub { font-size:min(15px,4vw); } }

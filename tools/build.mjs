@@ -143,7 +143,7 @@ function img(root, id, alt, sizes, o = {}) {
 /* Review bar: the first of each list is the default and is what production ships. */
 const PALETTES = [["m1","Red-orange, concrete and ledger","#ff4a1f","#dce0e2"],["a6","Milled aluminium","#b9c0c4","#f2602a"],["c2","Rodchenko kiosk","#d8301f","#1f6f78"]];
 const TYPES = [
-  ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@400;500;600;700","IBM+Plex+Sans+Condensed:wght@300;700","IBM+Plex+Mono:wght@400;700"]],
+  ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@400;500;600;700","IBM+Plex+Sans+Condensed:wght@300;700","IBM+Plex+Mono:wght@300;400;700"]],
   ["inter","Inter",["Inter:wght@400..700","JetBrains+Mono:wght@400;700"]],
   ["geist","Geist",["Geist:wght@400..700","Geist+Mono:wght@400;700"]],
   ["barlow","Barlow",["Barlow:wght@400;500;600;700","Roboto+Mono:wght@400;700"]],
@@ -155,7 +155,7 @@ const TYPES = [
 /* faces for the big titles; "same" follows the text face */
 const TITLES = [
   ["saira","Saira Black",[]],["sofia","Sofia Black",[]],["spacemono","Space Mono",["Space+Mono:wght@400;700"]],
-  ["plexmono","IBM Plex Mono",["IBM+Plex+Mono:wght@400;700"]],
+  ["plexmono","IBM Plex Mono",["IBM+Plex+Mono:wght@300;400;700"]],
   ["plexcond","Plex Condensed",["IBM+Plex+Sans+Condensed:wght@300;700"]],
   ["same","Same as text",[]],
 ];
@@ -376,7 +376,7 @@ writeFileSync("work/index.html", page("../", "Work, Evan Emery", "Research and r
   <h1 class="vh">Work</h1>
   <section class="group all" data-cat="all"><div class="band-head"><h2>${projects.length} projects</h2></div>${thumbs("../", projects)}</section>
   ${GROUPS.map(g => { const c = { robotics:2, product:5, media:4, visualization:3, studio:3, teaching:2 }[g.k] || 3, wide = (c - g.list.length % c) % c;   // the first few span two, so every row is full
-    return `<section class="group g-${g.k}" data-cat="${g.s}" style="--c:${c}"><div class="band-head"><h2>${g.n}</h2><span class="count">${g.list.length} projects</span></div><div class="bento list">
+    return `<section class="group g-${g.k}" data-cat="${g.s}" style="--c:${c}"><div class="band-head" style="--n:${g.n.length + 4.5}"><h2>${g.n}</h2><span class="count">${g.list.length} projects</span></div><div class="bento list">
   ${g.list.map((p, i) => tile("../", p, "(max-width:700px) 100vw, 33vw", { cls: (i < wide ? "w2" : "") + (!i && g.list.length % 2 ? " p2" : "") })).join("\n  ")}</div></section>`; }).join("\n  ")}
 </section>`, "", "work/"));
 

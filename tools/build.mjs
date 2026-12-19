@@ -376,8 +376,8 @@ writeFileSync("work/index.html", page("../", "Work, Evan Emery", "Research and r
   <h1 class="vh">Work</h1>
   <section class="group all" data-cat="all"><div class="band-head"><h2>${projects.length} projects</h2></div>${thumbs("../", projects)}</section>
   ${GROUPS.map(g => { const c = { robotics:2, product:5, media:4, visualization:3, studio:3, teaching:2 }[g.k] || 3, wide = (c - g.list.length % c) % c;   // the first few span two, so every row is full
-    return `<section class="group g-${g.k}${{ experiments:" dark", fabrication:" concrete", built:" concrete", made:" concrete" }[g.k] || ""}" data-cat="${g.s}" style="--c:${c}"><div class="band-head"><h2>${g.n}</h2></div><div class="bento list">
-  ${g.list.map((p, i) => tile("../", p, "(max-width:700px) 50vw, 33vw", { cls: (i < wide ? "w2" : "") + (!i && g.list.length % 2 ? " p2" : "") })).join("\n  ")}</div></section>`; }).join("\n  ")}
+    return `<section class="group g-${g.k}" data-cat="${g.s}" style="--c:${c}"><div class="band-head"><h2>${g.n}</h2><span class="count">${g.list.length} projects</span></div><div class="bento list">
+  ${g.list.map((p, i) => tile("../", p, "(max-width:700px) 100vw, 33vw", { cls: (i < wide ? "w2" : "") + (!i && g.list.length % 2 ? " p2" : "") })).join("\n  ")}</div></section>`; }).join("\n  ")}
 </section>`, "", "work/"));
 
 /* ---- projects ---- */

@@ -59,7 +59,7 @@ for (const p of projects) p.in = PAGES.order && GROUPS.some(g => PAGES.order[g.k
    Pop is about one accent per screen: two tiles on the home page, the current
    name in the opening, the ruler edge, the footer address, controls and hover. */
 const TINT = { robotics:"field", experiments:"ink", fabrication:"white", teaching:"white", visualization:"ink", media:"white", product:"white" };
-const TINTS = { "workshop-02":"white", "incongruous-figures":"white", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"white", "fin0":"ink", "asu-robot-lab":"white", "robox":"white", "the-weave":"ledger", "workshop-01":"white" };
+const TINTS = { "workshop-02":"white", "incongruous-figures":"white", "mute-form":"white", "whole-dichotomy":"white", "swarmal-morphology":"ink", "the-promiscuous-cube":"white", "fuzzy-robots":"white", "fin0":"ink", "asu-robot-lab":"white", "robox":"white", "the-weave":"white", "workshop-01":"white" };
 const tint = p => TINTS[p.id] || TINT[p.cat];
 /* Covers that print as ink on colour (light-ground or greyscale pictures). */
 const INKED = new Set("workshop-02 incongruous-figures the-promiscuous-cube mute-form whole-dichotomy workshop-01".split(" "));
@@ -339,33 +339,33 @@ const home = `<section class="hero">
 </section>
 <div class="strip" aria-hidden="true"></div>
 
-<section id="research"><div class="band"><div class="band-head"><h2>Research</h2><a href="work/index.html#research">All research</a></div>
-<h3 class="sub">Robotics and software</h3>
+<section id="research"><div class="band"><div class="band-head sec" style="--n:12.5"><h2>Research</h2><a href="work/index.html#research">All research</a></div>
+<h3 class="sub" style="--n:25.5">Robotics and software</h3>
 <div class="bento robo">
 ${HOMES.robotics.filter(on).map(id => frame((ROBO[id] || roboAny)(id))).join("\n")}
 </div></div>
-<div class="band dark"><h3 class="sub">Experiments</h3>
+<div class="band dark"><h3 class="sub" style="--n:15.5">Experiments</h3>
 <div class="bento exp">
   ${homeGrid("experiments")}
 </div></div></section>
 
-<section class="band concrete" id="fabrication"><div class="band-head"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>
+<section class="band" id="fabrication"><div class="band-head sec" style="--n:15.5"><h2>Fabrication</h2><a href="work/index.html#fabrication">All fabrication</a></div>
 <div class="bento exp">
   ${homeGrid("fabrication")}
 </div></section>
 
-<section class="band" id="academic"><div class="band-head"><h2>Academic</h2><a href="work/index.html#academic">All academic</a></div>
+<section class="band" id="academic"><div class="band-head sec" style="--n:12.5"><h2>Academic</h2><a href="work/index.html#academic">All academic</a></div>
 <div class="bento exp">
   ${homeGrid("academic")}
 </div></section>
 
-<section class="band" id="index"><div class="band-head"><h2>Index</h2><a href="work/index.html">All ${projects.length} projects</a></div>
+<section class="band" id="index"><div class="band-head sec" style="--n:9.5"><h2>Index</h2><a href="work/index.html">All ${projects.length} projects</a></div>
 ${thumbs("", [...projects.filter(p => p.id !== "kaledoscope" && !Object.values(HOMES).some(l => l.includes(p.id))), ...projects.filter(p => p.id !== "kaledoscope")].slice(0, 12))}</section>
 
-<section class="band" id="about"><div class="band-head"><h2>About</h2><a href="about/index.html">Full resume</a></div>
+<section class="band" id="about"><div class="band-head sec" style="--n:9.5"><h2>About</h2><a href="about/index.html">Full resume</a></div>
 ${me("")}</section>
 
-<section class="band"><div class="band-head"><h2>Worked with</h2></div>
+<section class="band"><div class="band-head sec" style="--n:15.5"><h2>Worked with</h2></div>
   <ul class="logos">${CLIENTS.map(([k,n]) => `<li>${img("", "client-"+k, n, "140px")}</li>`).join("")}</ul>
 </section>`;
 writeFileSync("index.html", page("", "Evan Emery, robotics and digital fabrication", "Evan Emery directs a fabrication studio in Phoenix, Arizona, focused on robotics, digital fabrication, and analog to digital workflows.", home, "home"));

@@ -159,12 +159,14 @@ const TITLES = [
   ["plexcond","Plex Condensed",["IBM+Plex+Sans+Condensed:wght@300;700"]],
   ["same","Same as text",[]],
 ];
+/* the phrase beside each title; the first is what the public site uses */
+const PHRASES = [["cond300","Plex Condensed Light",[]],["cond400","Plex Condensed Regular",[]],["sans","Plex Sans",[]],["mono","Plex Mono",[]],["label","Plex Mono caps",[]],["barlow","Barlow Semi Cond.",["Barlow+Semi+Condensed:wght@400"]]];
 /* how photographs take colour. Phones have no hover, so each needs a rule of its own */
 const PHOTOS = [["scroll","Color on scroll"],["toned","Soft color"],["full","Full color"],["bw","Black and white"]];
-const FONTS = [...new Set((PROD ? [TYPES[0], TITLES[0]] : [...TYPES, ...TITLES]).flatMap(t => t[2]))].map(f => "family=" + f).join("&amp;");
+const FONTS = [...new Set((PROD ? [TYPES[0], TITLES[0]] : [...TYPES, ...TITLES, ...PHRASES]).flatMap(t => t[2]))].map(f => "family=" + f).join("&amp;");
 /* how a picture answers the mouse; the first is what the public site uses */
 const HOVERS = [["spring","Soft spring"],["marks","Spring + crop marks"],["scan","Spring + scan line"],["grid","Spring + grid"],["outline","Spring + orange frame"],["zoom","Slow zoom"],["none","No motion"]];
-const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options">${[["hover","Hover",HOVERS],["photos","Photos",PHOTOS],["title","Titles",TITLES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${{ photos: "Photo color", hover: "Picture hover" }[k] || name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
+const REVIEW = PROD ? "" : `<div class="review" role="region" aria-label="Review options">${[["hover","Hover",HOVERS],["photos","Photos",PHOTOS],["title","Titles",TITLES],["sub","Subtitles",PHRASES],["type","Text",TYPES]].map(([k, name, list]) => `<label><span>${name}</span><select data-k="${k}" aria-label="${{ photos: "Photo color", hover: "Picture hover" }[k] || name + " font"}">${list.map(([id, n]) => `<option value="${id}">${n}</option>`).join("")}</select></label>`).join("")}</div>`;
 /* Link previews: what messages, Slack and LinkedIn show when a page is pasted. They need full
    addresses. Pictures come from tools/share.py (projects) and tools/share-home.html. */
 const SITE = PROD ? "https://evanemery.design/" : "https://evanemerydesign.github.io/evanemery-design-preview/";
@@ -191,7 +193,7 @@ function page(root, title, desc, body, cls = "", path = "", card = "home", alt =
 <link rel="icon" href="${root}favicon.ico?v=5" sizes="32x32">
 <link rel="icon" href="${root}favicon.svg?v=5" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${root}apple-touch-icon.png?v=5">
-${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/],["photos",/^(${PHOTOS.map(t => t[0]).join("|")})$/],["hover",/^(${HOVERS.map(t => t[0]).join("|")})$/],["title",/^(${TITLES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||(k!="palette"&&localStorage.getItem(k))}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${PROD ? "" : `<script>(()=>{const q=new URLSearchParams(location.search),d=document.documentElement.dataset;for(const [k,r] of [["palette",/^(a6|m1|c2)$/],["type",/^(${TYPES.map(t => t[0]).join("|")})$/],["photos",/^(${PHOTOS.map(t => t[0]).join("|")})$/],["hover",/^(${HOVERS.map(t => t[0]).join("|")})$/],["title",/^(${TITLES.map(t => t[0]).join("|")})$/],["sub",/^(${PHRASES.map(t => t[0]).join("|")})$/]]){let v=q.get(k);try{v=v||(k!="palette"&&localStorage.getItem(k))}catch(e){}if(r.test(v))d[k]=v}})()</script>\n`}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&amp;display=swap">
 ${["tokens","bundle"].map(t => `<link rel="stylesheet" href="${root}css/${t}.css">`).join("\n")}
 <link rel="stylesheet" href="${root}css/palettes.css?v=${V}">

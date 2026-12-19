@@ -1,5 +1,5 @@
 (() => {
-  const root = document.documentElement, first = { type: "plex", title: "saira", sub: "cond300", photos: "scroll", hover: "spring" }, picks = [...document.querySelectorAll(".review select")];
+  const root = document.documentElement, first = { type: "plex", title: "saira", sub: "label", sep: "line", photos: "scroll", hover: "spring" }, picks = [...document.querySelectorAll(".review select")];
   const mark = () => { picks.forEach(p => { p.value = root.dataset[p.dataset.k] || first[p.dataset.k]; }); };
   const set = (k, v) => {
     root.dataset[k] = v; try { localStorage.setItem(k, v); } catch (e) {}

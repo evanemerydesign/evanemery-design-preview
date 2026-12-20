@@ -293,3 +293,4 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 /* Landing intro paragraph: lighter and smaller so it reads easily */
 .h-text { font-weight:300; font-size:15px; line-height:1.55; color:#c4c8cc; letter-spacing:.005em; }
 @media (max-width:700px) { .h-text { font-size:15px; } }
+.hero h1 { --cw:.7; text-transform:uppercase; letter-spacing:.01em; }

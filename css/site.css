@@ -308,3 +308,13 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 .v-prev,.v-next { bottom:8px; width:50%; height:56px; } .v-prev { left:0; text-align:left; padding-left:var(--pad); } .v-next { right:0; text-align:right; padding-right:var(--pad); }
 .viewer button:hover,.viewer button:focus-visible { color:var(--pop); outline:none; } .viewer button:focus:not(:focus-visible) { outline:none; }
 @media (min-width:701px) { .v-stage { inset:56px 72px; } .v-prev,.v-next { bottom:auto; top:50%; translate:0 -50%; width:72px; height:120px; padding:0; text-align:center; } .v-prev { left:0; } .v-next { right:0; } }
+/* Home viewer: project name bar with a link to the full project */
+.v-home .v-stage { inset:56px 0 128px; }
+.v-proj { position:absolute; left:0; right:0; bottom:64px; min-height:56px; display:flex; align-items:baseline; gap:12px; padding:10px var(--pad); color:var(--white); text-decoration:none; white-space:nowrap; overflow:hidden; border-top:1px solid #ffffff26; }
+.v-proj[hidden] { display:none; }
+.v-proj b { font:900 min(28px,7vw)/1 var(--font-title); text-transform:uppercase; letter-spacing:var(--title-track); }
+.v-proj small { font:300 13px/1 "IBM Plex Mono",ui-monospace,monospace; text-transform:uppercase; letter-spacing:.06em; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1; } .v-proj small::before { content:"/// "; }
+.v-proj span { margin-left:auto; font:300 13px/1 "IBM Plex Mono",ui-monospace,monospace; text-transform:uppercase; color:var(--pop); flex:none; }
+.v-proj:hover b,.v-proj:focus-visible b { color:var(--pop); }
+@media (max-width:700px) { .v-proj small { display:none; } }
+@media (min-width:701px) { .v-home .v-stage { inset:56px 72px 88px; } .v-proj { bottom:0; } }

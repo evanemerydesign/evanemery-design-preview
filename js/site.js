@@ -152,26 +152,45 @@
     loops.forEach(v => io.observe(v));
   } else loops.forEach(v => { v.controls = true; });
 })();
-/* Viewer: tap any project picture or video to see it full screen, then step through all of them. Next and previous are always there and wrap around. */
+/* Viewer: tap a picture to see it full screen and step through them all; next and previous are always there and wrap around.
+   Project pages: every picture and video of the project. Home page: every picture in Research, Fabrication and Academic, with the project's name and a link to the full project. */
 (() => {
-  const items = [...document.querySelectorAll(".project :is(.lead img,.gallery figure img,.gallery figure video)")];
-  if (!items.length) return;
-  const d = document.createElement("dialog"); d.className = "viewer"; d.setAttribute("aria-label", "Image viewer");
-  d.innerHTML = `<div class="v-stage"></div><p class="v-count"></p><button class="v-close" aria-label="Close">&times;</button><button class="v-prev" aria-label="Previous">&larr;</button><button class="v-next" aria-label="Next">&rarr;</button>`;
+  const home = document.querySelector(".hero") && document.querySelector("#research");
+  const media = home ? [...document.querySelectorAll(":is(#research,#fabrication,#academic) .pic :is(img,video)")]
+                     : [...document.querySelectorAll(".project :is(.lead img,.gallery figure img,.gallery figure video)")];
+  if (!media.length) return;
+  const info = el => {
+    if (!home) return null;
+    const box = el.closest(".proj") || el.closest("a.tile") || el.closest(".tile");
+    const cap = box && (box.querySelector(".cap") || box.closest(".proj")?.querySelector(".cap"));
+    const link = el.closest("a[href]") || (cap && (cap.matches("a") ? cap : cap.closest("a[href]"))) || box?.querySelector("a[href]");
+    return { title: cap?.querySelector("b")?.textContent || link?.getAttribute("aria-label") || "", sub: cap?.querySelector("small")?.textContent || "", href: link?.getAttribute("href") || "" };
+  };
+  const items = media.map(el => ({ el, ...info(el) }));
+  const d = document.createElement("dialog"); d.className = "viewer" + (home ? " v-home" : ""); d.setAttribute("aria-label", "Image viewer");
+  d.innerHTML = `<div class="v-stage"></div><p class="v-count"></p><a class="v-proj" hidden><b></b><small></small><span>See project &rarr;</span></a><button class="v-close" aria-label="Close">&times;</button><button class="v-prev" aria-label="Previous">&larr;</button><button class="v-next" aria-label="Next">&rarr;</button>`;
   document.body.append(d);
-  const stage = d.querySelector(".v-stage"), count = d.querySelector(".v-count"), pad = n => String(n).padStart(2, "0");
+  const stage = d.querySelector(".v-stage"), count = d.querySelector(".v-count"), proj = d.querySelector(".v-proj"), pad = n => String(n).padStart(2, "0");
   const big = el => { const set = (el.getAttribute("srcset") || "").split(",").map(s => s.trim().split(/\s+/)).filter(p => p[0]); return set.length ? set.sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0][0] : el.currentSrc || el.src; };
   let i = 0;
   const show = n => {
-    i = (n + items.length) % items.length; const el = items[i]; let m;
+    i = (n + items.length) % items.length; const it = items[i], el = it.el; let m;
     if (el.tagName === "VIDEO") { m = document.createElement("video"); m.src = el.currentSrc || el.src; m.poster = el.poster; m.muted = true; m.loop = true; m.playsInline = true; m.controls = true; m.autoplay = true; }
     else { m = document.createElement("img"); m.src = big(el); m.alt = el.alt; }
     stage.replaceChildren(m); count.textContent = `/// ${pad(i + 1)} / ${pad(items.length)}`;
-    [-1, 1].forEach(s => { const e = items[(i + s + items.length) % items.length]; if (e.tagName === "IMG") new Image().src = big(e); });
+    if (home && it.href) { proj.hidden = false; proj.href = it.href; proj.querySelector("b").textContent = it.title; proj.querySelector("small").textContent = it.sub; } else proj.hidden = true;
+    [-1, 1].forEach(s => { const e = items[(i + s + items.length) % items.length].el; if (e.tagName === "IMG") new Image().src = big(e); });
   };
   const open = n => { show(n); d.showModal(); document.documentElement.classList.add("v-open"); };
   d.addEventListener("close", () => { stage.replaceChildren(); document.documentElement.classList.remove("v-open"); });
-  items.forEach((el, n) => { const f = el.closest("figure"); f.classList.add("v-can"); f.addEventListener("click", e => { e.preventDefault(); open(n); }); });
+  const skip = e => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0;
+  if (home) {
+    document.querySelectorAll(":is(#research,#fabrication,#academic) :is(.tile,.whole,.proj > .cap)").forEach(t => {
+      const first = t.matches(".cap") ? t.closest(".proj").querySelector(".pic :is(img,video)") : t.querySelector(".pic :is(img,video)");
+      t.classList.add("v-can");
+      t.addEventListener("click", e => { if (skip(e)) return; const hit = e.target.closest(".pic")?.querySelector("img,video") || first; const n = media.indexOf(hit); if (n < 0) return; e.preventDefault(); open(n); });
+    });
+  } else items.forEach(({ el }, n) => { const f = el.closest("figure"); f.classList.add("v-can"); f.addEventListener("click", e => { e.preventDefault(); open(n); }); });
   d.querySelector(".v-prev").addEventListener("click", () => show(i - 1));
   d.querySelector(".v-next").addEventListener("click", () => show(i + 1));
   d.querySelector(".v-close").addEventListener("click", () => d.close());

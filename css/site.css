@@ -284,3 +284,9 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 
 .home .sub { font:300 min(26px,(100vw - 2*var(--pad))/(var(--n,20)*.61))/1.1 "IBM Plex Mono",ui-monospace,monospace; text-transform:uppercase; letter-spacing:.01em; }
 @media (max-width:700px) { .band-head.sec h2 { font-size:min(20px,(100cqi - 130px)/(var(--n)*.61)); } .band-head.sec a { font-size:12px; } .home .sub { font-size:min(18px,(100vw - 2*var(--pad))/(var(--n,20)*.61)); } }
+
+/* Project pages: the sticky title band sits right under the nav, no gap */
+.project .name { top:var(--nav); }
+/* Landing: no strip above Research (its band has one); the hero stage keeps the lead image's 1.43 shape on desktop so nothing crops */
+.home #research,.home #research>.band { margin-top:0; padding-top:0; } .home #research>.band>.band-head.sec { margin-top:clamp(14px,1.8vw,28px); }
+@media (min-width:701px) { .hero,body:has(.review) .hero { height:auto; min-height:0; } .stage { aspect-ratio:1.43; } }

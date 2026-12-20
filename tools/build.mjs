@@ -327,7 +327,7 @@ const frame = html => { const cap = html.match(/<span class="cap">[\s\S]*?<\/spa
   const name = cap.match(/<b[^>]*>(.*?)<\/b>/)[1];
   return html.replace(cap, "").replace('<a class="tile', `<a aria-label="${name}" tabindex="-1" class="tile`).replace('<div class="proj">', '<div class="proj"><div class="mosaic">').replace(/<\/div>\s*$/, `</div><a class="cap" href="${href}">${cap.slice(18, -7)}</a></div>`); };
 // the words on the Scan Hero picture, set live so they stay whole and sharp at every screen size
-const SCAN = `<span class="scan"><i><b>[ ]</b> <b>Robot Lab · 3D Scan</b></i><strong>Physical<br><em>to</em> <br class="w">Digital</strong></span><img class="scan-logo" src="assets/asu-robot-lab-logo.webp" alt="">`;
+const SCAN = "";
 const home = `<section class="hero">
   <div class="stage">${leads.map(([p, id, spec], i) => `<a href="work/${p}/index.html"${i ? ' tabindex="-1" aria-hidden="true"' : ' class="on"'} aria-label="${esc(by[p].title)}: ${esc(spec)}">${img("", id, "", "(max-width:700px) 100vw, 67vw", { eager: !i })}${p === "asu-robot-lab" && id === "asu-robot-lab-34" ? SCAN : ""}</a>`).join("")}</div>
   ${clip("h-draw", "fuzzy-robots-10", "fuzzy-robots", "Robot arm drawing a hatched toolpath on paper")}
@@ -337,7 +337,6 @@ const home = `<section class="hero">
   <div class="h-head">${fit("h1", WORDS.title)}<p class="h-tag">Post-digital, neo-analog workflows</p></div>
   <p class="h-text">${esc(WORDS.text)}</p>
 </section>
-<div class="strip" aria-hidden="true"></div>
 
 <section id="research"><div class="band"><div class="band-head sec" style="--n:12.5"><h2>Research</h2><a href="work/index.html#research">All research</a></div>
 <h3 class="sub" style="--n:21">Robotics and software</h3>

@@ -2,5 +2,7 @@
   // Cloudflare: build command is "sh tools/deploy.sh", which fills dist/
   "name": "evanemery-design",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  // branch pushes build a preview link (wrangler preview needs this block)
+  "previews": {}
 }

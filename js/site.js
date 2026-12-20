@@ -156,11 +156,13 @@
    Project pages: every picture and video of the project. Home page: every picture in Research, Fabrication and Academic, with the project's name and a link to the full project. */
 (() => {
   const home = document.querySelector(".hero") && document.querySelector("#research");
-  const media = home ? [...document.querySelectorAll(":is(#research,#fabrication,#academic) .pic :is(img,video)")]
+  const heroMedia = home ? [...document.querySelectorAll(".hero a[href] > img")].filter(el => !el.previousElementSibling) : [];
+  const media = home ? [...heroMedia, ...document.querySelectorAll(":is(#research,#fabrication,#academic) .pic :is(img,video)")]
                      : [...document.querySelectorAll(".project :is(.lead img,.gallery figure img,.gallery figure video)")];
   if (!media.length) return;
   const info = el => {
     if (!home) return null;
+    if (el.closest(".hero")) { const a = el.closest("a[href]"), l = a.getAttribute("aria-label") || "", k = l.indexOf(":"); return { title: k < 0 ? l : l.slice(0, k), sub: k < 0 ? "" : l.slice(k + 1).trim(), href: a.getAttribute("href") }; }
     const box = el.closest(".proj") || el.closest("a.tile") || el.closest(".tile");
     const cap = box && (box.querySelector(".cap") || box.closest(".proj")?.querySelector(".cap"));
     const link = el.closest("a[href]") || (cap && (cap.matches("a") ? cap : cap.closest("a[href]"))) || box?.querySelector("a[href]");
@@ -171,7 +173,7 @@
   d.innerHTML = `<div class="v-stage"></div><p class="v-count"></p><a class="v-proj" hidden><b></b><small></small><span>See project &rarr;</span></a><button class="v-close" aria-label="Close">&times;</button><button class="v-prev" aria-label="Previous">&larr;</button><button class="v-next" aria-label="Next">&rarr;</button>`;
   document.body.append(d);
   const stage = d.querySelector(".v-stage"), count = d.querySelector(".v-count"), proj = d.querySelector(".v-proj"), pad = n => String(n).padStart(2, "0");
-  const big = el => { const set = (el.getAttribute("srcset") || "").split(",").map(s => s.trim().split(/\s+/)).filter(p => p[0]); return set.length ? set.sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0][0] : el.currentSrc || el.src; };
+  const big = el => { if (el.dataset.clip) return el.dataset.clip + ".webp"; const set = (el.getAttribute("srcset") || "").split(",").map(s => s.trim().split(/\s+/)).filter(p => p[0]); return set.length ? set.sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0][0] : el.currentSrc || el.src; };
   let i = 0;
   const show = n => {
     i = (n + items.length) % items.length; const it = items[i], el = it.el; let m;
@@ -190,6 +192,7 @@
       t.classList.add("v-can");
       t.addEventListener("click", e => { if (skip(e)) return; const hit = e.target.closest(".pic")?.querySelector("img,video") || first; const n = media.indexOf(hit); if (n < 0) return; e.preventDefault(); open(n); });
     });
+    heroMedia.forEach(el => { const a = el.closest("a"); a.classList.add("v-can"); a.addEventListener("click", e => { if (skip(e)) return; e.preventDefault(); open(media.indexOf(el)); }); });
   } else items.forEach(({ el }, n) => { const f = el.closest("figure"); f.classList.add("v-can"); f.addEventListener("click", e => { e.preventDefault(); open(n); }); });
   d.querySelector(".v-prev").addEventListener("click", () => show(i - 1));
   d.querySelector(".v-next").addEventListener("click", () => show(i + 1));

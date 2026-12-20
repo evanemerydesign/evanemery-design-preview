@@ -143,7 +143,7 @@ function img(root, id, alt, sizes, o = {}) {
 /* Review bar: the first of each list is the default and is what production ships. */
 const PALETTES = [["m1","Red-orange, concrete and ledger","#ff4a1f","#dce0e2"],["a6","Milled aluminium","#b9c0c4","#f2602a"],["c2","Rodchenko kiosk","#d8301f","#1f6f78"]];
 const TYPES = [
-  ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@400;500;600;700","IBM+Plex+Sans+Condensed:wght@300;700","IBM+Plex+Mono:wght@300;400;700"]],
+  ["plex","IBM Plex Sans",["IBM+Plex+Sans:wght@300;400;500;600;700","IBM+Plex+Sans+Condensed:wght@300;700","IBM+Plex+Mono:wght@300;400;700"]],
   ["inter","Inter",["Inter:wght@400..700","JetBrains+Mono:wght@400;700"]],
   ["geist","Geist",["Geist:wght@400..700","Geist+Mono:wght@400;700"]],
   ["barlow","Barlow",["Barlow:wght@400;500;600;700","Roboto+Mono:wght@400;700"]],

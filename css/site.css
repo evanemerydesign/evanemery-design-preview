@@ -290,3 +290,6 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 /* Landing: no strip above Research (its band has one); the hero stage keeps the lead image's 1.43 shape on desktop so nothing crops */
 .home #research,.home #research>.band { margin-top:0; padding-top:0; } .home #research>.band>.band-head.sec { margin-top:clamp(14px,1.8vw,28px); }
 @media (min-width:701px) { .hero,body:has(.review) .hero { height:auto; min-height:0; } .stage { aspect-ratio:1.43; } }
+/* Landing intro paragraph: lighter and smaller so it reads easily */
+.h-text { font-weight:300; font-size:15px; line-height:1.55; color:#c4c8cc; letter-spacing:.005em; }
+@media (max-width:700px) { .h-text { font-size:15px; } }

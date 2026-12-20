@@ -152,3 +152,32 @@
     loops.forEach(v => io.observe(v));
   } else loops.forEach(v => { v.controls = true; });
 })();
+/* Viewer: tap any project picture or video to see it full screen, then step through all of them. Next and previous are always there and wrap around. */
+(() => {
+  const items = [...document.querySelectorAll(".project :is(.lead img,.gallery figure img,.gallery figure video)")];
+  if (!items.length) return;
+  const d = document.createElement("dialog"); d.className = "viewer"; d.setAttribute("aria-label", "Image viewer");
+  d.innerHTML = `<div class="v-stage"></div><p class="v-count"></p><button class="v-close" aria-label="Close">&times;</button><button class="v-prev" aria-label="Previous">&larr;</button><button class="v-next" aria-label="Next">&rarr;</button>`;
+  document.body.append(d);
+  const stage = d.querySelector(".v-stage"), count = d.querySelector(".v-count"), pad = n => String(n).padStart(2, "0");
+  const big = el => { const set = (el.getAttribute("srcset") || "").split(",").map(s => s.trim().split(/\s+/)).filter(p => p[0]); return set.length ? set.sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0][0] : el.currentSrc || el.src; };
+  let i = 0;
+  const show = n => {
+    i = (n + items.length) % items.length; const el = items[i]; let m;
+    if (el.tagName === "VIDEO") { m = document.createElement("video"); m.src = el.currentSrc || el.src; m.poster = el.poster; m.muted = true; m.loop = true; m.playsInline = true; m.controls = true; m.autoplay = true; }
+    else { m = document.createElement("img"); m.src = big(el); m.alt = el.alt; }
+    stage.replaceChildren(m); count.textContent = `/// ${pad(i + 1)} / ${pad(items.length)}`;
+    [-1, 1].forEach(s => { const e = items[(i + s + items.length) % items.length]; if (e.tagName === "IMG") new Image().src = big(e); });
+  };
+  const open = n => { show(n); d.showModal(); document.documentElement.classList.add("v-open"); };
+  d.addEventListener("close", () => { stage.replaceChildren(); document.documentElement.classList.remove("v-open"); });
+  items.forEach((el, n) => { const f = el.closest("figure"); f.classList.add("v-can"); f.addEventListener("click", e => { e.preventDefault(); open(n); }); });
+  d.querySelector(".v-prev").addEventListener("click", () => show(i - 1));
+  d.querySelector(".v-next").addEventListener("click", () => show(i + 1));
+  d.querySelector(".v-close").addEventListener("click", () => d.close());
+  stage.addEventListener("click", e => { if (e.target === stage) d.close(); });
+  d.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(i + 1); else if (e.key === "ArrowLeft") show(i - 1); });
+  let x0 = null, y0 = 0;
+  d.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  d.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1)); }, { passive: true });
+})();

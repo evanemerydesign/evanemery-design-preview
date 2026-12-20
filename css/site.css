@@ -294,9 +294,3 @@ body:has(.review) .hero { height:calc(100svh - 107px); } body:has(.review) .lead
 .h-text { font-weight:300; font-size:15px; line-height:1.55; color:#c4c8cc; letter-spacing:.005em; }
 @media (max-width:700px) { .h-text { font-size:15px; } }
 .hero h1 { --cw:.7; text-transform:uppercase; letter-spacing:.01em; }
-/* Open field: a full-width grainy heat gradient above the Fabrication and Academic bands. Pure graphic; the bloom flips sides. */
-:root { --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --heat:#ffdcc9 0%,#ffb995 14%,#ff9461 26%,#ff6f2c 40%,#7a2a0c 62%,transparent 80%; }
-.home :is(#fabrication,#academic) .band-head.sec { position:relative; margin-top:clamp(200px,30vw,420px); }
-.home :is(#fabrication,#academic) .band-head.sec::after { content:""; position:absolute; left:0; right:0; bottom:100%; height:clamp(200px,30vw,420px); pointer-events:none;
-  background:var(--grain) 0 0/260px,radial-gradient(75% 120% at 80% 105%,var(--heat)),radial-gradient(50% 80% at 0% 0%,#ff6f2c66,transparent 70%),var(--ink); }
-.home #academic .band-head.sec::after { background:var(--grain) 0 0/260px,radial-gradient(75% 120% at 20% 105%,var(--heat)),radial-gradient(60% 90% at 95% 0%,#ff946188,transparent 70%),var(--ink); }

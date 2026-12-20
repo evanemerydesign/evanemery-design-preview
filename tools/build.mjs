@@ -343,7 +343,7 @@ const home = `<section class="hero">
 <div class="bento robo">
 ${HOMES.robotics.filter(on).map(id => frame((ROBO[id] || roboAny)(id))).join("\n")}
 </div></div>
-<div class="band dark"><h3 class="sub" style="--n:11">Experiments</h3>
+<div class="band dark"><div class="band-head sec" style="--n:15.5"><h2>Experiments</h2></div>
 <div class="bento exp">
   ${homeGrid("experiments")}
 </div></div></section>

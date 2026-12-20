@@ -358,9 +358,6 @@ ${HOMES.robotics.filter(on).map(id => frame((ROBO[id] || roboAny)(id))).join("\n
   ${homeGrid("academic")}
 </div></section>
 
-<section class="band" id="index"><div class="band-head sec" style="--n:9.5"><h2>Index</h2><a href="work/index.html">All ${projects.length} projects</a></div>
-${thumbs("", [...projects.filter(p => p.id !== "kaledoscope" && !Object.values(HOMES).some(l => l.includes(p.id))), ...projects.filter(p => p.id !== "kaledoscope")].slice(0, 12))}</section>
-
 <section class="band" id="about"><div class="band-head sec" style="--n:9.5"><h2>About</h2><a href="about/index.html">Full resume</a></div>
 ${me("")}</section>
 
